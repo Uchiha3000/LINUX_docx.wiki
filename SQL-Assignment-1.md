@@ -69,14 +69,24 @@ code: select employee_id, first_name, last_name, job_id, salary, department_id f
 ## Display employees whose last_name ends with ‘n’.
 code: select employee_id, first_name, last_name, job_id, salary, department_id from employees where last_name like '%n';
 
+<img width="1326" height="576" alt="image" src="https://github.com/user-attachments/assets/c51880cd-5d14-4bf9-850e-7e1d7a5c70d6" />
+
+
 ## Display employees whose first_name contains the letter ‘e’.
 code: select employee_id, first_name, last_name, job_id, salary, department_id from employees where first_name like '%e%';
+
+<img width="1360" height="1060" alt="image" src="https://github.com/user-attachments/assets/9e801ba3-09d1-4fe2-9df4-2df7f78993e1" />
+
 
 ## Display employees whose manager_id is null.
 code: select employee_id, first_name, last_name, job_id, salary, department_id, manger_id from employees where manager_id is null;
 
+<img width="1451" height="118" alt="image" src="https://github.com/user-attachments/assets/426ebb05-8c5a-4280-a136-208fa3fe2363" />
+
 ## Display employees whose commission_pct is not null.
 code: select employee_id, first_name, last_name, job_id, salary, department_id, manger_id, comission_pct from employees comission_pct is not null;
+
+<img width="1735" height="1020" alt="image" src="https://github.com/user-attachments/assets/d96bde34-d9c7-4395-bb1f-38d2567dfbd5" />
 
 ## Display employees who have job_id = 'SA_MAN' and salary greater then 10000.
 code: select employee_id, first_name, last_name, job_id, salary, department_id from employees where job_id like 'SA_MAN';
