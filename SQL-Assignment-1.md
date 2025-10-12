@@ -84,18 +84,29 @@ code: select employee_id, first_name, last_name, job_id, salary, department_id, 
 <img width="1451" height="118" alt="image" src="https://github.com/user-attachments/assets/426ebb05-8c5a-4280-a136-208fa3fe2363" />
 
 ## Display employees whose commission_pct is not null.
-code: select employee_id, first_name, last_name, job_id, salary, department_id, manger_id, comission_pct from employees comission_pct is not null;
+code: select employee_id, first_name, last_name, job_id, salary, department_id, manger_id, comission_pct from employees commission_pct is not null;
 
 <img width="1735" height="1020" alt="image" src="https://github.com/user-attachments/assets/d96bde34-d9c7-4395-bb1f-38d2567dfbd5" />
 
 ## Display employees who have job_id = 'SA_MAN' and salary greater then 10000.
 code: select employee_id, first_name, last_name, job_id, salary, department_id from employees where job_id like 'SA_MAN';
 
+<img width="1338" height="194" alt="image" src="https://github.com/user-attachments/assets/489f058c-9b35-4dab-a8ff-b34b323eb3af" />
+
+
 ## Display employees who have department_id is 60 or job_id is 'IT_PROG'.
 code: select employee_id, first_name, last_name, job_id, salary, department_id from employees where department_id=60 or job_id like 'IT_PROG';
+
+<img width="1553" height="205" alt="image" src="https://github.com/user-attachments/assets/4ccba8c7-2eab-4375-9fbd-d9825038629f" />
+
 
 ## Display employees whose department_id is between 40 and 100.
 code: select employee_id, first_name, last_name, job_id, salary, department_id from employees where department_id between 40 and 100.
 
+<img width="1455" height="1100" alt="image" src="https://github.com/user-attachments/assets/e16aa825-4efc-4b13-97ab-b779193a8b7e" />
+
+
 ## Display employees who do not have any commission_pct assigned.
-code: select employee_id, first_name, last_name, job_id, salary, department_id, comission_pct from employees where comission_pct is null.
+code: select employee_id, first_name, last_name, job_id, salary, department_id, comission_pct from employees where commission_pct is null.
+
+<img width="1402" height="894" alt="image" src="https://github.com/user-attachments/assets/dfb80a90-1508-4b59-91bf-63f5ed20d310" />
