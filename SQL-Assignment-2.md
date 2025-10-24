@@ -1,4 +1,4 @@
-# SQL Assignment Part 2
+# SQL ASSIGNMENT PART-2
 
 ## Display the first name and last name of all employees in uppercase.
 code: Select upper(first_name), upper(last_name) from employees;
