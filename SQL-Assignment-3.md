@@ -91,6 +91,10 @@
 
 ## 17. Find employees whose salary is greater than the average salary of all employees.
 **code:**
+
+<img width="1347" height="882" alt="image" src="https://github.com/user-attachments/assets/5b907a8b-e833-40bf-8b0f-3207cb7b454a" />
+
+
 ## 18. Display the department name and average salary of those departments where the average salary is greater than the company-wide average.
 **code:**
 ## 19. List the employees who have the highest salary in their respective departments.
