@@ -1,4 +1,4 @@
-# SQL ASSIGNMENT Part 
+# SQL ASSIGNMENT Part 1
 
 ## Display all columns from the employees table.
 
