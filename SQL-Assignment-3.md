@@ -1,3 +1,5 @@
+# SQL ASSIGNMENT PART-3
+
 ## 1. Display the average salary for each department.
 **code:**
 
@@ -43,22 +45,50 @@
 ## 8. Show the department name and the total salary of employees whose total salary is above 50,000.
 **code:**:
 
+<img width="1368" height="224" alt="image" src="https://github.com/user-attachments/assets/e34ec25b-9514-4f50-a05a-534702ac6437" />
+
+
 ## 9. Find the average salary by job_id, but display only those jobs where the average salary is above 10,000.
 **code:**
+
+<img width="1286" height="335" alt="image" src="https://github.com/user-attachments/assets/1b218aa7-b1b5-4d38-ab3c-d95f638e9709" />
+
+
 ## 10. Display each manager’s ID and the count of employees reporting to them.
 **code:**
+
+<img width="1454" height="591" alt="image" src="https://github.com/user-attachments/assets/b55bd303-7619-4a63-8f52-7bda71c8b231" />
+
+
 ## 11. List departments where the maximum salary exceeds 12,000.
 **code:**
+
+<img width="1254" height="261" alt="image" src="https://github.com/user-attachments/assets/1fc2e5a1-ffc0-4713-adad-ec5b394b7c68" />
+
+
 ## 12. Display the job_id having an average salary less than 7,000.
 **code:**
+
+<img width="1005" height="309" alt="image" src="https://github.com/user-attachments/assets/4eb2828e-3db5-46d4-9c40-328d9f817ee1" />
+
+
 ## 13. Find departments having more than one distinct job_id.
 **code:**
 ## 14. Show job titles where the total salary paid is more than 1,00,000.
 **code:**
+
+<img width="1041" height="177" alt="image" src="https://github.com/user-attachments/assets/5ac2d5c4-76ee-43e7-bd7b-75c88e204287" />
+
+
 ## 15. Display locations having more than 2 departments
 **code:**
+
 ## 16. Display the details of employees who earn more than the average salary of their department.
 **code:**
+
+<img width="1347" height="882" alt="image" src="https://github.com/user-attachments/assets/5b907a8b-e833-40bf-8b0f-3207cb7b454a" />
+
+
 ## 17. Find employees whose salary is greater than the average salary of all employees.
 **code:**
 ## 18. Display the department name and average salary of those departments where the average salary is greater than the company-wide average.
