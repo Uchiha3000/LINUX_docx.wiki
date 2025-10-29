@@ -43,9 +43,9 @@
 
 
 ## 8. Show the department name and the total salary of employees whose total salary is above 50,000.
-**code:**:
+**code:**
 
-<img width="1368" height="224" alt="image" src="https://github.com/user-attachments/assets/e34ec25b-9514-4f50-a05a-534702ac6437" />
+<img width="1893" height="350" alt="image" src="https://github.com/user-attachments/assets/4eced43b-a703-4571-be31-85e0c678d4d1" />
 
 
 ## 9. Find the average salary by job_id, but display only those jobs where the average salary is above 10,000.
@@ -95,9 +95,18 @@
 <img width="1347" height="882" alt="image" src="https://github.com/user-attachments/assets/5b907a8b-e833-40bf-8b0f-3207cb7b454a" />
 
 
-## 18. Display the department number and average salary of those departments where the average salary is greater than the company-wide average.
+## 18. Display the department id and average salary of those departments where the average salary is greater than the company-wide average.
 **code:**
+
+<img width="1466" height="309" alt="image" src="https://github.com/user-attachments/assets/a0399eff-2382-4125-8680-ab7bffae0305" />
+
+
 ## 19. List the employees who have the highest salary in their respective departments.
 **code:**
+
+<img width="1803" height="373" alt="image" src="https://github.com/user-attachments/assets/d771ef05-d2da-4445-ac9a-85bd696fee6f" />
+
 ## 20. Display the employees whose salary is less than the minimum salary of department 90.
 **code:**
+
+<img width="1790" height="327" alt="image" src="https://github.com/user-attachments/assets/4547ae8f-318c-437b-abb4-16b006f7383e" />
