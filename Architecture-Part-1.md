@@ -81,10 +81,10 @@ The users query is carried to the Instance by the user process after that server
 
 [Note: Parsing is breaking it down to pieces.] 
 
-Now Data Dictionary has all the meta data of all the file and objects of the database. Now  Data Dictionary has semantic check. Which means checking if the table name, column name, etc. given in the query actually exists in the database or not. If not then error message will be given to the user giving a * under the problematic area in the query.
+Now Data Dictionary has all the meta data of all the file and objects of the database. Now  Data Dictionary has semantic check. Which means checking if the table name is correct or not, column name is available in the table or not, user has permission to see the value or not, etc. If not then error message will be given to the user giving a * under the problematic area in the query.
 
 [Meta Data is data of data. For example the tables, objects, views  each locations are stored in meta data. It even has how many rows the table has which user has access to it.]
 
 After Data Dictionary  the server process bring the query to the Optimizer. Its main job is to create multiple execution plans.  It creates multiple plans because it will then check  the most optimum plan based on time and resources. After choosing the most optimum plan the server process comes to the Data Files with that plan.
 
-Now in Data File. 
+Now in Data File whatever data we are using is stored in a oracle data block. TGhe size of this data blocks are 2kb, 8kb, 32kb,. 
