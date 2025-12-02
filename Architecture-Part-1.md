@@ -1,4 +1,4 @@
-# Architecture Part 1
+# Architecture Part 1- DQL
 
 ## How to change the color of text or color of terminal in SQL?
 Ans: 
