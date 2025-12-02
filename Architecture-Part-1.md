@@ -72,7 +72,7 @@ Ans:  The database is divided into 3 parts- **Logical Area, Background Area** an
 ## Q. What is Instance?
 **Ans:** It is the combination of Background Process and Logical Area. Any user is connected to the Instance but they cannot connect to the physical location or Vertical Container. 
 
-## How a query is processed in DB internally?
+## How a DQL query is processed in DB internally?
 **Ans:** When a user types the query it reaches the server through User Process. This user process is generated the moment the user connects to the instance. Every users has their own user process. The moment the user connects to the Instance two process are generated  user process & server process. Make note that this user and server process is crated when he connects to the instance and will remain connected until the user is logged out. 
 
 There are two types of server process- shared server process and dedicated server process. Dedicated Server process is when for every individual a server process is created. Shared Server Process is when all users share one server process which delays the process.
@@ -87,4 +87,6 @@ Now Data Dictionary has all the meta data of all the file and objects of the dat
 
 After Data Dictionary  the server process bring the query to the Optimizer. Its main job is to create multiple execution plans.  It creates multiple plans because it will then check  the most optimum plan based on time and resources. After choosing the most optimum plan the server process comes to the Data Files with that plan.
 
-Now in Data File whatever data we are using is stored in a oracle data block. TGhe size of this data blocks are 2kb, 8kb, 32kb,. 
+Now in Data File whatever data we are using is stored in a oracle data block. The size of this data blocks are 2kb, 4kb, 8kb and 32kb. The data block size is set when we are creating the database. Now according to the industry standard 8 kb is the data block size, which means that 8kb data block is mostly used in industry. So our Data File is filled with 8kb data block. Now when server process reaches the data file and tries to find the data block containing data of the table from the query, this time server process is guided by meta data to find the data block. Once server process finds the data block in Data File it creates a copy of the data block and sends it to DB Buffer Cache.
+
+Finally from DB Buffer Cache the server process return the output to user process. When the copied data block is inside DB Buffer Cache it is called clean block.
