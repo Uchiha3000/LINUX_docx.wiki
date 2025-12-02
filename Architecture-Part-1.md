@@ -90,3 +90,14 @@ After Data Dictionary  the server process bring the query to the Optimizer. Its 
 Now in Data File whatever data we are using is stored in a oracle data block. The size of this data blocks are 2kb, 4kb, 8kb and 32kb. The data block size is set when we are creating the database. Now according to the industry standard 8 kb is the data block size, which means that 8kb data block is mostly used in industry. So our Data File is filled with 8kb data block. Now when server process reaches the data file and tries to find the data block containing data of the table from the query, this time server process is guided by meta data to find the data block. Once server process finds the data block in Data File it creates a copy of the data block and sends it to DB Buffer Cache.
 
 Finally from DB Buffer Cache the server process return the output to user process. When the copied data block is inside DB Buffer Cache it is called clean block.
+
+## How many types of Data block are there?
+Ans: There are four types of data block:
+
+* Cleaned Block
+
+* Dirty Block
+
+* Pinned Block
+
+* New Block
