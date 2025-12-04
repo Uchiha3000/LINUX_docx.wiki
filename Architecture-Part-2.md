@@ -6,9 +6,9 @@
 
 DML Query- Update employees set salary=15000 where employee_id= 101;
 
-Since we are now understanding DML query, the process will be a little different from the previous DQL query. First of all, the process of going through Library Cache, Data Dictionary, and Optimizer will remain the same.  Now when the server process is in the Data File, it will search the data block, which contains the information of that employee whose employee_id is 102. Now that the data block will be copied and sent to the DB Buffer Cache. This data block is called a **clean block**. Now according to the query the salary should be updated to 15000, the updation of the value happens by deleting the old value and adding the new value which is 15000. The moment the data is changed inside the clean block, it will be known as **dirty block**.
+Since we are now understanding DML query, the process will be a little different from the previous DQL query. First of all, the process of going through Library Cache, Data Dictionary, and Optimizer will remain the same.  Now when the server process is in the Data File, it will search the data block, which contains the information of that employee whose employee_id is 102. Now that the data block will be copied and sent to the DB Buffer Cache. This data block is called a **clean block**. Now according to the query the salary should be updated to 15000, the updating of the value happens by deleting the old value and adding the new value which is 15000. The moment the data is changed inside the clean block, it will be known as **dirty block**.
 
-The query statement will be readed into  Redo log Buffer Cache. Keep in minfd that the statemnts are not written in Redo log Buffer Cache in case of DQL query. But DDL, DMl statements are written in Redo log Buffer Cache. Right now we are taking the example of 1 user but in a banking system or an amazon system in a minute few lakhs trasnactions are stored in Redo log Buffer Cache. But remember this is a temporary storage space.
+The query statement will be readied into  Redo log Buffer Cache. Keep in mind that the statements are not written in Redo log Buffer Cache in case of DQL query. But DDL, DMl statements are written in Redo log Buffer Cache. Right now we are taking the example of 1 user but in a banking system or an amazon system in a minute few lakhs trasnactions are stored in Redo log Buffer Cache. But remember this is a temporary storage space.
 
 <img width="1268" height="633" alt="image" src="https://github.com/user-attachments/assets/a619c68c-c1d7-402e-9445-9f8cf4d524c2" />
 
@@ -27,8 +27,66 @@ Ans:
 
 3. When fires commit statement. 
 
-4. If the size of RedoLof Buffer Cache becomes 1Mb then also it will be written in RedoLog File. 
+4. If the size of Redo Log Buffer Cache becomes 1Mb then also it will be written in Redo Log File. 
 
-## Q. If 3 persons are writing queries using the same database at the same time, and only 1 user is commiting his queries how will the system identify which queries should be commited and saved into the RedoLog File. 
+## Q. If 3 persons are writing queries using the same database at the same time, and only 1 user is committing his queries how will the system identify which queries should be committed and saved into the RedoLog File. 
 
-Ans: Since the databse started every nano second a number is generated which is called SCN (System Change Numner). The moment the user fires the commit statement then all the queries of the user gets this SCN number fixed in it's prefix. This is how the system understands when the queires are executed and commited.
+Ans: Since the database started every nano second a number is generated which is called SCN (System Change Number). The moment the user fires the commit statement then all the queries of the user gets this SCN number fixed in it's prefix. This is how the system understands when the queries are executed and committed.  This SCN number tells us which query was run first.
+
+## Q. If the default salary of employee 101 is 5000, then a user puts a query "Update employees set salary=25000 where employee_id= 101;" but doesn't commits it. Now what will be the salary shown for employee 101?
+
+Ans: The salary 5000 will be shown because of a [process known as **read consistency**.
+
+## Q. What is CKPT?
+Ans: CKPT is check point. There are two types of Check point, incremental checkpoint and  full checkpoint. A incremental checkpoint automatically executes after every 3 seconds. It will check and collect the new SCN number which is in the prefix of the queries written in RedoLog File and writes them into the Control File, along with Log Sequence number. It also informs the DBWn to update their dirty block in Data Files.
+
+## Q. What is Checkpoint information?
+**Ans:** SCN number, Log Sequence number, etc. 
+
+[Note: Log Sequence number is the number that is generated for the files that are stored in RedoLog Files.]
+ 
+## Q. Explain DBWn process.
+
+Ans: The process which is responsible for writing dirty block information to Data File is called DBWn. It is a lazy writer. It will not write automatically, it will only write when asked to write by  Full CKPT. 
+
+<img width="1497" height="640" alt="image" src="https://github.com/user-attachments/assets/c6713f95-bfa0-47af-9bf3-2eb541a59c98" />
+
+## Q. What files are present in Data File?
+Ans: They are:-
+
+1. System01.dbf
+2. sysaux01.dbf
+3. undo01.dbf
+4. temp01.dbf
+5. users01.dbf 
+
+These are all binary files.
+
+<img width="1367" height="725" alt="image" src="https://github.com/user-attachments/assets/cda25d40-e79c-4846-a512-cf95d6f3ebe3" />
+
+## How to check on Data Files?
+Ans: 
+
+Step 1: Go to virtual machine and login into oracle and open the terminal. 
+
+<img width="1385" height="1042" alt="image" src="https://github.com/user-attachments/assets/bdde3af8-86d0-47bf-9e6c-5050947b3cd1" />
+<img width="1919" height="1199" alt="image" src="https://github.com/user-attachments/assets/dbec711a-0b99-493e-a6ba-bc4ebd790a44" />
+
+
+Step 2: In the terminal make sure you are on dollar prompt. Then go to the PROD folder by 
+code: cd /u01/app/oracle/oradata/PROD/
+
+<img width="1438" height="954" alt="image" src="https://github.com/user-attachments/assets/f0820c42-3298-4045-ae7c-196f70591435" />
+
+There are three types of file in PROD folder  **Control File** with extension **.ctl**, **Data File** with extension **.dbf** & **RedoLog File** with extension **.log**.
+
+## Q. What are parameter files?  
+Ans: There are two more files. They are parameter files, namely spfile and pfile.
+
+The full form of spfile is system parameter file. The naming convention of spfile is this spfileprod.ora (spfile<sid>.ora). Here sid means system id. This is a binary file so we can't make changes in it.
+
+The pfile is a normal text file which we can change normally. The naming convention of pfile is initprod.ora (init<sid>.ora). All the contents that are written in spfile is also writtten in pfile. The difference is we can edit a pfile while we can't edit a spfile.
+
+There is another data file is there which is called password file. The naming convention of password file is orapwprod (orapw<sid>). This password file only contains the password of db user password. Right now we only have sysdba user so only sysdba users password is in the password file.
+
+
