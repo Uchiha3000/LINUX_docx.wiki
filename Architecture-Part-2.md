@@ -99,4 +99,37 @@ code: ls -l
 
 Here you can observe the spfile saved as with .ora extension and password file as orapwprod. The pfile is not here right now because we have to create it.
 
+## Q. How to create pfile?
+Ans:
+
+Step 1: Login to Sql prompt as sys user.
+
+<img width="632" height="212" alt="image" src="https://github.com/user-attachments/assets/9c67a2e7-cac2-4a3a-9713-6c87908efe4f" />
+
+
+Step 2: As you can see from the picture above "Connected to idle instance" means the database is not running. So we start the database by the query "startup".
+
+<img width="530" height="190" alt="image" src="https://github.com/user-attachments/assets/f7792a09-6150-4fa9-a881-ef7c9e58c00b" />
+
+Step 3: Temporarily exit the SQL prompt, then again login to SQL prompt using sys user. Now we see production version information, etc.  
+
+<img width="743" height="211" alt="image" src="https://github.com/user-attachments/assets/834e4b3d-15d1-4d31-acf5-f2f4afd90643" />
+
+This means that the background process has started running and SGA or Logical area has been created. 
+
+Step 4: Now we can finally create the pfile. The pfile will be named initprod.ora.
+code: create pfile from spfile;
+
+<img width="642" height="286" alt="image" src="https://github.com/user-attachments/assets/24a4f117-37c3-4b8a-add7-96075666e61f" />
+
+## Important file locations
+
+Parameter file location-  /u01/app/oracle/product/19.0.0/dbhome_1/dbs (in short oracle home then inside dbs).
+
+Data file location- /u01/app/oracle/oradata/PROD/ (in short oracle base then inside sid meaning PROD)
+
+## Q. What is oracle base and oracle home?
+Ans: Oracle home is the file location where we have installed the oracle application. So for us this file location "/u01/app/oracle/product/19.0.0/dbhome_1" is oracle home. Remember the zip file we unzipped it in this location.
+
+Now the oracle base location is this "/u01/app/oracle/". In this base location all our database binaries are stored in this location like data file, control file, redo log file. These files they links to my home location because that's where my database is created, so parameter file is in y home location.
 
