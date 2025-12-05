@@ -83,10 +83,20 @@ There are three types of file in PROD folder  **Control File** with extension **
 ## Q. What are parameter files?  
 Ans: There are two more files. They are parameter files, namely spfile and pfile.
 
-The full form of spfile is system parameter file. The naming convention of spfile is this spfileprod.ora (spfile<sid>.ora). Here sid means system id. This is a binary file so we can't make changes in it.
+The full form of spfile is system parameter file. The naming convention of spfile is this spfileprod.ora (spfile[sid].ora). Here sid means system id. This is a binary file so we can't make changes in it.
 
-The pfile is a normal text file which we can change normally. The naming convention of pfile is initprod.ora (init<sid>.ora). All the contents that are written in spfile is also writtten in pfile. The difference is we can edit a pfile while we can't edit a spfile.
+The pfile is a normal text file which we can change normally. The naming convention of pfile is initprod.ora (init[sid].ora). All the contents that are written in spfile is also writtten in pfile. The difference is we can edit a pfile while we can't edit a spfile.
 
-There is another data file is there which is called password file. The naming convention of password file is orapwprod (orapw<sid>). This password file only contains the password of db user password. Right now we only have sysdba user so only sysdba users password is in the password file.
+There is another data file is there which is called password file. The naming convention of password file is orapwprod (orapw[sid]). This password file only contains the password of db user password. Right now we only have sysdba user so only sysdba users password is in the password file.
+
+## Q. Where are spfile, pfile and password file located?
+
+Ans: From the $ prompt.
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+code: ls -l
+
+<img width="727" height="422" alt="image" src="https://github.com/user-attachments/assets/9f5afc0b-2fd1-4ed6-8238-3b54f701e205" />
+
+Here you can observe the spfile saved as with .ora extension and password file as orapwprod. The pfile is not here right now because we have to create it.
 
 
