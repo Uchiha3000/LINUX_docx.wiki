@@ -133,3 +133,11 @@ Ans: Oracle home is the file location where we have installed the oracle applica
 
 Now the oracle base location is this "/u01/app/oracle/". In this base location all our database binaries are stored in this location like data file, control file, redo log file. These files they links to my home location because that's where my database is created, so parameter file is in y home location.
 
+## Q. Can we have multiple oracle base in one server?
+Ans: Yes, we can have but as per Oracle we shouldn't have multiple oracle base in one server.  But we can have multiple home location in one base of oracle.
+
+## Q. Why do we need multiple home location?
+Ans: Right now we are using oracle version 19c so we are using the folder named 19.0.0, but in the future we may need other versions of oracle. So till the product folder it will be same but after that we need new folder with the name of the Oracle version we are installing. For example we are installing oracle 12 c for that we need  home location like this "/u01/app/oracle/product/21.0.0/dbhome_1". 
+
+We need  multiple home location because we can connect to different versions of oracle using multiple home locations.
+
