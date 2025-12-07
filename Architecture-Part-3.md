@@ -19,4 +19,10 @@ Ans: PGA is used by the sever process for any sort of calculation or sorting in 
 
 ## Q. Disadvantages of small PGA space and big PGA space for every user.
 Ans: If the PGA space is small for every user then the server will get slowed down. 
-If the PGA space gets bigger then there is no disadvantages, it should work properly and there should be no lagging, but **remember SGA shouldn't be small**. 
+If the PGA space gets bigger then there is no disadvantages, it should work properly and there should be no lagging, but **remember SGA shouldn't be small**.  The space should be divided like this 80% SGA and 20% PGA. Every individual gets their own PGA space unlike the SGA where users are in a shared space.
+
+## Q. Does a SGA space shrink?
+Ans: A SGA space does not physically shrink. Since SGA is a shared area, each user's space will be limited if there are 100 or 200 people present. 
+
+## Q. What is hard parsing & soft parsing?
+Ans: 
