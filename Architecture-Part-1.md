@@ -77,7 +77,7 @@ Ans:  The database is divided into 3 parts- **Logical Area, Background Area** an
 
 There are two types of server process- shared server process and dedicated server process. Dedicated Server process is when for every individual a server process is created. Shared Server Process is when all users share one server process which delays the process.
 
-The users query is carried to the Instance by the user process after that server process pickups the query and parses it and generates a hash code. This Hash code is generated for every query like DDL, DML, DQL, etc. Now in the Library Cache has a small area called SQL area where all queries and hash code are stored. Now in the Library Cache it checks if the query is written correctly or not (basically the syntax of the query). If the query is incorrect then server process return syntax error to the user. When correct query comes to Library Cache it passes the query to Data Dictionary.  
+The users query is carried to the Instance by the user process after that server process pickups the query and parses it and generates a hash code. This Hash code is generated for every query like DDL, DML, DQL, etc. Now in the Library Cache has a small area called SQL area where all queries and hash code are stored. Now in the Library Cache it checks if the query is written correctly or not (basically the syntax of the query), which is called syntax check. If the query is incorrect then server process return syntax error to the user. When correct query comes to Library Cache it passes the query to Data Dictionary.  
 
 [Note: Parsing is breaking it down to pieces.] 
 
