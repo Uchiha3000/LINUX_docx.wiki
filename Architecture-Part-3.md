@@ -26,3 +26,8 @@ Ans: A SGA space does not physically shrink. Since SGA is a shared area, each us
 
 ## Q. What is hard parsing & soft parsing?
 Ans: 
+
+When the server process picks up a query it parses it and hash code is generated which is then stored in a SQL area in Library Cache. Suppose the same query was run a few hours ago then the same hash code should be generated, so if both hash value matches then the same execution plan that was made by the Optimizer for the previous query will be executed again. So the syntax check of the Library Cache and the semantic check of the Data Dictionary will be skipped. This is called soft parsing.
+
+Hard Parsing the normal process where a users query is parsed and hash code are made after that. Than they go through the same the same check of Library Cache and Data Dictionary finally leading to the Optimizer where multiple plans are made and the best plan  is chosen. For the full process check out _Architecture 1 page_.
+
