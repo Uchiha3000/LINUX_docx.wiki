@@ -8,11 +8,10 @@ SGA contains login information, session variable, bind variable and whatever SQL
 PGA is also  part of logical area. PGA will store all the login information and  session memory, which contains session variable, bind variable, SQL execution environment and work area.
 
 ## Q. What is session variable?
-
 Ans: For example in a webpage we are filling out our contact details, after submitting them we are redirected to a new page and we see all the previous page details are there in the new page too. So whatever information we typed in previous page appear in the next page too because the information from the previous page is stored into a session variable in the background. 
 
 ## Q. What is work area or whose work area or why does PGA need it?
-Ans: The work area is for PGA. Lets say 100 users data block are in DB Buffer Cache and suddenly we need to sort a table with millions rows. DB Buffer Cache can't possible handle this sort of calculation or sorting, so it gets redirected to PGA work area to do the calculations. If the area in PGA space is not enough because of it's limited space, then it will get redirected to a temporary file in Data file. Just remember any sort of calculations are done in PGA area.
+Ans: The work area is for PGA. Lets say 100 users data block are in DB Buffer Cache and suddenly we need to sort a table with millions rows. DB Buffer Cache can't possible handle this sort of calculation or sorting, so it gets redirected to PGA work area to do the calculations. If the area in PGA space is not enough because of it's limited space, then it will get redirected to a temporary file in Data file named **temp01.dbf**. Just remember any sort of calculations are done in PGA area.
 
 ## Q. What is the use of PGA?
 Ans: PGA is used by the sever process for any sort of calculation or sorting in the query. 
@@ -31,3 +30,31 @@ When the server process picks up a query it parses it and hash code is generated
 
 Hard Parsing the normal process where a users query is parsed and hash code are made after that. Than they go through the same the same check of Library Cache and Data Dictionary finally leading to the Optimizer where multiple plans are made and the best plan  is chosen. For the full process check out _Architecture 1 page_.
 
+## Q. What is Cache hit?
+Ans: Suppose a query is hard parsed, then after some time the same query is run again so this time it will be soft parsed. Now if the same queries data block is already present in DB Buffer Cache then it is called Cache hit. 
+
+## Q. What is Cache miss?
+Ans: If the data block is not found in DB Buffer Cache, so the server process has to copy the data block from Data File and send it to DB Buffer Cache then it is called Cache Miss.
+
+## Q. What is the content of Control File.
+Ans: Control File is also called the heart of the database. It contains Database name, Database creation data and time, meta data of all the objects and data files, Checkpoint (CKPT) information & Backup Repository.
+
+## Q. What is the content of Redo log file?
+Ans: DML and DDL statements are stored in  Redo log file.
+
+## Q. What do we store of system01.dbf in Data File?
+Ans: In system01.dbf of Data File we store Data Dictionary physically.
+
+## Q. What do we store of sysaux01.dbf in Data File?
+Ans: In sysaux01.dbf in Data File we store hourly snapshot of Database. 
+
+## Q. What do we store of undo01.dbf in Data File?
+Ans: Every time we do a transaction, the old values are stored in undo01.dbf.  So that when every time we rollback the old values are taken from undo01.dbf and pasted in the original location. Now if we commit then the values stored in the undo01.dbf will be deleted.
+
+## Q. What is the use of temp01.dbf in Data File?
+Ans: Whenever we do some sorting or calculation or having clause in query if the PGA doesn't have any space then we use temp01.dbf.
+
+## Q. What do we store of user01.dbf in Data File?
+Ans: Whatever a user makes table or stores record in that table, that table and record information are stored in user01.dbf file. 
+
+## Q. 
