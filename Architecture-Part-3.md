@@ -57,4 +57,8 @@ Ans: Whenever we do some sorting or calculation or having clause in query if the
 ## Q. What do we store of user01.dbf in Data File?
 Ans: Whatever a user makes table or stores record in that table, that table and record information are stored in user01.dbf file. 
 
-## Q. 
+## Q. What are three files that are important for a database to start.
+Ans: They are:-
+ 1. The parameter files pfile and spfile
+ 2. Control File
+ 3. Data File  
