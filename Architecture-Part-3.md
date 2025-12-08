@@ -100,3 +100,18 @@ Ans: In this state the database is open.
 <img width="673" height="287" alt="image" src="https://github.com/user-attachments/assets/08b20e6d-9a8b-4dfa-84e8-3dfca93f6fd2" />
 
 Here as you can see after all the three states of nomount, mount and open finally when are exiting SQL and reentering it, we are not getting the message **"Connected to idle instance"**. We are getting the above shown message that means that our system now has all the information about our Database.]
+
+## Q. How to check which database is running from LINUX?
+code:  ps -ef | grep pmon
+
+<img width="658" height="87" alt="image" src="https://github.com/user-attachments/assets/3ecbfb4a-0977-4722-a6bb-573af45ad083" />
+
+[**Note:** As you can see that prod database is running. This was done previously. If the databse was closed  ten only the second line would have been displayed.]
+
+## Q. How to check how many database are in our server?
+code:  cat /etc/oratab
+
+<img width="685" height="454" alt="image" src="https://github.com/user-attachments/assets/2c2980af-cc12-4043-8890-2de85b271078" />
+
+## Q. How to check which database is running from SQL prompt?
+Code: 
