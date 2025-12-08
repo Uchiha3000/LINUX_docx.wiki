@@ -62,3 +62,8 @@ Ans: They are:-
  1. The parameter files pfile and spfile
  2. Control File
  3. Data File  
+
+## Q. What are the three states of a DB before it starts or open up?
+Ans:
+
+[Note: When the data base is closed the SGA section will not exist because it is not physical it is only a digital structure.]
