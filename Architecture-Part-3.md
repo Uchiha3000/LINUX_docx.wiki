@@ -31,8 +31,7 @@ When the server process picks up a query it parses it and hash code is generated
 Hard Parsing the normal process where a users query is parsed and hash code are made after that. Than they go through the same the same check of Library Cache and Data Dictionary finally leading to the Optimizer where multiple plans are made and the best plan  is chosen. For the full process check out _Architecture 1 page_.
 
 ## Q. What is Cache hit?
-Ans: Suppose a query is hard parsed, then after some time the same query is run again so this time it will be soft parsed. Now if the same queries data block is already present in DB Buffer Cache then it is called Cache hit. 
-
+Ans: Suppose a same query was run after some time, then DB Buffer Cache will have the data block of the previous query that is called Cache hit.
 ## Q. What is Cache miss?
 Ans: If the data block is not found in DB Buffer Cache, so the server process has to copy the data block from Data File and send it to DB Buffer Cache then it is called Cache Miss.
 
@@ -64,6 +63,40 @@ Ans: They are:-
  3. Data File  
 
 ## Q. What are the three states of a DB before it starts or open up?
-Ans:
+Ans: Nomount, Mount and Open state are the three states of a DB before it starts or open up.
 
 [Note: When the data base is closed the SGA section will not exist because it is not physical it is only a digital structure.]
+
+## Q. What is nomount state of a Database.
+
+<img width="568" height="311" alt="image" src="https://github.com/user-attachments/assets/6a896bd4-eb27-4198-a1d6-758f11081449" />
+
+Ans: 
+
+**Total System Global Area:** In nomount state of a data base the first thing that is done is creating a outline structure in the memory i.e. SGA area. This SGA areas size is 1543500144 bytes.
+
+**Fixed Size:** 
+
+**Variable Size:**
+
+**Database Buffers:** Now the Redo log Buffer Cache structure are made. It's size is 620756992 bytes. 
+
+[**Note:** This structures are made in nomount state of Database but they are empty.]
+
+## Q. What is mount state of a Database.
+
+<img width="252" height="80" alt="image" src="https://github.com/user-attachments/assets/c685576c-b609-4597-8a48-cec567d4c068" />
+
+
+Ans: In this mount state the Control file is read. Database name, Database creation data and time, meta data of all the objects and data files, Checkpoint (CKPT) information & Backup Repository, all these information that are stored in Control File are read. If any of the file are missing from the control file ten the Database will not open.
+
+## Q. What is open state of a Database.
+
+<img width="239" height="65" alt="image" src="https://github.com/user-attachments/assets/05cbce32-aff8-40bd-a2b7-413e92a1795e" />
+ 
+Ans: In this state the database is open.
+
+[ **Note:-**
+<img width="673" height="287" alt="image" src="https://github.com/user-attachments/assets/08b20e6d-9a8b-4dfa-84e8-3dfca93f6fd2" />
+
+Here as you can see after all the three states of nomount, mount and open finally when are exiting SQL and reentering it, we are not getting the message **"Connected to idle instance"**. We are getting the above shown message that means that our system now has all the information about our Database.]
