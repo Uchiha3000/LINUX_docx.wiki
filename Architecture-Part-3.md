@@ -36,7 +36,7 @@ Ans: Suppose a same query was run after some time, then DB Buffer Cache will hav
 Ans: If the data block is not found in DB Buffer Cache, so the server process has to copy the data block from Data File and send it to DB Buffer Cache then it is called Cache Miss.
 
 ## Q. What is the content of Control File.
-Ans: Control File is also called the heart of the database. It contains Database name, Database creation data and time, meta data of all the objects and data files, Checkpoint (CKPT) information & Backup Repository.
+Ans: Control File is also called the heart of the database. It contains Database name, Database creation data and time, metadata of all data files, Checkpoint (CKPT) information & Backup Repository.
 
 ## Q. What is the content of Redo log file?
 Ans: DML and DDL statements are stored in  Redo log file.
@@ -114,4 +114,53 @@ code:  cat /etc/oratab
 <img width="685" height="454" alt="image" src="https://github.com/user-attachments/assets/2c2980af-cc12-4043-8890-2de85b271078" />
 
 ## Q. How to check which database is running from SQL prompt?
-Code: 
+Code Step 1: desc v$database [This view gives you the option for finding database name, its stat, etc.]
+
+[**Note:** For situations like this where you are only allowed to use SQL, oracle has given 4000 views.  
+There are two types of view dynamic view and static view. All dynamic views has a prefix of **'v$'** and static views have a prefix of **'dba_'**. The examples are **v$database** and **dba_database**.]
+
+<img width="789" height="794" alt="image" src="https://github.com/user-attachments/assets/6b03aa34-a297-40e1-af4d-5f941e4f8eb5" />
+
+Code Step 2: select name, open_mode from v$database; [This step shows our database name which is prod and the open state of the database which is read and write mode.]
+
+<img width="532" height="270" alt="image" src="https://github.com/user-attachments/assets/0e5820ba-eb2c-4f2c-b181-d62aab75baf4" />
+
+## Q. How to show that our database is in mounted state.
+Code Step 1: startup mount [First take the DB to a mount state and yes you cna directly take the DB to a mount state after shutting it down.]
+
+Code Step 2:  select name, open_mode from v$database; [This step shows our database name which is prod and the open state of the database which is mounted.]
+
+<img width="456" height="318" alt="Screenshot 2025-12-09 155530" src="https://github.com/user-attachments/assets/7aa1a4f1-e3b4-455e-9853-983d7ddd2b45" />
+
+## Q. Can we connect to hr user when our database is in mounted state?
+code: conn hr/oracle
+Ans: NO, because although in mounted state of the database the system have read the Control file which the meta data of the Data Files and all user info are stored in user01.dbf file of data file, but since the Data File is closed we cannot connect to hr. Unless and util the Data File opens the system cannot access user information.
+
+<img width="554" height="302" alt="image" src="https://github.com/user-attachments/assets/0cb07733-a6ee-4fda-a328-8caf446c3c6b" />
+
+## As you can see from the image above we are no longer connected to oracle now how will I open my Database **"Warning: You are no longer connected to ORACLE."**.
+
+Code Step 1: conn / as sysdba [Connect to sys user]
+Code Step 2: alter database open; [Now alter your database state to open].
+
+<img width="307" height="170" alt="image" src="https://github.com/user-attachments/assets/7f61f110-fdcf-42ba-a348-dfcf0228f44a" />
+
+## Q. How to see all the 4000 views that was given by oracle as previously stated.
+code: select table_name from dict; [dict is the short form of dictonary.]
+
+<img width="733" height="273" alt="image" src="https://github.com/user-attachments/assets/2b66b745-5711-473d-80f9-b29690db78fc" />
+
+<img width="881" height="192" alt="image" src="https://github.com/user-attachments/assets/fb636bf8-e910-491a-9cb4-423719f6d948" />
+
+[**Note:** These views are all related to database.]
+
+## Q. How to find the Data file location in Data Base. 
+Code Step 1: desc dba_data_files
+
+<img width="731" height="389" alt="image" src="https://github.com/user-attachments/assets/8f76ba2d-3fda-4cee-a904-525b770ccc8c" />
+
+Code Step 2: col file_name a20[set the column size]
+
+Code Step 3: select file_name from dba_data_files; [Now the location of data files are shown] 
+
+<img width="795" height="819" alt="image" src="https://github.com/user-attachments/assets/10881ba6-bf60-4246-8e25-252b552497e0" />
