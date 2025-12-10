@@ -275,4 +275,58 @@ code: alter system set open_cursors=400 scope=both;
 
 <img width="1060" height="239" alt="image" src="https://github.com/user-attachments/assets/845bed51-1677-43e8-ba5e-b67e7e639b25" />
 
+## Q. How to change a parameter named 'processes' whose modifiable state is 'FALSE'?
+code: alter system set processes=400 scope=spfile;
+
+[Note: Since the modifiable state is FALSE we can't change the memory. So the only place where this parameter is modifiable is in spfile. But to see te effects of the parameter change we need to restart the database since the parameter is in FALSE state.]
+
+<img width="1006" height="426" alt="image" src="https://github.com/user-attachments/assets/421d338a-f753-4db4-af15-3cfdea951926" />
+
+<img width="939" height="602" alt="image" src="https://github.com/user-attachments/assets/c9551747-f72a-4614-a38e-df4c0d0e20c4" />
+
+## Q. What is the difference between static view & dynamic view.
+Ans: 
+
+**Dynamic view**
+* It's name starts with a prefix 'v$.......'. Example- v$datafile.
+* We can also execute dynamic views when our database is in mount state.
+* It takes data from control files. 
+
+<img width="623" height="857" alt="image" src="https://github.com/user-attachments/assets/d91a406b-a40e-4ae8-8dc7-4a1616ee089a" />
+
+[Note: We can execute dynamic views in the mount state of the database because it is taking data from control file, and control file has meta data of all the datafiles. Plus in mount state the control files are read by the system.]
+
+**Static View**
+* It's name start with a prefix 'dba_.......'. Example- dba_data_data_files.
+* We can only execute static views when our database is in open state.
+* It takes data from datafiles.
+
+[Note: Same things are stored in both the views.
+
+<img width="756" height="686" alt="image" src="https://github.com/user-attachments/assets/924ad68a-3c8b-4f96-9f37-f95177efe454" />
+<img width="795" height="388" alt="image" src="https://github.com/user-attachments/assets/cfb86df2-6dda-49c4-aa0d-27f88a212b61" />
+]
+
+## Q. Prove that static views can only be executed in open state of database.
+
+Step 1: Close the database and open it in mount state.
+code: startup mount
+
+<img width="525" height="165" alt="image" src="https://github.com/user-attachments/assets/cbc015ab-3012-474c-9ca4-f50084870dd4" />
+
+
+Step 2: Run the a query from the dynamic view. It will not run.
+code: select name from v$datafile;
+
+<img width="1012" height="136" alt="image" src="https://github.com/user-attachments/assets/16747726-7e75-4495-9e5a-cdb6f2909f6f" />
+
+Step 3: Change the database state to open.
+code: alter database open;
+
+<img width="276" height="100" alt="image" src="https://github.com/user-attachments/assets/98c0e073-2264-4176-b8d8-b2aefc06a8f9" />
+
+Step 4: Run the previous query again this time it run successfully.
+code: select name from v$datafile;
+
+<img width="541" height="215" alt="image" src="https://github.com/user-attachments/assets/3c430e85-44db-4856-88a3-d7f6de80a381" />
 
