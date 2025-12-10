@@ -164,3 +164,78 @@ Code Step 2: col file_name a20[set the column size]
 Code Step 3: select file_name from dba_data_files; [Now the location of data files are shown] 
 
 <img width="795" height="819" alt="image" src="https://github.com/user-attachments/assets/10881ba6-bf60-4246-8e25-252b552497e0" />
+
+## Q. How to know which parameter file is used to start the database is it spfile or pfile.
+code: show parameter spfile
+
+[Note: If the spfile location is shown then we can believe that the database has been started using spfile.]
+
+<img width="897" height="380" alt="image" src="https://github.com/user-attachments/assets/34472376-4ca5-4c9e-bde4-10470e4a7fa0" />
+
+## Q. How to start the database using pfile? 
+
+Code Step 1: Open a two terminals. In one terminal log into SQL prompt as sys user and start the DB. 
+
+<img width="961" height="523" alt="image" src="https://github.com/user-attachments/assets/7b5c5c8e-ac5b-4e26-b1f9-57e9f55e8471" />
+
+
+Code Step 2: show parameter spfile [Check which parameter file is used to start the DB].  
+
+<img width="782" height="111" alt="image" src="https://github.com/user-attachments/assets/0740b905-6362-4e56-b65e-2c147e5df2ce" />
+
+
+Code Step 3: cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs [Once the location of spfile is shown. Go to the second terminal and go to spfile location]. 
+
+<img width="745" height="165" alt="image" src="https://github.com/user-attachments/assets/1e6a568f-c483-472a-8b52-fd59e18f250a" />
+
+Code Step 5: mv spfileprod.ora spfileprod.ora_2025_Dec_9
+
+[Now once you are in the spfile location you can remove it or rename it so that the system can't find the spfile and is forced to use the pfile to start]. 
+
+<img width="797" height="330" alt="image" src="https://github.com/user-attachments/assets/576256c2-1d72-496c-917a-c277a81b3bba" />
+
+Code Step 6: 
+shu immediate 
+startup 
+
+[Shutdown the database and start it up again].
+
+<img width="401" height="254" alt="image" src="https://github.com/user-attachments/assets/b64143ad-41dc-4152-8124-130faedb5dbd" />
+
+Code Step 7: show parameter spfile [Now if the spfile location is empty then we can assume that the database has been started using pfile.]
+
+<img width="747" height="166" alt="image" src="https://github.com/user-attachments/assets/1cb89778-f9ca-4d3d-a64e-d3333f2bc2d9" />
+
+[Note: Generally database starts with spfile.]
+
+## Q. How to create pfile from spfile.
+code: create spfile from pfile.
+
+<img width="505" height="114" alt="image" src="https://github.com/user-attachments/assets/b4013b10-b6f8-44a8-acae-72fbcdbb04b2" />
+
+<img width="712" height="206" alt="image" src="https://github.com/user-attachments/assets/73da0675-f442-4b65-ba5d-7f8cae51e252" />
+
+## Q. what are the parameters in our servers database?
+code: desc v$parameter 
+[Note: This view will show all the parameters that are set in our database. Remember this view only works if our database is open.]
+
+<img width="783" height="656" alt="image" src="https://github.com/user-attachments/assets/c8b78c90-1c98-4c6d-9506-a27ef808f8df" />
+
+## Q. How to check which databases parameter can be changed?
+code: col name for a20
+code: col value for a20
+code: col issys_modifiable for a20
+code: select name, value, issys_modifiable from v$parameter;
+
+[Note: set the v$parameter views columns name, value, issys_modifiable to a20. Next display them so you can check which parameters are modifiable.]
+
+<img width="654" height="584" alt="image" src="https://github.com/user-attachments/assets/1c7f4a2a-80ee-428c-852d-c90a35e34ff8" />
+
+<img width="639" height="382" alt="image" src="https://github.com/user-attachments/assets/2e5a3ac8-7d41-4365-867f-217d1a47836d" />
+
+[Note: When we start the database all these parameters are stored in data file.]
+
+## Q. How to make changes in a databases parameter?
+Ans: If we want we can make changes in the pfile and open our database using it because it is a plain text file so editing it will be easier. But in industry we open our database using spfile and spfile is a binary file so changing parameter in my spfile cannot be done manually. We need SQL statements
+to change the parameters in spfile. 
+   
