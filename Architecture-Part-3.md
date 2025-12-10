@@ -236,6 +236,19 @@ code: select name, value, issys_modifiable from v$parameter;
 [Note: When we start the database all these parameters are stored in data file.]
 
 ## Q. How to make changes in a databases parameter?
-Ans: If we want we can make changes in the pfile and open our database using it because it is a plain text file so editing it will be easier. But in industry we open our database using spfile and spfile is a binary file so changing parameter in my spfile cannot be done manually. We need SQL statements
-to change the parameters in spfile. 
+Ans: If we want we can make changes in the pfile and open our database using it because it is a plain text file so editing it will be easier. But in industry we open our database using spfile and spfile is a binary file so changing parameter in my spfile cannot be done manually. We need SQL statements to change the parameters in spfile. 
    
+The field issys_modifiable tells us about our parameters modifiable options. There are three types of parameters modifiable states they are IMMEDIATE, FALSE and DEFERRED.
+
+1. IMMEDIATE- This means that any changes done in this parameter, effects will take place immediately.
+
+2. DEFERRED- This means that any changes done in this parameter, effects will only take place after restarting the session. Restarting the session would means logging off and logging in again.
+
+3. FALSE- This means that any changes done in this parameter, effects will only take place after restarting the database.
+
+For example we want to change the "open_cursors" parameter from 300 to 350. The below image shows a query which displays open_cursors parameter, value and it's modifiable state. 
+
+<img width="976" height="133" alt="image" src="https://github.com/user-attachments/assets/a815a206-1c4f-4a0f-af34-69662ff3dc34" />
+
+code: 
+ 
