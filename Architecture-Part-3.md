@@ -250,5 +250,16 @@ For example we want to change the "open_cursors" parameter from 300 to 350. The 
 
 <img width="976" height="133" alt="image" src="https://github.com/user-attachments/assets/a815a206-1c4f-4a0f-af34-69662ff3dc34" />
 
-code: 
+code: select name, value, issys_modifiable from v$parameter where upper(name) like 'OPEN_CURSORS';
+
+Now as you can see the value of open_cursors is 300, to change the paramaeter the query is 
+
+code: alter system set open_cursor scope=spfile;
+
+Now scope is the place where the alteration are made. Now changing the value in the spfile is okay, but the database has already been started after reading the spfile, so even we change the parameters in spfile it won't be immediately visible, but the issys_modifiable column says that the changes are immediate. For the changes to be visible we need to restart the database, but in industry we can't easily turn on and off the database easily. We need a lot of permissions from higher ups for that. So to show immediate changes we use this query.
+
+code: alter system set open_cursor scope=memory;
+
+<img width="1020" height="404" alt="image" src="https://github.com/user-attachments/assets/139b98de-217a-4f1a-af95-109117e59c03" />
+
  
