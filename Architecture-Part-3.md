@@ -330,3 +330,12 @@ code: select name from v$datafile;
 
 <img width="541" height="215" alt="image" src="https://github.com/user-attachments/assets/3c430e85-44db-4856-88a3-d7f6de80a381" />
 
+## Q. How to check out all the dynamic views in the database.
+code: select table_name from dict where table_name like 'V$%';
+
+[Note: We are searching for 'V$%' view names because dynamic views starts from 'v$'.]
+
+<img width="943" height="316" alt="image" src="https://github.com/user-attachments/assets/1cc4d6a9-bedd-48b3-9904-d09c30351e56" />
+
+<img width="947" height="186" alt="image" src="https://github.com/user-attachments/assets/cef3cf66-b2e4-408e-b1ea-a2dc969db677" />
+
