@@ -258,8 +258,21 @@ code: alter system set open_cursor scope=spfile;
 
 Now scope is the place where the alteration are made. Now changing the value in the spfile is okay, but the database has already been started after reading the spfile, so even we change the parameters in spfile it won't be immediately visible, but the issys_modifiable column says that the changes are immediate. For the changes to be visible we need to restart the database, but in industry we can't easily turn on and off the database easily. We need a lot of permissions from higher ups for that. So to show immediate changes we use this query.
 
-code: alter system set open_cursor scope=memory;
+code: alter system set open_cursors scope=memory;
 
 <img width="1020" height="404" alt="image" src="https://github.com/user-attachments/assets/139b98de-217a-4f1a-af95-109117e59c03" />
 
- 
+## Q. What will the value for open_cursors after restarting the database, will it remain 350 or change?
+
+<img width="954" height="380" alt="image" src="https://github.com/user-attachments/assets/a23f4868-8999-4cc6-9705-35ad8b231c78" />
+
+Ans:  It will change to 450 because database is starting again so it will read spfile and change the open_cursors parameter to 450.
+
+<img width="978" height="561" alt="image" src="https://github.com/user-attachments/assets/707a3604-2786-4f53-8ddd-b53133666631" />
+
+## Q. How to change the open_cursors parameter in both spfile and memory?
+code: alter system set open_cursors=400 scope=both;
+
+<img width="1060" height="239" alt="image" src="https://github.com/user-attachments/assets/845bed51-1677-43e8-ba5e-b67e7e639b25" />
+
+
