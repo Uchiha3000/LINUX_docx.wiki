@@ -21,5 +21,9 @@ Ans: the three states of log file active, inactive and current.
 * Inactive state-
 
 ## Q. What does it mean for a log group member if the group is of 10 mb size?
-Ans: It means that each member of the log group has a size of 10 mb 
+Ans: It means that each member of the log group has a size of 10 mb.
+
+## Q. What is log switch?
+Ans: If all the members files in group 1 have fully exhausted their space then LGWR process will start writing in Group 2, making group 1 state current and group 2 state active. This process is know as log switch.
+ 
 ## Q. How to create another Redo log group in Redo Log file?
