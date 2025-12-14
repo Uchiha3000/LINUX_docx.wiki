@@ -41,8 +41,6 @@ Ans: The it will again switch to group 1 rewriting all the contents of group 1.
 ## Q. What happens in the current state of member log file?
 Ans: When the log switches from group 1 to group 2, the group 2 enters the current state and group 1 enters active state. In the active state of group 1 it archives all it's contents to a different location. So that when the log switches from group 3 to group 1 again, rewriting all contents of group 1 to store new information, none of the data is lost.
   
-## Q. How to create another Redo log group in Redo Log file?
-## Q. How to create another Redo log member in Redo Log group?
 
 ## Q. What are the views for checking log file?
 Ans: The two views for checking log file are v$log and v$logfile.
@@ -92,4 +90,43 @@ code: alter system switch logfile;
  
 <img width="1107" height="457" alt="image" src="https://github.com/user-attachments/assets/58c10904-1926-43db-b6f2-c5fcb2ffba3b" />
 
-As you can see that we have shifted from group 3 to group 1 and as you can see that group 1 has been archived in inactive state and it has not been archived in current state.
+As you can see that we have shifted from group 3 to group 1. Now look closely when group 3 was in current state it was not archived because information was still being written on it, but the other two groups were archived because no new information is being written in them. Now when the group 3 goes to current state after being manually shifted, then it is not being archived because new information are being written in it. 
+
+[Note: When the log switches the group that is being archived is also shifted. Along with this full checkpoint information updates the sequence number that is in log file to control file and updating the header of Data file. It also writes all the dirty blocks into data file.]
+
+
+## Q. How to create another Redo log member in Redo Log group 1 ?
+Ans: 
+
+Step 1: Open two terminals in one you should be logged into SQL as sys user and in the other you should be in dollar prompt.
+
+Step 2: In the dollar prompt terminal go to dbs that is in oracle home. 
+
+<img width="676" height="185" alt="image" src="https://github.com/user-attachments/assets/8ff42cdf-de58-4d69-b324-d348cbee8158" />
+
+Step 3: In dbs create a directory called log in u01.
+
+<img width="461" height="112" alt="image" src="https://github.com/user-attachments/assets/30510f91-7379-42ba-b2f1-ba4a9dc7a92c" />
+
+Step 4: Now go to the SQL prompt terminal. 
+
+Step 5: In SQL prompt type the code given below to add a new member in group 1.
+
+<img width="923" height="230" alt="image" src="https://github.com/user-attachments/assets/2060d549-8cee-458f-88cc-73f36ba88929" />
+
+As you can see in the select prompt output, now in group 1 there are two members.
+ 
+## How to get more information on the member?
+Step 1: Check the description of the view v$logfile.
+code: desc v$logfile
+
+<img width="734" height="175" alt="image" src="https://github.com/user-attachments/assets/5849efaf-c3fa-48df-9e0b-c2306b6c206f" />
+
+Step 2: Set the column format of member to a20 and display the column named group#, status, member from the view v$logfile.
+code: col member for a20
+code: select group#, status, member from v$logfile;
+
+<img width="538" height="329" alt="image" src="https://github.com/user-attachments/assets/1e420581-627b-494b-a17b-f4c087c31c85" />
+
+
+## Q. How to create another Redo log group in Redo Log file?
