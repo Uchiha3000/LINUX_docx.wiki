@@ -128,5 +128,26 @@ code: select group#, status, member from v$logfile;
 
 <img width="538" height="329" alt="image" src="https://github.com/user-attachments/assets/1e420581-627b-494b-a17b-f4c087c31c85" />
 
+Now you can see all the locations of the member files. The last one is showing invalid because nothing is being written there right now.
+
+## Q. Write a query to  display all the groups, members, sequence, status and size?
+Ans: Since not all the columns are presernt in a single view so we will have to use inner join on both v$log and v$logfile view. 
+
+code: select e.group#,e.members, e.sequence#, e.status,e.bytes/1024/1024 "Size in MB", d.member from v$log e inner join v$logfile d on e.group#=d.group#;
+
+<img width="1415" height="546" alt="image" src="https://github.com/user-attachments/assets/f781c2d5-65da-4991-a542-1e68263dd1c6" />
+ 
+
 
 ## Q. How to create another Redo log group in Redo Log file?
+code: alter database add logfile group 4 '/u01/app/oracle/oradata/PROD/redo04.log' size 10M;
+
+<img width="1516" height="436" alt="image" src="https://github.com/user-attachments/assets/23b079b8-55f9-4850-a888-9cb448fb50c2" />
+
+The group is now in unused state. To switch that  we use log switch manually.
+
+code: alter system switch logfile;
+
+<img width="1403" height="599" alt="image" src="https://github.com/user-attachments/assets/303a3024-1dc1-4b4f-a542-8dd1a2b8a44c" />
+
+After switching up the log a few times now we can see that the new log group is also being used as indicated by the increase in sequence number and change in status from 'UNUSED' to 'ACTIVE'. 
