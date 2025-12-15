@@ -58,7 +58,7 @@ Ans: Whatever a user makes table or stores record in that table, that table and 
 
 ## Q. What are three files that are important for a database to start.
 Ans: They are:-
- 1. The parameter files pfile and spfile
+ 1. The parameter files pfile and spfile (pfile- parameter file and spfile- server parameter file)
  2. Control File
  3. Data File  
 
