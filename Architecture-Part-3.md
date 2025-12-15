@@ -82,6 +82,7 @@ Ans:
 **Database Buffers:** Now the Redo log Buffer Cache structure are made. It's size is 620756992 bytes. 
 
 [**Note:** This structures are made in nomount state of Database but they are empty.]
+[**Note:** In the no mount state the structure of logical area is created along with the background process. The logical area structure is created because in no mount state the system read the parameter files i.e. spfile o pfile.]
 
 ## Q. What is mount state of a Database.
 
