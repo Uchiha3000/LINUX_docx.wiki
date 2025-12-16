@@ -26,7 +26,7 @@ There are two control files in opur database right now, and their locations are 
 ## Q. How will the two control file work, will the CKPT process write in them one at a time o both at the same time?
 Ans: It will write the same content at the same time.
 
-## Q. How to create another control file?
+## Q. How to create another control file or multiplexing control file using spfile?
 Ans: 
 Step 1: Open two terminals, login to on of the terminal as sys user in sql and on the other terminal open dollar prompt of LINUX.
 
