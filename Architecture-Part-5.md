@@ -114,21 +114,40 @@ Now as you can see there are three control files.
 Ans: No, we can't create a control file while our database is running with pfile because the scope only exists for spfile, memory and both.
 
 ## Q. How to create another control file using pfile?
+
 Step 1: First of all close the database in SQL terminal.
+
 Step 2: Go to the dollar prompt termnal and open the pfile named 'initprod.ora'. 
 
 code: vi initprod.ora
 
+<img width="384" height="53" alt="image" src="https://github.com/user-attachments/assets/c57c81a0-c27e-4bc5-b1c8-009b1b369751" />
+
 Step 3: In the pfile edit the control file location by adding the new control file location i.e. '/u01/control/control04.ctl'. Then save it.
 
-Step 4: Go to the SQL prompt and open the database using pfile.
+<img width="1841" height="955" alt="image" src="https://github.com/user-attachments/assets/7f1450cf-211f-48d8-958a-2f992a183d08" />
+
+Step 4: Now make a copy of control03.ctl file and rename it as control04.ctl
+
+code: cp /u01/control/control03.ctl /u01/control/control04.ctl
+
+<img width="791" height="65" alt="image" src="https://github.com/user-attachments/assets/e17349ee-400c-401d-96c1-61f92ef98c3e" />
+
+Step 5: Go to the SQL prompt and open the database using pfile.
 
 code: startup pfile=/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initprod.ora
 
-Step 5: Check whether the database was started using the pfile or not.
+<img width="700" height="180" alt="image" src="https://github.com/user-attachments/assets/fa69b890-79a3-41af-9ab9-a36b55fef6cd" />
+
+Step 6: Check whether the database was started using the pfile or not.
 
 code: show parameter spfile
 
-Step 6: Check the control files.
+<img width="713" height="110" alt="image" src="https://github.com/user-attachments/assets/8ec43286-38b9-42ad-a7d8-762084336f26" />
+
+Step 7: Check the control files.
 
 code: show parameter control_files 
+
+<img width="810" height="181" alt="image" src="https://github.com/user-attachments/assets/a2a2332f-37a1-42a8-84fa-8adf65d712cc" />
+
