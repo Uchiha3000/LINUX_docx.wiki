@@ -109,3 +109,26 @@ code: show parameter control_files
 <img width="813" height="201" alt="image" src="https://github.com/user-attachments/assets/73299699-e6db-451c-b733-3ff85964d12c" />
 
 Now as you can see there are three control files.  
+
+## Q. Can we create a control file while our database is running with pfile?
+Ans: No, we can't create a control file while our database is running with pfile because the scope only exists for spfile, memory and both.
+
+## Q. How to create another control file using pfile?
+Step 1: First of all close the database in SQL terminal.
+Step 2: Go to the dollar prompt termnal and open the pfile named 'initprod.ora'. 
+
+code: vi initprod.ora
+
+Step 3: In the pfile edit the control file location by adding the new control file location i.e. '/u01/control/control04.ctl'. Then save it.
+
+Step 4: Go to the SQL prompt and open the database using pfile.
+
+code: startup pfile=/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initprod.ora
+
+Step 5: Check whether the database was started using the pfile or not.
+
+code: show parameter spfile
+
+Step 6: Check the control files.
+
+code: show parameter control_files 
