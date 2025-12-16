@@ -23,7 +23,7 @@ code: show parameter control_files
 
 There are two control files in opur database right now, and their locations are "/u01/app/oracle/oradata/PROD/control01.ctl" and  "/u01/app/oracle/fast_recovery_area/PROD/control02.ctl"
 
-## Q. How will the two control file work, will the CKPT process write in them one at a time o both at the same time?
+## Q. How will the two control file work, will the CKPT process write in them one at a time or both at the same time?
 Ans: It will write the same content at the same time.
 
 ## Q. How to create another control file or multiplexing control file using spfile?
@@ -56,4 +56,56 @@ Step 6: Now if we restart the database and check we can see that three control f
 
 <img width="826" height="400" alt="image" src="https://github.com/user-attachments/assets/1e4317f4-0e23-472b-8890-d7f9ea10f194" />
 
- 
+## Q. How many ways are there for us to start our database using pfile?
+Ans: There are two ways:-
+
+1. Since the database uses spfile as default for starting. So if we rename it the system can't find the spfile, thus forcing it to use pfile to start the database. 
+
+2. The second way is to use pfile using SQL command.
+code: startup pfile=/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initprod.ora
+
+## Q. How to create another control file or multiplexing control file using spfile?
+Ans: Since the control files is already created in the location '/u01/control/control03.ctl' we don't need to do it again. So we do this:-
+
+Step 1: Go to the terminal where LINUX is already open and go to the file location '/u01/app/oracle/product/19.0.0/dbhome_1/dbs'.
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+
+<img width="622" height="22" alt="image" src="https://github.com/user-attachments/assets/1c514a04-4df5-442f-9ef6-4af9383ee552" />
+
+Step 2: Check if you already have pfile, if you have just edit the pfile's control file location. 
+
+code: vi initprod.ora
+
+<img width="389" height="49" alt="image" src="https://github.com/user-attachments/assets/47b59ae2-62c2-4597-900a-dd9ea748ea44" />
+
+<img width="1426" height="872" alt="image" src="https://github.com/user-attachments/assets/95b38735-7f15-403f-8538-ec8fce0d9a7c" />
+
+The new control file location is in the green box.
+
+Step 3: Go to the SQL prompt terminal and shutdown the database.
+
+code: shu immediate
+
+<img width="316" height="75" alt="image" src="https://github.com/user-attachments/assets/9319525f-56ac-44af-8cdf-3a1ac26e9e44" />
+
+Step 4: Start the database using this command.
+
+code: startup pfile=/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initprod.ora 
+
+<img width="714" height="175" alt="image" src="https://github.com/user-attachments/assets/59b0e79a-c9a2-4666-a00e-6724efdf0696" />
+  
+Step 5: After the database opens check if the database is opened by pfile.
+
+code: show parameter spfile
+
+<img width="718" height="91" alt="image" src="https://github.com/user-attachments/assets/ff6d910e-3bd1-4249-a1d0-5e193aa1278e" />
+
+Since the spile location is empty then we can assume it has successfully started the database using pfile.  
+Step 6: Now check your control files locations.
+
+code: show parameter control_files
+
+<img width="813" height="201" alt="image" src="https://github.com/user-attachments/assets/73299699-e6db-451c-b733-3ff85964d12c" />
+
+Now as you can see there are three control files.  
