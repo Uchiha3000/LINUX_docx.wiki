@@ -158,4 +158,44 @@ From the image below we can identify which are physical and logical.
 <img width="767" height="677" alt="image" src="https://github.com/user-attachments/assets/66487bc1-790d-47a0-9931-6674f9220288" />
 
 ## Which tablespace contain which file and their name?
+Ans: We can find it out using the the dynamic view named dba_data_files.
+
+Step 1: View he columns of the view.
+
+code: desc dba_data_files
+
+<img width="805" height="327" alt="image" src="https://github.com/user-attachments/assets/1db5346a-9eae-4500-88f9-c0cc90e12456" />
+
+Step 2: Set the column sizes.
+
+code: col file_name for a30
+code: col tablespace_name for a30
+
+<img width="339" height="36" alt="image" src="https://github.com/user-attachments/assets/e1266b6c-4034-4230-9821-efc8e0ff36e4" />
+
+Step 3: Check the columns.
+
+code:  select file_name, tablespace_name, bytes/1024/1024 "Size in Mb" from dba_data_files;
+
+<img width="804" height="335" alt="image" src="https://github.com/user-attachments/assets/e97f5ed4-47c4-4117-bed0-d80288d7cd00" />
+
+## How to create a tablespace ?
 Ans: 
+
+Step 1: Create the tablespace using this command.
+
+code: create tablespace shadata datafile '/u01/app/oracle/oradata/PROD/shadata01.dbf' size 10M;
+
+<img width="870" height="58" alt="image" src="https://github.com/user-attachments/assets/96143c16-8c8d-4729-8abd-1c080c580532" />
+
+Step 2: Check if the tablespace has been created or not.
+
+code:  select file_name, tablespace_name, bytes/1024/1024 "Size in Mb" from dba_data_files;
+
+<img width="820" height="402" alt="image" src="https://github.com/user-attachments/assets/adcc9b2c-b838-4c69-a48d-978d79f7fc8c" />
+
+Step 3: Check if the file exits in dollar prompt.
+
+code: ls -l /u01/app/oracle/oradata/PROD/
+
+<img width="632" height="299" alt="image" src="https://github.com/user-attachments/assets/c9efb80e-52ad-4293-8f6c-a6204a974857" />
