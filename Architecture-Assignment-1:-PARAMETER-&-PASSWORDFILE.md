@@ -2,6 +2,7 @@
 
 ## Create pfile from spfile to location '/home/oracle/init<sid.ora>'
 
+Step 1: Create pfile from spfile
 ## Create password file with sys password as oraclel
 ## Create parameter file in different location /u0l & start the DB to up and running condition.
 ## How to check all parameters associated with database?
