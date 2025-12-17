@@ -1,6 +1,6 @@
 # Architecture Assignment 1 : PARAMETER & PASSWORDFILE
 
-## Create pfile from spfile to location '/home/oracle/init<sid.ora>'
+## Q. Create pfile from spfile to location '/home/oracle/init<sid.ora>'
 Step 1: Create two terminal, in one terminal login to SQL prompt as sys user and on the other terminal keep the LINUX open in dollar prompt.
  
 Step 2: In the SQL terminal open the database and type "Create pfile from spfile".
@@ -30,9 +30,9 @@ Here you can see that the pfile has been successfully copied.
  
 
 
-## Create password file with sys password as oracle1
+## Q. Create password file with sys password as oracle1
 
-## Create parameter file in different location /u0l & start the DB to up and running condition.
+## Q. Create parameter file in different location /u0l & start the DB to up and running condition.
 
 Step 1: From the dollar prompt copy the pfile from old location to a new location.
 
@@ -64,14 +64,14 @@ code: show parameter spfile
 
 <img width="751" height="159" alt="image" src="https://github.com/user-attachments/assets/38cd3f1e-b8b7-4484-b14b-f2d87a87ccd2" />
 
-## How to check all parameters associated with database?
+## Q. How to check all parameters associated with database?
 Ans: This view will show all the parameters that are set in our database. Remember this view only works if our database is open.
 
 code: desc v$parameter
 
 <img width="735" height="405" alt="image" src="https://github.com/user-attachments/assets/1669b31a-1b54-4d6b-8458-40d26d0b876a" />
 
-## How to change specific parameters with Scope-both/spfile/memory?
+## Q. How to change specific parameters with Scope-both/spfile/memory?
 Step 1: Change the database starting from pfile to spfile and check wheather the database  has been started using spfile or not.
 
 code: shu immediate
@@ -80,7 +80,7 @@ code: show parameter spfile;
 
 <img width="902" height="456" alt="image" src="https://github.com/user-attachments/assets/f4717228-5d43-4f3f-ab6f-1ee6bf06b792" />
 
-Step 2: We will change the parameter named 'OPEN_CURSOR'. Find the valueof open_cursor.
+Step 2: We will change the parameter named 'OPEN_CURSOR'. Find the value of open_cursor.
 
 code: select name, value, issys_modifiable from v$parameter where upper(name)='OPEN_CURSORS';  
 
@@ -118,7 +118,7 @@ code: select name, value, issys_modifiable from v$parameter where upper(name)='O
 
 <img width="904" height="207" alt="image" src="https://github.com/user-attachments/assets/395bde32-6e8c-4874-8457-98e2f5ba8e8d" />
 
-## How to check which parameter files required DB bounce for the changes to get reflected?
+## Q. How to check which parameter files required DB bounce for the changes to get reflected?
 Ans: By typing the code below we can check which Database parameter require DB Bounce or restarting the database.
 
 code: select name, value, issys_modifiable from v$parameter;
@@ -128,13 +128,13 @@ code: select name, value, issys_modifiable from v$parameter;
 
 The parameters which has a FALSE written in ISSYS_MODIFIABLE column needs the DB Bounce.
 
-##  How to check which parameter files which can be change dynamically ?
+##  Q. How to check which parameter files which can be change dynamically ?
 code: select name, value, issys_modifiable from v$parameter where upper(issys_modifiable)='IMMEDIATE';
 
 <img width="951" height="269" alt="image" src="https://github.com/user-attachments/assets/ec8e05cc-34e6-4a03-abef-6369695dfd1c" />
 <img width="492" height="344" alt="image" src="https://github.com/user-attachments/assets/d1d3ec55-e566-484f-a20c-1416687c25bd" />
 
-##  How to check which parameter files cannot be changed?
+##  Q. How to check which parameter files cannot be changed?
 code: select name, value, issys_modifiable from v$parameter where upper(issys_modifiable)='FALSE';
 
 <img width="882" height="281" alt="image" src="https://github.com/user-attachments/assets/93007120-5261-4553-b090-c5a119b93f72" />
