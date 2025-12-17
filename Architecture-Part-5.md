@@ -151,4 +151,11 @@ code: show parameter control_files
 
 <img width="810" height="181" alt="image" src="https://github.com/user-attachments/assets/a2a2332f-37a1-42a8-84fa-8adf65d712cc" />
 
-## 
+## What are logical and physical things? Show their hierarchy ?
+Ans: Oracle Data blocks have control over OS Data Block, multiple Oracle Data Block combine to form Extend, multiple Extend combine to form Segment, multiple Segment combine to Table Space, multiple Table space combine to form Database.  Inside table space we have a physical Data File. 
+From the image below we can identify which are physical and logical.
+
+<img width="767" height="677" alt="image" src="https://github.com/user-attachments/assets/66487bc1-790d-47a0-9931-6674f9220288" />
+
+## Which tablespace contain which file and their name?
+Ans: 
