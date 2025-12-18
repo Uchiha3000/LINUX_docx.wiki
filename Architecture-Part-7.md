@@ -21,3 +21,29 @@ Ans:
 OS Data Block: At the end of the day computer only understands binary language. When  we install OS, we also create OS Data block. It manages tracks and sectors. It is a physical block. 
 
 Oracle Data Block: In hierarchy Oracle Data Block goes above OS Data Block. It is a logical data block that Oracle created it self to store its data because it doesn't want to store its data in OS Data Block.
+
+Extend: Multiple Oracle Data block likely 3 to 5, combine to form Extend. 
+
+Segment: 3 to 4 Extends combine to form Segments. 
+
+Tablespace: 3 to 4 Segments combine to form Tablespace. 
+
+Data Files: These files like System01.dbf, sysaux01.dbf, undo01.dbf, temp01.dbf and users01.dbf they are all stored under individual table space. Each data file should be under a tablespace it is compulsory. It is a physical entity.
+
+Database: Combination of multiple tablespace form a Database. DB are always logical entity. 
+
+<img width="820" height="785" alt="image" src="https://github.com/user-attachments/assets/ccd791de-10e4-4bf2-ba91-8448640ca0c6" />
+
+## Q. How to check our data files in SQL and LINUX?
+Ans: 
+In LINUX dollar prompt:-
+code: cd /u01/app/oracle/oradata/PROD/
+code: ls -l
+
+<img width="827" height="522" alt="image" src="https://github.com/user-attachments/assets/93108dbd-303d-4ce6-bd8d-cf9464c20df1" />
+
+
+In SQL the code would be:-
+code: desc dba_data_files  
+
+<img width="786" height="402" alt="image" src="https://github.com/user-attachments/assets/16d8c96f-d191-49f3-85d6-4f6578138799" />
