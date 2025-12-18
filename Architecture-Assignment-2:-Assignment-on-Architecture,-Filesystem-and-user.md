@@ -1,0 +1,90 @@
+# Architecture Assignment 2: Assignment on Architecture, Filesystem and user
+
+## 1. How to check SGA size
+code: desc v$sga 
+code: select name, value,con_id from v$sga;
+
+<img width="720" height="119" alt="image" src="https://github.com/user-attachments/assets/eb4be31b-1c96-4571-bdee-7a3307a04a22" />
+
+<img width="441" height="239" alt="image" src="https://github.com/user-attachments/assets/1e7c88c5-6a06-409a-b5ed-46e99dffdea4" />
+
+## 2. How to check database up/running
+
+code: desc v$instance
+code: select status from v$instance;
+
+<img width="757" height="482" alt="image" src="https://github.com/user-attachments/assets/aaf20573-a0f9-42cb-9b0f-67619aa7117f" />
+
+<img width="398" height="105" alt="image" src="https://github.com/user-attachments/assets/46e29501-87de-4c48-8384-67695be86a86" />
+
+## 3. How to check Processes up/running
+
+## 4. How to check Tablespace size
+
+code: desc DBA_TABLESPACES
+code: select tablespace_name, max_size from dba_tablespaces;
+
+<img width="750" height="718" alt="image" src="https://github.com/user-attachments/assets/0c9eb949-dd17-4d56-9018-bf464813b8b7" />
+
+<img width="571" height="278" alt="image" src="https://github.com/user-attachments/assets/b4578d04-8f3b-4e5d-9317-6aaf4f336b4e" />
+
+## 5. How to resize datafile
+## 6. How to offine datafile
+## 7. How to change processes parameter value
+
+code: select name, value, issys_modifiable from v$parameter where upper(name)='PROCESSES';
+
+code: alter system set processes=450 scope=spfile;
+
+code: shu immediate
+
+code: startup
+
+code: select name, value, issys_modifiable from v$parameter where upper(name)='PROCESSES';
+
+<img width="878" height="107" alt="image" src="https://github.com/user-attachments/assets/1aeab541-9c29-46a7-b95d-0420eab3841a" />
+<img width="899" height="531" alt="image" src="https://github.com/user-attachments/assets/a0da2560-1a2f-4a44-95ff-2acdd258bb65" />
+
+## 8. How to check archive location
+## 9. How to check datafile location
+## 10. How to check controlfile location
+## 11. How to check password file location
+## 12. How to check alert log file location
+## 13. How to check redolog file location
+## 14. How to drop tablespace
+## 15. How to drop datafile
+## 16. How to create pfile from spfile
+## 17. How to create spfile from pfile
+## 18. How to check maxsize of the datafile
+## 19. How to create bigfile Tablespace
+## 20. How to create temporary tablepsace
+## 21. How to create undo tablespace
+## 22. How to start database nomount
+## 23. How to start database mount
+## 24. How to switch logfile
+## 25. Create tablespace myprod and datafile myprod01.dbf
+## 26. Create user SHA
+## 27. Give quota 2GB to user SHA
+## 28. Increase the quota size 2GB to 5GB
+## 29. Give system permission to user SHA
+## 30. Drop the user SHA
+## 31. Create another user with your first name and Set myprod as default tablespace
+## 32. Give system privileges permission to user
+## 33. Give select, Insert privileges of Employees table to your name user
+## 34. Change the password of your name user
+## 35. How to unlock user
+## 36. How to check user login time
+## 37. how to check user last login time
+## 38. How to check users object privileges
+## 39. How to check users system privileges
+## 40. How to check active and inactive session
+
+## 41. How to check how many usre in database
+## 42. Create a synonym for hr.employees table
+## 43. Write a script to grant all privileges of hr user to your name user
+## 44. create a role rolename like Role_1
+## 45. How to give system privileges to role_1
+## 46. How to give object privileges to role_1
+## 47. How to give role_1 privileges to new role
+## 48. How to drop role
+
