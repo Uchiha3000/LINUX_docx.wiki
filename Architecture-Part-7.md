@@ -47,3 +47,58 @@ In SQL the code would be:-
 code: desc dba_data_files  
 
 <img width="786" height="402" alt="image" src="https://github.com/user-attachments/assets/16d8c96f-d191-49f3-85d6-4f6578138799" />
+
+code: col file_name for a20
+code: col tablespace_name for a20
+code: select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", online_status from dba_data_files;
+
+<img width="1145" height="509" alt="image" src="https://github.com/user-attachments/assets/75c39202-9503-4ccb-aaa6-7f642833e6aa" />
+
+## Q. How many types of data files are there in tablespace?
+Ans: They are small file and big file. By default we create small file. 
+ 
+## Q. How many datafiles can be stored in tablespace?
+Ans: There are 1022 number of data file that can be stored in a tablespace, or can be created in a single tablespace.
+
+## Q. What is the maximum size of one data file?
+Ans: If 1 Oracle Data Block size is of 8kb then 1 datafile size will be 32 GB. If 1 Oracle Data Block size is of 4kb then 1 datafile size will be 14 GB. It depends on Oracle Data block size. 
+
+## Q. How to create tablespace?
+Ans: 
+code: create tablespace icwr datafile '/u01/app/oracle/oradata/PROD/icwr01.dbf' size 10M ;
+
+[create tablespace tablespace-name datafile 'new-project-file-path' size 10M ;]
+
+<img width="838" height="149" alt="image" src="https://github.com/user-attachments/assets/c74290ac-3965-4eb9-8317-bb5a5677ea80" />
+
+In the second terminal where dollar prompt is open go to the file PROD file location.
+
+code: cd /u01/app/oracle/oradata/PROD
+
+code: ls -l 
+
+<img width="681" height="350" alt="image" src="https://github.com/user-attachments/assets/892bfa24-e6de-4609-9f73-a3e84c82c986" />
+
+## Q. How to check the tablespace name under which the newly created data file exists.
+
+code: select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", online_status from dba_data_files;
+
+<img width="1059" height="684" alt="image" src="https://github.com/user-attachments/assets/0f4431b2-ff09-42e4-9b00-9158b7043d43" />
+
+## How to create another datafile under the ICWR tablespace?
+code: alter tablespace icwr add datafile '/u01/app/oracle/oradata/PROD/icwr02.dbf' size 20M autoextend on maxsize 200M; 
+
+<img width="1114" height="812" alt="image" src="https://github.com/user-attachments/assets/a79b4958-d1e5-495e-b4e4-246edb277dbc" />
+
+## Q. In the code "alter tablespace icwr add datafile '/u01/app/oracle/oradata/PROD/icwr02.dbf' size 20M autoextend on maxsize 200M;" why is **autoextend on maxsize 200M;** important?
+
+Ans: Here our datafile size is set to 20 mb, but while the system writes in the icwr02.dbf datafile and fill up the whole 20 mb space, then the datafile size will auto extend upto 200mb space. It won't directly extend up to 200mb but it will continuously increase the space by 20mb. The file size will go like this 20mb, 40mb, 60mb, 80mb......200mb.
+
+## Q. How to resize a already created datafile?
+code: alter database datafile '/u01/app/oracle/oradata/PROD/icwr02.dbf' resize 50M;
+
+Next check the datafile size has been resized to 50mb.
+
+code: select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", online_status from dba_data_files;
+
+<img width="1140" height="790" alt="image" src="https://github.com/user-attachments/assets/9014f286-db2a-44eb-aed6-c76f72b6ed8a" />
