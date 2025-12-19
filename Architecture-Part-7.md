@@ -102,3 +102,35 @@ Next check the datafile size has been resized to 50mb.
 code: select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", online_status from dba_data_files;
 
 <img width="1140" height="790" alt="image" src="https://github.com/user-attachments/assets/9014f286-db2a-44eb-aed6-c76f72b6ed8a" />
+
+## Q. What does this online column represents in the view dba_data_files?
+
+<img width="1183" height="682" alt="image" src="https://github.com/user-attachments/assets/5aac82ce-1d7b-4a29-81b3-c9c083bcc0e9" />
+
+Ans: This online means that we can still input data in the tablespace.  Offline means that we can't insert, update, delete in this tablespace.
+
+## Q. How to offline and online a data file?
+
+**OFFLINE**
+code: alter tablespace icwr offline;
+
+<img width="1078" height="783" alt="image" src="https://github.com/user-attachments/assets/5ed29689-ca5d-4420-a63a-7ab59add202c" />
+
+**ONLINE**
+code: alter tablespace icwr online;
+
+<img width="1133" height="789" alt="image" src="https://github.com/user-attachments/assets/121e0246-a125-45bb-aa1b-3de1a293ae1e" />
+
+## Q. How to delete tablespace including all its content and data file?
+code: drop tablespace icwr including contents and datafiles;
+
+<img width="544" height="96" alt="image" src="https://github.com/user-attachments/assets/f5ac729b-0b22-4876-a3f7-94b7d66cfb12" />
+
+<img width="1123" height="519" alt="image" src="https://github.com/user-attachments/assets/4dea3e2d-4904-4bce-83d5-4dcd35ec3b20" />
+
+[Note: The default tablespace that are already there, can't be deleted but the tablespace that we make can be deleted. AMong the data files we cannot delete system & sysaux files.]
+
+## Q. How to find out the size of our database or all data fle?
+code: select sum(bytes)/1024/1024 "Size in MB" from dba_data_files;
+
+<img width="634" height="169" alt="image" src="https://github.com/user-attachments/assets/0b5cf385-288e-4d01-a816-0c7c547803e6" />
