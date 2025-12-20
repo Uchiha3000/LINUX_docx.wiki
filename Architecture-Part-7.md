@@ -130,7 +130,18 @@ code: drop tablespace icwr including contents and datafiles;
 
 [Note: The default tablespace that are already there, can't be deleted but the tablespace that we make can be deleted. AMong the data files we cannot delete system & sysaux files.]
 
-## Q. How to find out the size of our database or all data fle?
+## Q. How to find out the size of our database or all data file?
+
+With static view named dba_data_files:-
+
 code: select sum(bytes)/1024/1024 "Size in MB" from dba_data_files;
 
 <img width="634" height="169" alt="image" src="https://github.com/user-attachments/assets/0b5cf385-288e-4d01-a816-0c7c547803e6" />
+
+
+With dynamic view named v$datafile:-
+
+code: desc v$datafile 
+code: col name for a20
+## Q. How to delete a datafile?
+Ans: 
