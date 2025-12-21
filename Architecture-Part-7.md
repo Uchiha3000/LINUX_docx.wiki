@@ -138,10 +138,39 @@ code: select sum(bytes)/1024/1024 "Size in MB" from dba_data_files;
 
 <img width="634" height="169" alt="image" src="https://github.com/user-attachments/assets/0b5cf385-288e-4d01-a816-0c7c547803e6" />
 
+## Q. Display the data file name, location and tablespace number?
+Ans: 
 
-With dynamic view named v$datafile:-
+Step 1:  With dynamic view named v$datafile:-
 
 code: desc v$datafile 
 code: col name for a20
+code: select name, ts# from v$datafile;
+
+Step 2: With dynamic view named v$tablespace:-
+
+code: desc v$tablespace
+code: select e.name, e.ts#, d.name, from v$tablespace e, v$tablespace d where e.ts#=d.ts#;
+
+## Q. Difference between small file and big file ?
+Ans: 
+**Big file**
+
+* In 1 tablespace there can only be 1 big data file.
+
+* For a big file we can create it of any size. There  is no restriction for big file size, we can even create a big file of 1 tb. 
+
+**Small File**
+
+* In 1 tablespace there can only be 1022 small data file.
+
+* For a small file we can only store upto 32 gb. We can create another small data file to utilize the remaining space. 
+
+## Q. How to check if a big file is present in the database or not?
+code: select ts#, name, bigfile from v$tablespace;
+ 
+## Q. How to create a tablespace along with big file?
+Ans: 
+
 ## Q. How to delete a datafile?
 Ans: 
