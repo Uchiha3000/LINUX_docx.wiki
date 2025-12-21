@@ -158,7 +158,7 @@ Ans:
 
 * In 1 tablespace there can only be 1 big data file.
 
-* For a big file we can create it of any size. There  is no restriction for big file size, we can even create a big file of 1 tb. 
+* For a big file we can create it of any size. There  is no restriction for big file size, we can even create a big file of 1 tb. So no limitation of extension that we face in small file. 
 
 **Small File**
 
@@ -169,8 +169,11 @@ Ans:
 ## Q. How to check if a big file is present in the database or not?
 code: select ts#, name, bigfile from v$tablespace;
  
-## Q. How to create a tablespace along with big file?
-Ans: 
+## Q. How to create a tablespace along with big file in it?
+Ans:
+code: create bigfile tablespace supriya datafile '/u01/app/oracle/oradata/PROD/supriya01.dbf' size 512M;
+ 
+[The first name after mentioning tablespace is the tablespace name while the name in the file path is file name. Although there is no limit to extension in big data file we need to write the code for extension.]
 
 ## Q. How to delete a datafile?
 Ans: 
