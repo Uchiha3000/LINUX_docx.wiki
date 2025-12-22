@@ -144,7 +144,9 @@ Ans:
 Step 1:  With dynamic view named v$datafile:-
 
 code: desc v$datafile 
+
 code: col name for a20
+
 code: select name, ts# from v$datafile;
 
 <img width="650" height="672" alt="image" src="https://github.com/user-attachments/assets/fbc89308-8ef1-4888-8288-02d7670b66ee" />
@@ -154,7 +156,12 @@ code: select name, ts# from v$datafile;
 Step 2: With dynamic view named v$tablespace:-
 
 code: desc v$tablespace
-code: select e.name, e.ts#, d.name, from v$tablespace e, v$tablespace d where e.ts#=d.ts#;
+
+code: select e.name, e.ts#, d.name from v$tablespace e, v$tablespace d where e.ts#=d.ts#;
+
+<img width="804" height="201" alt="image" src="https://github.com/user-attachments/assets/27bc2757-4261-4aa6-81ee-fe9c68babde2" />
+
+<img width="837" height="285" alt="image" src="https://github.com/user-attachments/assets/81ca898f-f29c-4cb3-ad1f-c01da4280a4c" />
 
 ## Q. Difference between small file and big file ?
 Ans: 
@@ -172,10 +179,16 @@ Ans:
 
 ## Q. How to check if a big file is present in the database or not?
 code: select ts#, name, bigfile from v$tablespace;
+
+<img width="493" height="284" alt="image" src="https://github.com/user-attachments/assets/72dd41ef-746f-4b06-b6c3-229b8d4de149" />
+
  
 ## Q. How to create a tablespace along with big file in it?
 Ans:
 code: create bigfile tablespace supriya datafile '/u01/app/oracle/oradata/PROD/supriya01.dbf' size 512M;
+
+<img width="945" height="352" alt="image" src="https://github.com/user-attachments/assets/4d56585d-6db6-48e1-8b4b-76803db87914" />
+
  
 [The first name after mentioning tablespace is the tablespace name while the name in the file path is file name. Although there is no limit to extension in big data file we need to write the code for extension.]
 
