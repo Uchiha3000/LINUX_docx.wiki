@@ -2,6 +2,7 @@
 
 ## 1. How to check SGA size
 code: desc v$sga 
+
 code: select name, value,con_id from v$sga;
 
 <img width="720" height="119" alt="image" src="https://github.com/user-attachments/assets/eb4be31b-1c96-4571-bdee-7a3307a04a22" />
@@ -21,15 +22,40 @@ code: select status from v$instance;
 
 ## 4. How to check Tablespace size
 
-code: desc DBA_TABLESPACES
-code: select tablespace_name, max_size from dba_tablespaces;
+code: desc dba_data_files
 
-<img width="750" height="718" alt="image" src="https://github.com/user-attachments/assets/0c9eb949-dd17-4d56-9018-bf464813b8b7" />
+code: col tablespace_name for a20
 
-<img width="571" height="278" alt="image" src="https://github.com/user-attachments/assets/b4578d04-8f3b-4e5d-9317-6aaf4f336b4e" />
+code: select tablespace_name, bytes/1024/1024 "Size in MB" from dba_data-files;
+
+<img width="805" height="756" alt="image" src="https://github.com/user-attachments/assets/85e4dfc0-6292-4e02-824d-386173e5aa32" />
+
 
 ## 5. How to resize datafile
-## 6. How to offine datafile
+
+Step 1: Create a datafile.
+
+code: create tablespace Akash datafile '/u01/app/oracle/oradata/PROD/Akash01.dbf' size 10M ;
+
+Step 2: Now resize the datafile.
+
+code: alter database datafile '/u01/app/oracle/oradata/PROD//Akash01.dbf' resize 50M;
+
+<img width="760" height="102" alt="image" src="https://github.com/user-attachments/assets/096c265d-94ca-42ce-83be-dd4979dfdbaa" />
+
+
+Step 3: Next check the datafile size has been resized to 50mb.
+
+code: select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", online_status from dba_data_files;
+
+## 6. How to offline datafile
+Ans: You offline a datafile by offlining the tablespace it is in.
+
+code: alter tablespace Akash offline;
+
+<img width="400" height="77" alt="image" src="https://github.com/user-attachments/assets/9a0c36e5-a9a4-49bc-81a3-64956b022886" />
+
+
 ## 7. How to change processes parameter value
 
 code: select name, value, issys_modifiable from v$parameter where upper(name)='PROCESSES';
