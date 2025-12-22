@@ -63,7 +63,7 @@ Ans: There are 1022 number of data file that can be stored in a tablespace, or c
 ## Q. What is the maximum size of one data file?
 Ans: If 1 Oracle Data Block size is of 8kb then 1 datafile size will be 32 GB. If 1 Oracle Data Block size is of 4kb then 1 datafile size will be 14 GB. It depends on Oracle Data block size. 
 
-## Q. How to create tablespace?
+## Q. How to create tablespace and a small file in it?
 Ans: 
 code: create tablespace icwr datafile '/u01/app/oracle/oradata/PROD/icwr01.dbf' size 10M ;
 
