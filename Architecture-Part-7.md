@@ -147,6 +147,10 @@ code: desc v$datafile
 code: col name for a20
 code: select name, ts# from v$datafile;
 
+<img width="650" height="672" alt="image" src="https://github.com/user-attachments/assets/fbc89308-8ef1-4888-8288-02d7670b66ee" />
+<img width="479" height="540" alt="image" src="https://github.com/user-attachments/assets/cc41c25f-9c8c-4bd9-97ec-68ee0b456bce" />
+
+
 Step 2: With dynamic view named v$tablespace:-
 
 code: desc v$tablespace
