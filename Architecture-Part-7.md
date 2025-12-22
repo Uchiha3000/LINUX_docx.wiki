@@ -36,20 +36,26 @@ Database: Combination of multiple tablespace form a Database. DB are always logi
 
 ## Q. How to check our data files in SQL and LINUX?
 Ans: 
+
 In LINUX dollar prompt:-
+
 code: cd /u01/app/oracle/oradata/PROD/
+
 code: ls -l
 
 <img width="827" height="522" alt="image" src="https://github.com/user-attachments/assets/93108dbd-303d-4ce6-bd8d-cf9464c20df1" />
 
 
 In SQL the code would be:-
+
 code: desc dba_data_files  
 
 <img width="786" height="402" alt="image" src="https://github.com/user-attachments/assets/16d8c96f-d191-49f3-85d6-4f6578138799" />
 
 code: col file_name for a20
+
 code: col tablespace_name for a20
+
 code: select file_id, file_name, tablespace_name, bytes/1024/1024 "Size in MB", online_status from dba_data_files;
 
 <img width="1145" height="509" alt="image" src="https://github.com/user-attachments/assets/75c39202-9503-4ccb-aaa6-7f642833e6aa" />
@@ -65,6 +71,7 @@ Ans: If 1 Oracle Data Block size is of 8kb then 1 datafile size will be 32 GB. I
 
 ## Q. How to create tablespace and a small file in it?
 Ans: 
+
 code: create tablespace icwr datafile '/u01/app/oracle/oradata/PROD/icwr01.dbf' size 10M ;
 
 [create tablespace tablespace-name datafile 'new-project-file-path' size 10M ;]
@@ -112,11 +119,13 @@ Ans: This online means that we can still input data in the tablespace.  Offline 
 ## Q. How to offline and online a data file?
 
 **OFFLINE**
+
 code: alter tablespace icwr offline;
 
 <img width="1078" height="783" alt="image" src="https://github.com/user-attachments/assets/5ed29689-ca5d-4420-a63a-7ab59add202c" />
 
 **ONLINE**
+
 code: alter tablespace icwr online;
 
 <img width="1133" height="789" alt="image" src="https://github.com/user-attachments/assets/121e0246-a125-45bb-aa1b-3de1a293ae1e" />
@@ -165,6 +174,7 @@ code: select e.name, e.ts#, d.name from v$tablespace e, v$tablespace d where e.t
 
 ## Q. Difference between small file and big file ?
 Ans: 
+
 **Big file**
 
 * In 1 tablespace there can only be 1 big data file.
@@ -185,6 +195,7 @@ code: select ts#, name, bigfile from v$tablespace;
  
 ## Q. How to create a tablespace along with big file in it?
 Ans:
+
 code: create bigfile tablespace supriya datafile '/u01/app/oracle/oradata/PROD/supriya01.dbf' size 512M;
 
 <img width="945" height="352" alt="image" src="https://github.com/user-attachments/assets/4d56585d-6db6-48e1-8b4b-76803db87914" />
