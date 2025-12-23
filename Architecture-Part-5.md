@@ -160,7 +160,7 @@ From the image below we can identify which are physical and logical.
 ## Which tablespace contain which file and their name?
 Ans: We can find it out using the the dynamic view named dba_data_files.
 
-Step 1: View he columns of the view.
+Step 1: View he columns of the view named dba_data_files.
 
 code: desc dba_data_files
 
