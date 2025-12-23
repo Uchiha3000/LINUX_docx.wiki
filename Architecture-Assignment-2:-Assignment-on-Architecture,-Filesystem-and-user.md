@@ -73,7 +73,30 @@ code: select name, value, issys_modifiable from v$parameter where upper(name)='P
 
 ## 8. How to check archive location
 ## 9. How to check datafile location
+
+Step 1: View the columns of the view.
+
+code: desc dba_data_files
+
+<img width="643" height="426" alt="image" src="https://github.com/user-attachments/assets/5dcd0324-28e6-4ddd-8774-862d92b4eb6b" />
+
+Step 2: Set the column sizes.
+
+code: col file_name for a30 
+
+Step 3: Check the columns.
+
+code: select file_name from dba_data_files;
+
+<img width="463" height="609" alt="image" src="https://github.com/user-attachments/assets/2168d5a2-45fa-4825-bc60-9fe415ee8f3b" />
+
+
 ## 10. How to check controlfile location
+
+code: show parameter control_files
+
+<img width="806" height="219" alt="image" src="https://github.com/user-attachments/assets/dbaa1a55-53e0-468b-83bd-df0f06ab5df4" />
+
 ## 11. How to check password file location
 ## 12. How to check alert log file location
 ## 13. How to check redolog file location
