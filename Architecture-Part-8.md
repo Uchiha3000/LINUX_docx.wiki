@@ -1,1 +1,75 @@
-# Architecture Part 8
+# Architecture Part 8- Using DCL of SQL
+
+## Q. How many users are there and under which tablespace they exist? or How to check all my users?
+code: col username for a20
+code: col default_tablespace for a20
+code: select username, default_tablespace from dba_users;
+
+<img width="448" height="42" alt="image" src="https://github.com/user-attachments/assets/3286f986-cc86-4e61-abd7-a6ba5b91a5b1" />
+
+<img width="590" height="630" alt="image" src="https://github.com/user-attachments/assets/4de8921c-4672-4585-b3a9-9d3101948d76" />
+
+<img width="401" height="193" alt="image" src="https://github.com/user-attachments/assets/1fc0bca7-c865-43de-9c82-c23b3f598e3f" />
+
+## Q. How to create a user?
+code: create user dhanraj identified by oracle;
+
+[The word that comes after identified by is the password of that user, here dhanraj user has the password oracle.]
+
+[Normal users that we will create will be under the tablespace named users]
+
+<img width="541" height="348" alt="image" src="https://github.com/user-attachments/assets/bc199b45-78e7-46e3-b11f-cccb9412a92c" />
+
+<img width="518" height="457" alt="image" src="https://github.com/user-attachments/assets/da8427fd-ed41-4332-ba4e-0ffd0b2d7565" />
+
+## Q. How many types of privilege are there?
+Ans: There are two types of privilege **system privilege** and **object privilege**.
+
+ **System privilege:** They are creating session, view, table, users, etc. All these privilege comes under system privilege.
+
+ **Object privilege:** Suppose Dhanraj wants to access the HR users employees table. So Dhanraj has to approach the admin, he/she will give privilege of select or insert or update on HR employees table. All these privilege comes under object privilege.
+
+## Q. How to connect to a user after creating it?
+Ans: We can't just connect to a user right after creating it. 
+
+<img width="710" height="495" alt="image" src="https://github.com/user-attachments/assets/9d49ab2c-0d17-4a33-9fdb-6b26a52640c4" />
+
+As you can see the user dhanraj exists but we can't connect to it because we don't have privilege or permission for logging in. To get this permission we have to get connect to sys user. From sys user we have to give object privilege to Dhanraj.
+
+code: conn / as sysdba
+
+code: grant create session, create table to dhanraj;
+
+code: conn dhanraj/oracle
+
+<img width="523" height="138" alt="image" src="https://github.com/user-attachments/assets/ed31057b-1058-4d95-8a18-6f1ae11665a4" />
+
+See now we are connected to Dhanraj user. Plus we gave the permission to create table to Dhanraj so we should be able to create table as Dhanraj user.
+
+<img width="455" height="221" alt="image" src="https://github.com/user-attachments/assets/df299584-492f-4726-b6f8-6f6e92aecfd0" />
+
+<img width="740" height="141" alt="image" src="https://github.com/user-attachments/assets/32d033f7-f02b-4e94-a587-495405bb0e60" />
+
+## Q. How to insert values in the t1 table which we created with the new user Dhanraj? Or How to give user insert or writing permission for a table?
+Ans: 
+
+Step 1: Connect to sys user.
+
+code: conn / as sysdba
+
+Step 2: Now give the user Dhanraj the permission to write up to 10mb space on the tablespace named user.]
+
+code:  alter user dhanraj quota 10M on users;
+
+Step 3: Connect to Dhanraj user and insert value in the table.
+
+code: conn dhanraj/oracle
+
+code: insert into t1 values(1);
+
+code: select * from t1;
+
+<img width="444" height="362" alt="image" src="https://github.com/user-attachments/assets/9ecf6836-67b8-4e59-aff3-0d8a0096df2d" />
+
+## Q. How to check out employees table of Hr user from Dhanraj user?
+Ans: We have to give permission to Dhanraj user to view Hr  user employees table.
