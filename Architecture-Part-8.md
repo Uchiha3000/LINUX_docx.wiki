@@ -72,4 +72,17 @@ code: select * from t1;
 <img width="444" height="362" alt="image" src="https://github.com/user-attachments/assets/9ecf6836-67b8-4e59-aff3-0d8a0096df2d" />
 
 ## Q. How to check out employees table of Hr user from Dhanraj user?
-Ans: We have to give permission to Dhanraj user to view Hr  user employees table.
+Ans: We have to give permission to Dhanraj user as sys user to view Hr user employees table.
+
+code: conn / as sysdba
+
+code: grant select, insert, update on hr.employees to dhanraj;
+
+code: conn dhanraj/oracle
+
+code: select employee_id from hr.employees;
+
+<img width="866" height="428" alt="image" src="https://github.com/user-attachments/assets/c5d6965b-7f22-485e-9881-dd6909da214b" />
+
+<img width="296" height="265" alt="image" src="https://github.com/user-attachments/assets/590a4dad-debd-455a-b548-c3dde4070fe6" />
+
