@@ -93,5 +93,56 @@ code: revoke create session from dhanraj;
 
 <img width="830" height="398" alt="image" src="https://github.com/user-attachments/assets/23dc501e-0e7e-4acc-9ff9-64ca305bfa96" />
 
-## Q. How to check which permissions or privileges does a user have?
+## Q. How to check which system permissions or privileges does a user have?
+
 Ans: 
+
+Step 1: Describe the view dba_sys_privs
+
+code: desc dba_sys_privs
+
+<img width="697" height="167" alt="image" src="https://github.com/user-attachments/assets/28e2f35a-201a-4366-93d9-f6e9cae92473" />
+
+
+Step 2: Set the column width of grantee and privilege column.
+
+<img width="390" height="44" alt="image" src="https://github.com/user-attachments/assets/61bae7a7-b0d9-4a26-a1e6-a472319d7878" />
+
+Step 3: Select the rows from the column grantee and privilege where there is Dhanraj name in grantee column.
+
+code: select grantee, privilege from dba_sys_privs where grantee like 'DHANRAJ';
+
+<img width="837" height="138" alt="image" src="https://github.com/user-attachments/assets/708df631-c71d-4743-801f-f0dde6c43a1c" />
+
+## Q. How to check out object privilege of the user named Dhanraj?
+Ans: 
+
+Step 1: Describe the view dba_tab_privs.
+
+code: desc dba_tab_privs 
+
+<img width="729" height="260" alt="image" src="https://github.com/user-attachments/assets/49b6be9d-da67-4803-9ecf-35a8500c9442" />
+
+
+Step 2: Set the columns.
+
+code: col owner for a20
+
+code: col table_name for a20
+
+code: col grantor for a20
+
+code: col privilege for a20
+
+Step 3: set the line width to 150.
+
+code: set line 150
+
+<img width="169" height="44" alt="image" src="https://github.com/user-attachments/assets/e614b68b-04ce-49f1-b816-3fcde72f5efd" />
+
+
+Step 4: Selects the columns from the view dba_tab_privs where grantee is user Dhanraj.
+
+code: select grantee, owner, table_name, grantor, privilege from dba_tab_privs where grantee like 'DHANRAJ';
+
+<img width="976" height="162" alt="image" src="https://github.com/user-attachments/assets/a9b62940-267f-4ff2-b45d-4dd4e435527f" />
