@@ -86,3 +86,12 @@ code: select employee_id from hr.employees;
 
 <img width="296" height="265" alt="image" src="https://github.com/user-attachments/assets/590a4dad-debd-455a-b548-c3dde4070fe6" />
 
+## Q. How to revoke or remove permission from a user?
+Ans: Here we are revoking the permission from Dhanraj user. First login to sys user, then typr the code given below.
+
+code: revoke create session from dhanraj;
+
+<img width="830" height="398" alt="image" src="https://github.com/user-attachments/assets/23dc501e-0e7e-4acc-9ff9-64ca305bfa96" />
+
+## Q. How to check which permissions or privileges does a user have?
+Ans: 
