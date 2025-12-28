@@ -162,17 +162,21 @@ There are two types of synonym- **public synonym** and **private synonym**.
 code: create public synonym employees for hr.employees;  
 
 [Note: The first employees is the synonym name for hr users table which is also named employees]
+
+<img width="538" height="156" alt="image" src="https://github.com/user-attachments/assets/c8fff6c8-f2af-4e7b-ab98-e09d84a110c8" />
+
 ## Q. How to check which synonym represents which table represents which synonyms?
 Ans: There is a view called "dba_synonyms", here we can check which synonyms represent which tables.
 
 code: desc dba_synonyms
 
 code: col synonym-name for a20
+
 code: col table_owner for a20
 
 code: select owner, synonym_name, table_owner, table_name from dba_synonyms;
   
-code: select owner, synonym_name, table_owner, table_name from dba_synonyms where table_name like 'HR' table_name like 'EMPLOYEES';
+code: select owner, synonym_name, table_owner, table_name from dba_synonyms where table_name like 'HR' and table_name like 'EMPLOYEES';
 
 ## Q. How to give privilege to Dhanraj on HR's table, employees using synonym?
 Ans: Since Dhanraj already has a object privilege we have to revoke it first.
