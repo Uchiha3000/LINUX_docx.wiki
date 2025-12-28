@@ -27,7 +27,7 @@ Ans: There are two types of privilege **system privilege** and **object privileg
 
  **System privilege:** They are creating session, view, table, users, etc. All these privilege comes under system privilege.
 
- **Object privilege:** Suppose Dhanraj wants to access the HR users employees table. So Dhanraj has to approach the admin, he/she will give privilege of select or insert or update on HR employees table. All these privilege comes under object privilege.
+ **Object privilege:** Suppose Dhanraj wants to access the HR users employees table. So Dhanraj has to approach the admin, he/she will give privilege of **select or insert or update** on HR employees table. All these privilege comes under object privilege.
 
 ## Q. How to connect to a user after creating it?
 Ans: We can't just connect to a user right after creating it. 
@@ -146,3 +146,52 @@ Step 4: Selects the columns from the view dba_tab_privs where grantee is user Dh
 code: select grantee, owner, table_name, grantor, privilege from dba_tab_privs where grantee like 'DHANRAJ';
 
 <img width="976" height="162" alt="image" src="https://github.com/user-attachments/assets/a9b62940-267f-4ff2-b45d-4dd4e435527f" />
+
+Now from this image above we can explain, that the user dhanraj has the privilege to insert, update and select in the employees table. The owner of the table is HR, he is also the grantor and Dhanraj user is the grantee.
+
+## Q. What is synonym and why do we need it?
+Ans: It is basically two different words with the same meaning.(ex- happy and joyful). 
+
+code: select employee_id from hr.employees;
+
+Here if we create a synonym for the words "hr.employees" for the above code then any other user can't tell which table and whose table we are selecting. The main reason of creating a synonym is keeping the anonymity of the table and its creator. So if I give a privilege to a synonym then then the table name and it's owner's username will be hidden.
+
+There are two types of synonym- **public synonym** and **private synonym**. 
+
+## Q. How to create public synonym?
+code: create public synonym employees for hr.employees;  
+
+[Note: The first employees is the synonym name for hr users table which is also named employees]
+## Q. How to check which synonym represents which table represents which synonyms?
+Ans: There is a view called "dba_synonyms", here we can check which synonyms represent which tables.
+
+code: desc dba_synonyms
+
+code: col synonym-name for a20
+code: col table_owner for a20
+
+code: select owner, synonym_name, table_owner, table_name from dba_synonyms;
+  
+code: select owner, synonym_name, table_owner, table_name from dba_synonyms where table_name like 'HR' table_name like 'EMPLOYEES';
+
+## Q. How to give privilege to Dhanraj on HR's table, employees using synonym?
+Ans: Since Dhanraj already has a object privilege we have to revoke it first.
+
+Step 1: Revoke the object privilege from Dhanraj user.
+
+code: revoke select, insert, update on hr.employees from dhanraj;
+
+Step 2: Grant privilege to dhanraj.
+
+code: grant select, insert, update on employees to dhanraj;
+
+Step 3: Check if the privilege works from Dharaj user.
+
+code: conn dharaj/oracle  
+
+code: select employee_id, first_name from employees;
+
+[Note: Here **"employees"** is a synonym for hr.employees.]
+
+## Q. How to create private synonym?
+Ans: 
