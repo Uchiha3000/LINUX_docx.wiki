@@ -14,7 +14,7 @@ code: select username, default_tablespace from dba_users;
 ## Q. How to create a user?
 code: create user dhanraj identified by oracle;
 
-[The word that comes after identified by is the password of that user, here dhanraj user has the password oracle.]
+[The word that comes after identified by is the password of that user, here dhanraj user has the password oracle. Also make sure when you run the above code you should be loggged in as sys user.]
 
 [Normal users that we will create will be under the tablespace named users]
 
@@ -193,5 +193,27 @@ code: select employee_id, first_name from employees;
 
 [Note: Here **"employees"** is a synonym for hr.employees.]
 
+## Q. How to create a user named Akash under dev tablespace?
+code: create user akash identified by oracle default tablespace dev quota unlimited on dev;
+
+Check if Akash user exists
+
+code: select username, default_tablespace from dba_users;
+
+## Q. How to make Dhanraj give create view system privilege to Akash?
+Step 1: Login to sys user.
+
+Step 2: Give Dhanraj user admin access for creating view. This means Dhanraj can give access to any user for creating view.
+
+code:  grant create view to dhanraj with admin options;
+
+Step 3: Login to Dhanraj and give user Akash access to create view.
+
+code: conn dhanraj/oracle
+
+code: grant create view to akash; 
+  
 ## Q. How to create private synonym?
 Ans: 
+
+code: create synonym for hr.departments;
