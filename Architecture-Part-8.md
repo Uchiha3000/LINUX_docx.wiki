@@ -170,7 +170,7 @@ Ans: There is a view called "dba_synonyms", here we can check which synonyms rep
 
 code: desc dba_synonyms
 
-code: col synonym-name for a20
+code: col synonym_name for a20
 
 code: col table_owner for a20
 
