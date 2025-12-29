@@ -176,7 +176,10 @@ code: col table_owner for a20
 
 code: select owner, synonym_name, table_owner, table_name from dba_synonyms;
   
-code: select owner, synonym_name, table_owner, table_name from dba_synonyms where table_name like 'HR' and table_name like 'EMPLOYEES';
+code: select owner, synonym_name, table_owner, table_name from dba_synonyms where table_owner like 'HR' and table_name like 'EMPLOYEES';
+
+<img width="1334" height="151" alt="image" src="https://github.com/user-attachments/assets/88249eb3-8212-4f3b-ac78-ed76bfd80ec7" />
+
 
 ## Q. How to give privilege to Dhanraj on HR's table, employees using synonym?
 Ans: Since Dhanraj already has a object privilege we have to revoke it first.
@@ -191,11 +194,17 @@ code: grant select, insert, update on employees to dhanraj;
 
 Step 3: Check if the privilege works from Dharaj user.
 
-code: conn dharaj/oracle  
+code: conn dhanraj/oracle  
 
 code: select employee_id, first_name from employees;
 
 [Note: Here **"employees"** is a synonym for hr.employees.]
+
+<img width="636" height="128" alt="image" src="https://github.com/user-attachments/assets/a69844af-cea5-4ebc-b1d8-bf2ee6eacc60" />
+
+<img width="488" height="331" alt="image" src="https://github.com/user-attachments/assets/673570cc-4b96-4914-adba-6e7949ac861a" />
+
+<img width="310" height="235" alt="image" src="https://github.com/user-attachments/assets/e60dab85-0584-4b3c-b188-24a354424251" />
 
 ## Q. How to create a user named Akash under dev tablespace?
 code: create user akash identified by oracle default tablespace dev quota unlimited on dev;
