@@ -66,3 +66,17 @@ code: select * from t1;
 code: create public synonym dht1 for dhanraj.t1;
 
 <img width="500" height="76" alt="image" src="https://github.com/user-attachments/assets/3be47e63-9526-442a-9223-ac75c6ac5ccc" />
+
+## How to give permission to create user to Dhanraj and make it so that Dhanraj can also give this permission?
+
+code: conn / as sysdba
+
+code: grant create user to dhanraj with admin option;
+
+code: conn dhanraj/oracle
+
+code: create user akash identified by oracle;
+
+code: grant create user to akash;
+
+<img width="670" height="383" alt="image" src="https://github.com/user-attachments/assets/df9b9373-d975-4c20-8dde-1366a56bda7a" />
