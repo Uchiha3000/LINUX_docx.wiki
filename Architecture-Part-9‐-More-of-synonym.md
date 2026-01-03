@@ -77,6 +77,10 @@ code: conn dhanraj/oracle
 
 code: create user akash identified by oracle;
 
+["identified by oracle" it means that akash user password is oracle]
+
+code: grant create session to akash;
+
 code: grant create user to akash;
 
 <img width="670" height="383" alt="image" src="https://github.com/user-attachments/assets/df9b9373-d975-4c20-8dde-1366a56bda7a" />
