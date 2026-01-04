@@ -70,5 +70,11 @@ set verify on
 
 <img width="1919" height="919" alt="image" src="https://github.com/user-attachments/assets/a987420c-3e82-4b1e-9466-4e36b7c5c638" />
 
-[Note: SPOOL tells SQL to save (write) all output generated after this command into a file.  So **"spool/home/oracle/dipanwita.sql"** is used for saving the statement **"select 'grant select, update on' || owner || '.' || object_name||' to dipanwita;' from dba_objects where owner like 'HR' and object type like 'TABLE';**
-**"** into the file location /home/oracle/dipanwita.sql]
+[Note:-
+* SPOOL tells SQL to save (write) all output generated after this command into a file.  
+
+* So **"spool/home/oracle/dipanwita.sql"** is used for saving the statement 
+**"select 'grant select, update on' || owner || '.' || object_name||' to dipanwita;' from dba_objects where owner like 'HR' and object type like 'TABLE';**
+**"** into the file location- /home/oracle/dipanwita.sql. 
+
+* Next **spool off** means that it's stopped there is no longer any need to send queries to the file location-  /home/oracle/dipanwita.sql]
