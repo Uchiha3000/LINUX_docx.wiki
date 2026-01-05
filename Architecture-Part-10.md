@@ -112,3 +112,7 @@ code: @/home/oracle/privs.sql
 <img width="1203" height="624" alt="image" src="https://github.com/user-attachments/assets/5ca26b84-398c-47d0-902c-b704a155607d" />
 
 <img width="596" height="523" alt="image" src="https://github.com/user-attachments/assets/fcb17517-d89a-4be0-95b2-7e1ceb3197ec" />
+
+## How to revoke all privilege of Hr user tables from Dipanwita user?
+
+Step 1: Check all privilege of Dipanwita user.
