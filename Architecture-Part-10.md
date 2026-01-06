@@ -116,3 +116,49 @@ code: @/home/oracle/privs.sql
 ## How to revoke all privilege of Hr user tables from Dipanwita user?
 
 Step 1: Check all privilege of Dipanwita user.
+
+code: select grantee, privilege, table_name, owner, grantor from dba_tab_privs where grantee like 'DIPANWITA';
+
+<img width="1222" height="771" alt="image" src="https://github.com/user-attachments/assets/b27e31bc-c11d-439b-b0f3-ede1376a2e2d" />
+
+Step 2: Make a statement so that all revoke statements can be outputted at once.
+
+code: select 'revoke '||privilege||' on '||owner||'.'||table_name||' from dipanwita;' from dba_tab_privs where grantee like 'DIPANWITA' and owner like 'HR';
+
+<img width="1407" height="388" alt="image" src="https://github.com/user-attachments/assets/2e93e125-8940-4624-a749-45a4f786b67e" />
+
+Step 3: Execute the outputted statement.
+
+code: 
+
+revoke SELECT on HR.REGIONS from dipanwita;
+
+revoke SELECT on HR.COUNTRIES from dipanwita;
+
+revoke SELECT on HR.LOCATIONS from dipanwita;
+
+revoke SELECT on HR.DEPARTMENTS from dipanwita;
+
+revoke SELECT on HR.JOBS from dipanwita;
+
+revoke SELECT on HR.EMPLOYEES from dipanwita;
+
+revoke SELECT on HR.JOB_HISTORY from dipanwita;
+
+revoke UPDATE on HR.REGIONS from dipanwita;
+
+revoke UPDATE on HR.COUNTRIES from dipanwita;
+
+revoke UPDATE on HR.LOCATIONS from dipanwita;
+
+revoke UPDATE on HR.DEPARTMENTS from dipanwita;
+
+revoke UPDATE on HR.JOBS from dipanwita;
+
+revoke UPDATE on HR.EMPLOYEES from dipanwita;
+
+revoke UPDATE on HR.JOB_HISTORY from dipanwita;
+
+<img width="650" height="578" alt="image" src="https://github.com/user-attachments/assets/f841c8f9-3926-47cb-8f50-8fe9a5960445" />
+
+<img width="561" height="399" alt="image" src="https://github.com/user-attachments/assets/2fb40b59-318e-4f77-a716-52202c14cb7e" />
