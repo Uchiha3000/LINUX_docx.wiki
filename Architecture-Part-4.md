@@ -18,7 +18,7 @@ These locations vary, sometimes it may be different hard drive, sometimes it may
 Ans: the three states of log file active, inactive and current.
 
 * Active state- When log switches from group 1 to group 2, then it makes group 1 active state and group 2 current. 
-* Inactive state-
+* Inactive state- When the database turns on that is when it is in inactive state.
 * Current state-  The member log file is current when the LGWR process is writing in it.
 
 ## Q. What does it mean for a log group member if the group is of 10 mb size?
