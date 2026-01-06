@@ -302,3 +302,14 @@ code: grant support to teamlead;
 [Note: Granting support role to the role called teamlead. Also make sure you are logged in as sys user.]
 
 <img width="451" height="290" alt="image" src="https://github.com/user-attachments/assets/fb240cf7-57b3-45d2-8f79-d59dfec87908" />
+
+## How to check which role has been assigned to which role?
+code: desc role_role_privs
+
+code: select role, granted_role from role_role_privs where role like 'TEAMLEAD';
+
+<img width="736" height="161" alt="image" src="https://github.com/user-attachments/assets/7a827f85-c8e2-4b13-9795-8e7401191534" />
+
+<img width="783" height="190" alt="image" src="https://github.com/user-attachments/assets/fbb14181-b26d-4f9b-9b0a-0e4d7847de92" />
+
+
