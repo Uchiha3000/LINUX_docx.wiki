@@ -163,6 +163,12 @@ revoke UPDATE on HR.JOB_HISTORY from dipanwita;
 
 <img width="561" height="399" alt="image" src="https://github.com/user-attachments/assets/2fb40b59-318e-4f77-a716-52202c14cb7e" />
 
+Step 4: Give it a final check that all the privilege has been revoked from Dipanwita user.
+
+code: select grantee, privilege, table_name, owner, grantor from dba_tab_privs where grantee like 'DIPANWITA';
+
+<img width="1028" height="109" alt="image" src="https://github.com/user-attachments/assets/fb2b9417-f1fc-4769-941f-9b4953e42705" />
+
 ## What is role in SQL?
 **Ans:** A role in SQL is a named collection of privileges that can be granted to users or other roles to simplify privilege management.
 
@@ -173,3 +179,37 @@ In simple words instead of granting many privileges one by one to each user, a D
 * Grants that role to users
 
 This makes security easier, cleaner, and more manageable.
+
+For example- there are 30 new users and you have to give each one of them common privilege. Now if we individually grant or revoke them each privilege we can make mistake. So we give each privilege to a role and then we assign the role to the said users.
+
+## How to create a role?
+Step 1: Create a role called support.
+
+code: create role support;
+
+Step 2: Give system privilege and object privilege to the role called 'support'.
+
+code: grant create session, create table, create synonym to support;
+
+code: grant select on hr.departments to support;
+
+Step 3: Check all privilege of Dipanwita user if she has any revoke them because we are grsnting her privilege through the role called support.
+
+code: select grantee, privilege from dba_sys_privs where grantee like 'DIPANWITA';
+
+code: revoke create session, create view, create table from dipanwita;
+
+code: select grantee, privilege from dba_sys_privs where grantee like 'DIPANWITA';
+
+[Note: The last one is for checking the users privilege one last time to make sure all system privilege has been removed.]
+
+<img width="733" height="180" alt="image" src="https://github.com/user-attachments/assets/09adf72a-2464-4c57-b371-3f6d9b0db497" />
+
+<img width="749" height="187" alt="image" src="https://github.com/user-attachments/assets/b46d72de-d4f6-4c69-b9e1-093f5556cbc9" />
+
+Step 4: Give the role 'support' to Dipanwita user.
+
+code: grant support to dipanwita;
+
+ 
+### To check out object privilege use the view called 'dba_tab_privs' and system privilege use the view called 'dba_sys_privs'.
