@@ -98,8 +98,22 @@ code: show parameter control_files
 <img width="806" height="219" alt="image" src="https://github.com/user-attachments/assets/dbaa1a55-53e0-468b-83bd-df0f06ab5df4" />
 
 ## 11. How to check password file location
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+
+code: ls -rtl
+
+<img width="817" height="391" alt="image" src="https://github.com/user-attachments/assets/679dedfa-ed2f-48ad-bb4d-c251fb28c201" />
+
 ## 12. How to check alert log file location
 ## 13. How to check redolog file location
+
+code: desc v$logfile
+
+code: select member from v$logfile;
+
+<img width="842" height="401" alt="image" src="https://github.com/user-attachments/assets/abaa4323-a65d-4a14-8b3f-a94d3bfcb70a" />
+
 ## 14. How to drop tablespace
 ## 15. How to drop datafile
 ## 16. How to create pfile from spfile
