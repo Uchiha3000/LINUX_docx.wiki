@@ -187,11 +187,16 @@ Step 1: Create a role called support.
 
 code: create role support;
 
+<img width="250" height="74" alt="image" src="https://github.com/user-attachments/assets/c0c90ee5-7b6d-41d9-80d2-2794cd113df8" />
+
+
 Step 2: Give system privilege and object privilege to the role called 'support'.
 
 code: grant create session, create table, create synonym to support;
 
 code: grant select on hr.departments to support;
+
+<img width="654" height="135" alt="image" src="https://github.com/user-attachments/assets/b7fa4378-732a-44d4-bb4e-0982d3b8b436" />
 
 Step 3: Check all privilege of Dipanwita user if she has any revoke them because we are grsnting her privilege through the role called support.
 
@@ -211,5 +216,76 @@ Step 4: Give the role 'support' to Dipanwita user.
 
 code: grant support to dipanwita;
 
+<img width="328" height="67" alt="image" src="https://github.com/user-attachments/assets/9e947606-79fd-4eac-b40b-dcd53100b206" />
  
+Step 5: Check if the role works or not. Try to login as dipanwita user.
+
+code: conn dipanwita/oracle
+
+<img width="296" height="79" alt="image" src="https://github.com/user-attachments/assets/373d5f87-4c54-47a5-ac1e-218365b13805" />
+
 ### To check out object privilege use the view called 'dba_tab_privs' and system privilege use the view called 'dba_sys_privs'.
+
+## How will you create a new user as dipanwita user and how will dipanwita user give privilege for create session to the new user. [New user- supriya]
+
+Step 1: Connect to sys user.
+
+code: conn / as sysdba
+
+Step 2: Give privilege of creating user to Dipanwita.
+
+code: grant create user to dipanwita;
+
+Step 3: Give privilege of granting create session privilege.
+
+code:  grant create session to dipanwita with admin option;
+
+Step 4: Login as Dipanwita user.
+
+code: conn dipanwita/oracle
+
+Step 5: Create a new user called supriya.
+
+code: create user supriya identified by oracle quota 10M on users;
+
+Step 6: Give supriya user privilege to create session.
+
+code: create user supriya identified by oracle quota 10M on users;
+
+code: conn supriya/oracle
+
+<img width="1088" height="723" alt="image" src="https://github.com/user-attachments/assets/9afa84c6-88d9-4c79-ad06-d452096b7b28" />
+
+## How check check out how many role a user has?
+code: conn / as sysdba 
+
+code: desc dba_role_privs
+
+code: col granted_role for a20
+
+code: select grantee, granted_role from dba_role_privs where grantee like 'DIPANWITA';
+
+<img width="1166" height="472" alt="image" src="https://github.com/user-attachments/assets/c03c7f80-029f-445d-bdfc-edd1cf957ccc" />
+
+## How to check out all the system privilege that the role named support has?
+code: conn / as sysdba 
+
+code: desc role_sys_privs
+
+code: col role for a20
+
+code: select role, privilege from role_sys_privs where role like 'SUPPORT';
+
+<img width="1125" height="435" alt="image" src="https://github.com/user-attachments/assets/e5d1c39c-177d-401f-a63d-660e07f1ad34" />
+
+
+## How to check out all the object privilege that the role named support has?
+code: conn / as sysdba 
+
+code: desc role_tab_privs
+
+code: col role for a20
+
+code: select role, owner, table_name, privilege from role_tab_privs where role like 'SUPPORT';
+
+<img width="1205" height="453" alt="image" src="https://github.com/user-attachments/assets/6255cd42-00a0-40be-9956-4d4cbf91e854" />
