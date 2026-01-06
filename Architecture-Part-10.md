@@ -312,4 +312,18 @@ code: select role, granted_role from role_role_privs where role like 'TEAMLEAD';
 
 <img width="783" height="190" alt="image" src="https://github.com/user-attachments/assets/fbb14181-b26d-4f9b-9b0a-0e4d7847de92" />
 
+## How to give sysdba privilege to a user.
 
+Step 1: Create a new user
+
+code: create user Deba identified by oracle quota unlimited on users;
+
+Step 2: grant sysdba role to the user
+
+code: grant sysdba to Deba;
+
+<img width="704" height="156" alt="image" src="https://github.com/user-attachments/assets/e418a699-cee7-4674-ba6c-14e13fb0e80b" />
+
+Step 3: Make sure we can connect to sql as the new user and he has access to start the database
+
+<img width="669" height="443" alt="image" src="https://github.com/user-attachments/assets/2e652036-b351-4ba4-af43-91027e16fe17" />
