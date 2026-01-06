@@ -289,3 +289,16 @@ code: col role for a20
 code: select role, owner, table_name, privilege from role_tab_privs where role like 'SUPPORT';
 
 <img width="1205" height="453" alt="image" src="https://github.com/user-attachments/assets/6255cd42-00a0-40be-9956-4d4cbf91e854" />
+
+## How to assign a role to a role?
+code: conn / as sysdba 
+
+code: create role teamlead;
+
+code: grant create user to teamlead;
+
+code: grant support to teamlead;
+
+[Note: Granting support role to the role called teamlead. Also make sure you are logged in as sys user.]
+
+<img width="451" height="290" alt="image" src="https://github.com/user-attachments/assets/fb240cf7-57b3-45d2-8f79-d59dfec87908" />
