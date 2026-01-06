@@ -162,3 +162,14 @@ revoke UPDATE on HR.JOB_HISTORY from dipanwita;
 <img width="650" height="578" alt="image" src="https://github.com/user-attachments/assets/f841c8f9-3926-47cb-8f50-8fe9a5960445" />
 
 <img width="561" height="399" alt="image" src="https://github.com/user-attachments/assets/2fb40b59-318e-4f77-a716-52202c14cb7e" />
+
+## What is role in SQL?
+**Ans:** A role in SQL is a named collection of privileges that can be granted to users or other roles to simplify privilege management.
+
+In simple words instead of granting many privileges one by one to each user, a DBA:
+
+* Groups related privileges into a role
+
+* Grants that role to users
+
+This makes security easier, cleaner, and more manageable.
