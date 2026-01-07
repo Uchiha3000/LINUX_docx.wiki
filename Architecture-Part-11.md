@@ -160,4 +160,31 @@ Step 3: Check out the default profiles in these columns.
 
 code: select profile, resource_name, resource_type, limit from dba_profiles where profile like 'DEFAULT';
 
-[Note: mainly there are two types of resources kernel and password.]
+[Note: All users have default profile initially when they are created.]
+
+[Note: Mainly there are two types of resources kernel and password.]
+
+<img width="1069" height="358" alt="image" src="https://github.com/user-attachments/assets/f58c52f8-a6b9-4f5e-b8a3-ec394f0797d7" />
+
+<img width="1395" height="832" alt="image" src="https://github.com/user-attachments/assets/4d3c64b5-9dfc-41f7-9263-9a2a063e13c4" />
+
+## What is Kernel?
+Ans: The kernel is the core (heart) of an operating system. It acts as a bridge between hardware and software, controlling how applications access system resources. Simply put the kernel is the central part of an operating system that manages hardware resources and provides essential services to programs. It is a interface between your operating system and the hardware of the computer.
+
+The kernel is responsible for:
+
+* Process management → CPU scheduling, multitasking
+
+* Memory management → RAM allocation, virtual memory
+
+* Device management → Communication with hardware (drivers)
+
+* File system management → Reading/writing files
+
+* System calls → Interface for applications to request services
+
+* Security & access control → Permissions and isolation
+
+
+## What is password?
+Ans: 
