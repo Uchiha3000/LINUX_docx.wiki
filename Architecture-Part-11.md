@@ -118,10 +118,28 @@ select grantee, granted_role from dba_role_privs where grantee like 'TOM';
 <img width="1366" height="731" alt="image" src="https://github.com/user-attachments/assets/ca25315b-7f2f-4aa3-8e73-9160ee470380" />
 
 ## What is profile in SQL?
-Ans: A profile is a set of limits on database resources and password rules that can be assigned to users to manage security and performance.
+**Ans:** A profile is a set of limits on database resources and password rules that can be assigned to users to manage security and performance.
 
-## How to see which user has which profile?
-Ans: 
+## How to check users and their profile?
+**Step 1:** Describe the view.
+
+code: desc dba_users
+
+**Step 2:** Set the columns and select the columns username and profile.
+
+code: col username for a20
+code: col profile for a20
+code: select username, profile from dba_users;
+
+<img width="1137" height="720" alt="image" src="https://github.com/user-attachments/assets/ec50557c-5155-41a2-8f24-dbb3de211805" />
+
+<img width="750" height="843" alt="image" src="https://github.com/user-attachments/assets/cef20c17-f90c-4f88-92f1-041ec816f857" />
+
+<img width="792" height="539" alt="image" src="https://github.com/user-attachments/assets/0e7ccc9f-fe00-4383-a932-5623e434b5e5" />
+
+
+## How to see which user resources has which profile and limit in default profile?
+**Ans:**
 
 Step 1: Describe the view
 
@@ -187,4 +205,20 @@ The kernel is responsible for:
 
 
 ## What is password?
-Ans: 
+**Ans:** Password is another set of limit other than kernel. 
+
+## What does CPU_PER_SESSION mean in Kernel resources?
+<img width="945" height="223" alt="image" src="https://github.com/user-attachments/assets/9b8f7875-599b-49d3-97fb-86d438952d0b" />
+
+**Ans:** In Kernel we can set CPU per session, which means each session will use how much CPU we can decide.
+
+## What does SESSION_PER_USERS mean in Kernel resources?
+<img width="945" height="223" alt="image" src="https://github.com/user-attachments/assets/b98524c1-afb6-4926-a252-801a7a701cc6" />
+
+**Ans:** It means limiting the number of devices the user uses to access the database. Suppose the user uses office PC to connect to database, if he is in a party can he access the database from his mobile, no, this "SESSION_PER_USERS" gives us that privilege as a system dba to limits users access into Database from multiple location and devices at the same time.
+
+## What does IDLE_TIME mean in Kernel resources?
+<img width="1374" height="840" alt="image" src="https://github.com/user-attachments/assets/623a64ce-67a3-422f-9680-b4a8eef44b95" />
+
+**Ans:** Suppose a users login to database and doesn't use the database for the whole day and goes home, but his system is still logged in. So to prevent that as a system dba we can set 'IDLE_TIME', for example if a user has logged into the database and doesn't use it for 30 minutes he/she will be automatically logged out. So this is about setting the idle time.
+
