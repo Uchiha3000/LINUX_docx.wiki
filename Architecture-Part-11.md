@@ -65,3 +65,7 @@ Step 3: Create a script file
 
 
 
+
+## What is profile in SQL?
+Ans: 
+
