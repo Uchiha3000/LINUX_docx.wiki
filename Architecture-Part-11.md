@@ -67,5 +67,46 @@ Step 3: Create a script file
 
 
 ## What is profile in SQL?
+Ans: A profile is a set of limits on database resources and password rules that can be assigned to users to manage security and performance.
+
+## How to see which user has which profile?
 Ans: 
 
+Step 1: Describe the view
+
+code: desc dba_users;
+
+Step 2: Set the columns
+
+code: col username for a20
+
+code: col profile for a20
+
+Step 3: Select the username and profile from the view called dba_users.
+
+code: select username, profile from dba_users;
+
+<img width="937" height="513" alt="image" src="https://github.com/user-attachments/assets/f92f6083-1700-4ea0-8faa-481461b26d88" />
+
+<img width="493" height="357" alt="image" src="https://github.com/user-attachments/assets/c4f9b211-c6de-4137-9bb0-1fe8441c252a" />
+
+<img width="641" height="585" alt="image" src="https://github.com/user-attachments/assets/53e12055-9cc5-4430-ab01-ab0862866114" />
+
+## How to check out the resources and limits of a default profile?
+Step 1: Describe the view named dba_profiles.
+
+code: desc dba_profiles
+
+Step 2: Set the columns.
+
+code: col profile for a20
+
+code: col resource_name for a20
+
+code: col limit for a20
+
+Step 3: Check out the default profiles in these columns.
+
+code: select profile, resource_name, resource_type, limit from dba_profiles where profile like 'DEFAULT';
+
+[Note: mainly there are two types of resources kernel and password.]
