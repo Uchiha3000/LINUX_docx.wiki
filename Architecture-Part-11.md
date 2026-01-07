@@ -1,13 +1,13 @@
 # Architecture Part 11
 
 ## Create a new user and grant that user all the privilege and roles that Hr user has?
-**Step 1: Create a new user.**
+**Step 0: Create a new user.**
 
 code: create user john identified by oracle quota unlimited on users;
 
 <img width="662" height="76" alt="image" src="https://github.com/user-attachments/assets/9df08c9d-23de-4e04-b03a-c9f818310809" />
 
-**Step 2: Check all the system privilege, object privilege and roles that Hr user has.**
+**Step 1: Check all the system privilege, object privilege and roles that Hr user has.**
 
 * Checking for system privilege
 
@@ -59,12 +59,63 @@ code: select grantee, granted_role from dba_role_privs where grantee like 'HR';
 
 [Note: Now giveing all these privilege manually can lead to mistake so we automate it using a script file.]
 
-Step 3: Create a script file
+**Step 2: Create a script file**
 
 (In dollar prompt) code: vi jprivs.sql
 
+(Inside the jprivs.sql file) code:
+
+set echo off
+set heading off
+set underline off
+set feedback off
+set verify off
+set pagesiz 0
+create user tom identified by oracle quota unlimited on users;
+
+spool /home/oracle/john.sql
+select 'grant ' || privilege||' to tom;' from dba_sys_privs where grantee like 'HR';
+select 'grant ' || privilege || ' on ' || owner||'.'||table_name||' to tom;' from dba_tab_privs where grantee like 'HR';
+select 'grant ' ||granted_role|| ' to tom;' from dba_role_privs where grantee like 'HR';
+spool off
+
+set echo on
+set heading on
+set underline on
+set feedback on
+set verify on
+set pagesize 100
+
+@/home/oracle/john.sql
+
+select grantee, privilege from dba_sys_privs where grantee like 'TOM';
+select grantee, owner, table_name, privilege from dba_tab_privs where grantee like 'TOM';
+select grantee, granted_role from dba_role_privs where grantee like 'TOM';
 
 
+
+~                                                                                                                                                 
+~                                                         
+
+<img width="1672" height="916" alt="image" src="https://github.com/user-attachments/assets/3c26e9da-ae9c-469d-be73-621ce28f378b" />
+
+
+
+[Note: Since we are creating a user inside the script file you can avoid step 0 if not remove the create user line from jscript.sql file. 
+
+<img width="1674" height="916" alt="image" src="https://github.com/user-attachments/assets/3efacdb0-cd80-4e48-9951-aa5c3fd33a9f" />
+
+]
+
+**Step 3: Check the results, make sure you have all the system privilege, object privilege and roles that Hr user had and now your new user also has it.**
+
+<img width="657" height="780" alt="image" src="https://github.com/user-attachments/assets/65594d35-d111-4e2f-8eff-d007b24c1b22" />
+
+<img width="1102" height="853" alt="image" src="https://github.com/user-attachments/assets/9d5bd486-bff8-484f-a0cc-feec5f6d786c" />
+
+<img width="1243" height="837" alt="image" src="https://github.com/user-attachments/assets/bd1e74f2-6108-48c7-83ad-7a9a24ad6610" />
+
+<img width="1366" height="731" alt="image" src="https://github.com/user-attachments/assets/ca25315b-7f2f-4aa3-8e73-9160ee470380" />
 
 ## What is profile in SQL?
 Ans: A profile is a set of limits on database resources and password rules that can be assigned to users to manage security and performance.
