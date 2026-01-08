@@ -264,24 +264,37 @@ The kernel is responsible for:
 code: 
 
 create profile sales limit
-SESSION_PER_USER 1
+SESSIONS_PER_USER 1
 IDLE_TIME 3000
 FAILED_LOGIN_ATTEMPTS 2
 PASSWORD_LIFE_TIME 90;
+
+<img width="351" height="191" alt="image" src="https://github.com/user-attachments/assets/18b99800-3d28-41fb-a17f-e5bcb9355bcb" />
 
 ## How to change a users profile from default?
 Step 1: Change the user tom profile from default to sales.
 
 code: alter user tom profile sales;
 
+<img width="351" height="106" alt="image" src="https://github.com/user-attachments/assets/fd71a696-5a7c-432b-b124-fad9d501011e" />
+
+
 Step 2: Check if the profile is working or not:-
 
 * Check the SESSION_PER_USER limit. Open two terminals and try to login as user tom from both of them. 
 
+<img width="1919" height="355" alt="image" src="https://github.com/user-attachments/assets/4d07a4bd-e358-49fd-9d9f-5743cece2cf0" />
+
+<img width="1924" height="495" alt="image" src="https://github.com/user-attachments/assets/fc238899-866a-43af-89c4-cc71a23570a7" />
+
+
 * Check the FAILED_LOGIN_ATTEMPTS. Try giving wrong password 2 times and then give the right password and see if the system is locked or not.
 
+<img width="659" height="403" alt="image" src="https://github.com/user-attachments/assets/b230f560-1a60-4057-b069-e01f0a51e167" />
+
+
 ## How to check if a account is locked or not and open it?
-Step 1: set the columns.
+Step 1: Connect to sys user and set the columns.
 
 code: col username for a20
 
@@ -295,12 +308,20 @@ Step 2: Run the select query for the locked user.
 
 code: select username, default_tablespace, profile, account_status from dba_users where username like 'TOM';
 
+<img width="1002" height="255" alt="image" src="https://github.com/user-attachments/assets/6d3cf49d-510b-4b66-b161-627edf69842a" />
+
+
 Step 3: Open the locked account.
 
 code: alter user tom account unlock;
 
-## How to reset a users password?
+<img width="1040" height="230" alt="image" src="https://github.com/user-attachments/assets/bd675eb3-47ae-4fad-b1cc-2295fcf0a12a" />
+
+
+## How to reset a users password and unlock his account?
 
 code: alter user tom identified by sha_info account unlock;
 
 [Note: Now the new password will be **sha_info** instead of **oracle**.]
+
+<img width="1041" height="262" alt="image" src="https://github.com/user-attachments/assets/a8bca4f2-3da5-4d3f-8893-52f0209317e3" />
