@@ -222,3 +222,30 @@ The kernel is responsible for:
 
 **Ans:** Suppose a users login to database and doesn't use the database for the whole day and goes home, but his system is still logged in. So to prevent that as a system dba we can set 'IDLE_TIME', for example if a user has logged into the database and doesn't use it for 30 minutes he/she will be automatically logged out. So this is about setting the idle time.
 
+## What is PRIVATE_SGA?
+**Ans:**
+
+## What is 'FAILED_LOGIN_ATTEMPTS' in Kernel resources?
+<img width="1371" height="840" alt="image" src="https://github.com/user-attachments/assets/81bf3ac7-ac8d-4d02-914f-1d5003444112" />
+
+**Ans:** It makes sure that after a number of failed attempts at password the user is locked out for 24 hours. Here it is 10 times as a DBA we can adjust it.
+
+## What is 'PASSWORD_LIFE_TIME' in Kernel resources?
+<img width="1371" height="840" alt="image" src="https://github.com/user-attachments/assets/7d67e5cb-83d8-4fec-89bf-20926e51dc9f" />
+
+**Ans:** It indicates that we have to change our password after 180 days. A similar concept has been seen in Banking app where we have to change our banking password and transaction password after 3 months.
+
+## What is 'PASSWORD_REUSE_TIME' in Kernel resources?
+<img width="1370" height="840" alt="image" src="https://github.com/user-attachments/assets/efc4133f-5ae6-4c50-b421-9668f7cc556e" />
+
+**Ans:** This indicates how many times a old password can be used. Sometimes in banking app we can't use old password we have to use new password.
+
+## What is 'PASSWORD_REUSE_MAX' in Kernel resources?
+<img width="1374" height="840" alt="image" src="https://github.com/user-attachments/assets/dfe35294-d3c3-4131-8bfb-5e1d689bf71d" />
+
+**Ans:** This indicates how many times a password can be used to maximum. 
+
+## What is 'PASSWORD_LOCK_TIME' in Kernel resources?
+<img width="1372" height="840" alt="image" src="https://github.com/user-attachments/assets/9ed6985c-1dd8-4987-adb1-4acf89d02d94" />
+
+**Ans:** It indicates that if a fails to login after repeated entry of wrong password, then we can use it decide how much time should a user be locked out from the system. Right now it is set to 1day or 24 hrs.
