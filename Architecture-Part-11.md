@@ -249,3 +249,58 @@ The kernel is responsible for:
 <img width="1372" height="840" alt="image" src="https://github.com/user-attachments/assets/9ed6985c-1dd8-4987-adb1-4acf89d02d94" />
 
 **Ans:** It indicates that if a fails to login after repeated entry of wrong password, then we can use it decide how much time should a user be locked out from the system. Right now it is set to 1day or 24 hrs.
+
+## What is 'PASSWORD_VERIFY_FUNCTION' in Kernel resources?
+<img width="1371" height="840" alt="image" src="https://github.com/user-attachments/assets/eb961433-8b85-442c-85d9-ec0bb4917fa8" />
+
+**Ans:** We can set conditions of good or strong password like a password should have special character and it should be no less than 8 letters long. These kind of conditions can be set with this resource as a dba.
+
+## What is 'PASSWORD_GRACE_TIME' in Kernel resources?
+<img width="1368" height="840" alt="image" src="https://github.com/user-attachments/assets/dd4a7e8d-0f23-4465-bf78-6089c8d45476" />
+
+**Ans:** It  defines a password grace time, suppose a password has been same for 180 days it will give you 7 days of grace time to change your old password to a new one. If you fail to change your password within that time then your system will get locked.
+
+## How to create a profile?
+code: 
+
+create profile sales limit
+SESSION_PER_USER 1
+IDLE_TIME 3000
+FAILED_LOGIN_ATTEMPTS 2
+PASSWORD_LIFE_TIME 90;
+
+## How to change a users profile from default?
+Step 1: Change the user tom profile from default to sales.
+
+code: alter user tom profile sales;
+
+Step 2: Check if the profile is working or not:-
+
+* Check the SESSION_PER_USER limit. Open two terminals and try to login as user tom from both of them. 
+
+* Check the FAILED_LOGIN_ATTEMPTS. Try giving wrong password 2 times and then give the right password and see if the system is locked or not.
+
+## How to check if a account is locked or not and open it?
+Step 1: set the columns.
+
+code: col username for a20
+
+code: col default_tablespace for a20
+
+code: col profile for a20
+
+code: col account_status for a20
+
+Step 2: Run the select query for the locked user.
+
+code: select username, default_tablespace, profile, account_status from dba_users where username like 'TOM';
+
+Step 3: Open the locked account.
+
+code: alter user tom account unlock;
+
+## How to reset a users password?
+
+code: alter user tom identified by sha_info account unlock;
+
+[Note: Now the new password will be **sha_info** instead of **oracle**.]
