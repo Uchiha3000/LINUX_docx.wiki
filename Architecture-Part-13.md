@@ -109,6 +109,41 @@ code: startup nomount
 
 <img width="465" height="204" alt="image" src="https://github.com/user-attachments/assets/94e72c3c-55f1-4ff2-9e44-cab21864ddeb" />
 
+Step 13: Create the file createdb_amazon.sql.
+
+code: vi createdb_amazon.sql
+
+<img width="1919" height="1143" alt="image" src="https://github.com/user-attachments/assets/be78bd00-7507-432f-b5e3-8362f5eeebdf" />
+
+[Note: Here sir gave a createdb_amazon.sql file but since I couldn't get it from LINUX I opened it in windows copied all the contents of the file, went to LINUX and created a same file with the same name and pasted all the contents.]
+
+Make sure all database name are replaced with amazon. Plus make sure to checkout and understand all file location.
  
+Step 14: Check these file locations and make sure they are empty.
+
+code: ls -rtl /u01/app/oracle/fast_recovery_area/AMAZON/
+
+code: ls -rtl /u01/app/oracle/oradata/AMAZON/
+
+<img width="1493" height="197" alt="image" src="https://github.com/user-attachments/assets/70048254-1d7f-4f08-a077-626312e31c92" />
+
+Step 15: Now run the file
+
+code: @/home/oracle/createdb_amazon.sql
+
 ## What does the password file contain 'orapwprod'?
 Ans: It contains the password of sysdba users password.
+
+## What is this character set?
+Ans: A character set tells Oracle how to store and interpret text data (letters, numbers, symbols, emojis, different languages).
+
+It decides:
+
+* Which languages are supported
+
+* How many bytes a character uses
+
+* Whether emojis & special symbols work
+
+<img width="1912" height="946" alt="image" src="https://github.com/user-attachments/assets/8fd47081-c1a2-42c4-803a-f9a100bf8d59" />
+
