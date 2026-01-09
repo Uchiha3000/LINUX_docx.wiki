@@ -133,6 +133,13 @@ code: @/home/oracle/createdb_amazon.sql
 
 <img width="455" height="99" alt="image" src="https://github.com/user-attachments/assets/1a51ce54-0d4d-4844-b474-2a4edc15c245" />
 
+Step 16:
+
+code: @SORACLE HOME/rdbms/addin/catalog.sql
+
+Step 17: 
+
+code: @?/rdbms/admin/catproc.sql
 
 ## What does the password file contain 'orapwprod'?
 Ans: It contains the password of sysdba users password.
