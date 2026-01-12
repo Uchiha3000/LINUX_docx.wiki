@@ -102,3 +102,17 @@ Ans: Every error starts with ora_number. Every 2 minutes this alert log file is 
 
 Whatever we do in a DB is stored in a alert log file.
 
+## How to find out all the process that are involved in Database.
+Step 1: Make sure your database is started up. 
+
+Step 2: In dollar prompt type the code given below.
+
+code: ps -ef | grep prod
+
+<img width="1199" height="593" alt="image" src="https://github.com/user-attachments/assets/db873451-dcef-45f0-afa4-8d2ecd8a9ef8" />
+
+<img width="810" height="415" alt="image" src="https://github.com/user-attachments/assets/f35dc276-202d-4aff-898e-011ddb052ee5" />
+
+Shut down  the database and run again ps -ef | grep prod
+
+<img width="1016" height="88" alt="image" src="https://github.com/user-attachments/assets/bcaa956f-c6d9-4934-9c9c-5b968566a76a" />
