@@ -133,11 +133,11 @@ code: @/home/oracle/createdb_amazon.sql
 
 <img width="455" height="99" alt="image" src="https://github.com/user-attachments/assets/1a51ce54-0d4d-4844-b474-2a4edc15c245" />
 
-Step 16:
+Step 16: We run this SQL file, it will take time.
 
 code: @SORACLE HOME/rdbms/addin/catalog.sql
 
-Step 17: 
+Step 17: We run this SQL file, it will take time and after it is done, our database will be created. 
 
 code: @?/rdbms/admin/catproc.sql
 
