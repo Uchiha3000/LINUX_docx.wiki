@@ -50,7 +50,7 @@ code: cd /u01/app/oracle/product/19.0.0/dbhome_1/
 
 Step 9: Now we unzip the file **"LINUX.X64_193000_db_home.zip"**.
 
-code: unzip media/sf_software/LINUX.X64_193000_db_home.zip
+code: unzip /media/sf_software/LINUX.X64_193000_db_home.zip
 
 <img width="920" height="60" alt="image" src="https://github.com/user-attachments/assets/874810c9-4a28-4030-beef-ae9add24e26f" />
 
