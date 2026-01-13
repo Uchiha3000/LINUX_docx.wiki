@@ -284,6 +284,59 @@ Click on the option 'use following for the database storage attribute'. As you  
 
 <img width="873" height="708" alt="image" src="https://github.com/user-attachments/assets/05f7c593-ca90-4f54-9829-dba5f7b5a548" />
 
+Stwp 28: In the fast recovery option check these two boxes, specific fast recovery area and enable archiving. With this we have enabled archive log location.
+
+<img width="888" height="785" alt="image" src="https://github.com/user-attachments/assets/7ed7094f-2001-4cdc-a21d-631f86f67ae5" />
+
+click on next 
+
+<img width="840" height="653" alt="image" src="https://github.com/user-attachments/assets/9a0efd51-7bd0-45cb-aab4-9d741f2daa8e" />
+
+Step 29: In configuration options, check all tabs and go to the tab Sample schema and check the box named "Add sample schema to the database". Then click on next button.
+
+<img width="836" height="686" alt="image" src="https://github.com/user-attachments/assets/2fd09811-516b-4bf4-a234-c9ab49ebc884" />
+
+Step 30: In management option click on next.
+
+<img width="875" height="672" alt="image" src="https://github.com/user-attachments/assets/ba5ae315-c03d-437a-b27e-ba634961b5e4" />
+
+When the Database configuration Assistant tab appears click on Yes.
+
+<img width="858" height="735" alt="image" src="https://github.com/user-attachments/assets/bdcabf98-8608-41f9-b6a7-089f4ed64100" />
+
+Step 31: When you are in User Credentials give all four password boxes the same password "oracle" and next.
+
+<img width="870" height="726" alt="image" src="https://github.com/user-attachments/assets/4001d154-542c-4f70-b6ac-e8d908835798" />
+
+Now click on yes.
+
+<img width="866" height="756" alt="image" src="https://github.com/user-attachments/assets/692d85fc-707a-4a08-a4b3-5134077ac70c" />
+
+Step 32: IN Creation Option click on next.
+
+<img width="867" height="747" alt="image" src="https://github.com/user-attachments/assets/1136a592-f89e-4e1a-b809-a88ff20d48a4" />
+
+Step 33: In summary click on finish.
+
+<img width="845" height="676" alt="image" src="https://github.com/user-attachments/assets/66887662-f179-47da-aaaa-8ec1a76f1a16" />
+
+Step 34: Now as you can see our Database is being made.
+
+<img width="891" height="744" alt="image" src="https://github.com/user-attachments/assets/9777d563-4e2d-4c0a-a131-67609ce03116" />
+
+Step 35: Now click on close to end the process.
+
+<img width="897" height="710" alt="image" src="https://github.com/user-attachments/assets/bc894dc6-e3d2-4101-a334-b0229655b3e4" />
+
+Step 36: Now check if the database is created or not. 
+
+code: cat /etc/oratab
+
+<img width="732" height="522" alt="image" src="https://github.com/user-attachments/assets/90db53d9-9627-4c89-8d59-fe9a13ff9798" />
+
+Next check if you can connect to it or not.
+
+<img width="795" height="429" alt="image" src="https://github.com/user-attachments/assets/1c0df57b-09b0-4c68-8deb-e24e0721451f" />
 
 ## What is the difference between user and schema? When we take backup, which backup do we take schema or user?  
 Ans: When a user is created it is user, but the moment the user creates an object like table, etc. That moment it becomes a schema because now the user  has a  object inside it. Both are same, now a Hr user is both a user and schema, a schema because it has objects it. So when we take backup we take schema backup not user backup. 
