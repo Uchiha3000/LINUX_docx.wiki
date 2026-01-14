@@ -348,6 +348,10 @@ Step 3: Then in machine 1 (here oracle), send the file using this code.
 
 code: scp tnsnames.ora akash@10.139.180.159:/home/akash/
 
+**OR**
+
+code: scp tnsnames.ora oracle@10.139.180.159:/u01/app/oracle/product/19.0.0/dbhome_1/network/admin/
+
 [Note: The ip address 10.139.180.159 shown in the code is ip address for machine 2 or akash.]
 
 Step 4: They will ask password for machine 2 give them the password.
@@ -363,4 +367,106 @@ Step 6: Check in machine 2 if the tnsnames.ora file has come or not by using the
 [Note: As you can see both file have the same content.
 
 <img width="1919" height="1114" alt="image" src="https://github.com/user-attachments/assets/6b4a764e-fcc2-4fb2-a321-1117c32dee2f" />]
+
+## How to test the connection between two servers?
+Step 1: In machine2 where you send the tnsnames.ora file. Set the environment there.
+
+Step 2: Now we need to check if the tnsnames.ora will work or not.
+
+code: tnsping prodtns
+
+<img width="943" height="290" alt="image" src="https://github.com/user-attachments/assets/c21d3a55-f068-4d94-8164-00bf84d169a7" />
+
+If this ok comes then it is working. It means that your tns is able to connect to the listener.
+
+Step 3: If our listener is closed then our tns won't connect.
+
+[In machine 1]
+
+code: lsnrctl stop listener
+
+<img width="961" height="144" alt="image" src="https://github.com/user-attachments/assets/f5f87d97-f1af-4726-acf6-73e57a5d9061" />
+
+[In machine 2]
+
+code: tnsping prodtns
+
+<img width="944" height="235" alt="image" src="https://github.com/user-attachments/assets/114f946d-1dfd-4e12-a041-0e1694052bea" />
+
+[Note: Make sure you start your listener and connect with tns.
+
+<img width="1918" height="1108" alt="image" src="https://github.com/user-attachments/assets/b2916d59-965e-4f51-b72b-60e43642cfc5" />
+
+]
+
+## How to connect from machine 2 to the database of machine 1?
+Step 1: Check if any database is runninf from both machine.
+
+code: ps -ef | grep pmon
+
+<img width="1918" height="501" alt="image" src="https://github.com/user-attachments/assets/e19e33f5-e131-4920-9c71-6887580f72d2" />
+
+As you can see only one prod database is running in machine 1.
+
+Step 2: Connect to prod database from machine 2.
+
+code: sqlplus hr/oracle@prodtns
+
+Step 3: Write a query for employees table, which is in prod database from machine 2.
+
+code: select employee_id, first_name from employees where employee_id<105;
+  
+<img width="1918" height="880" alt="image" src="https://github.com/user-attachments/assets/5dbac28b-7fd3-432b-93a2-66896803dc4e" />
+
+## How to connect to prod database as sys user from machine 2?
+Step 1: Connect to prod database as sys user from machine 2.
+
+code: sqlplus sys/oracle@prodtns as sysdba
+
+<img width="974" height="1082" alt="image" src="https://github.com/user-attachments/assets/b700c300-a7d3-46fc-b3fe-ba103381001d" />
+
+Step 2: Check which database is running in machine 2.
+
+code: select name, log_mode from v$database;
+
+<img width="1931" height="1073" alt="image" src="https://github.com/user-attachments/assets/04cf0797-725a-464d-b005-07d0d359fe06" />
+
+Step 3: Check which database you have in machine 2.
+
+code: cat /etc/oratab
+
+<img width="964" height="1142" alt="image" src="https://github.com/user-attachments/assets/1ade93d3-57d3-4a28-8b9a-3aeb93b66765" />
+
+[Note: This is only working because the listener is working in machine 1.]
+
+## Can we connect to prod database from machine 2 is we stop the listener from machine 1?
+Step 1: Stop the listener from machine 1 and try to connect as sys user in prod database from machine 2.
+
+[In machine 1]
+
+code: lsnrctl stop listener
+
+[In machine 2]
+
+code: sqlplus sys/oracle@prodtns as sysdba
+
+<img width="1918" height="572" alt="image" src="https://github.com/user-attachments/assets/1a6ac3ef-a861-4a83-81b1-505ad4f26230" />
+
+Step 2: Now start the listener from machine 1 and connect to sys user from machine 2.
+
+[In machine 1]
+
+code: lsnrctl start listener
+
+[In machine 2]
+
+code: sqlplus sys/oracle@prodtns as sysdba
+
+<img width="1918" height="1025" alt="image" src="https://github.com/user-attachments/assets/905aa7f2-7530-4d8a-8422-a7e4dc36c3f6" />
+
+[In machine 2]
+
+code: select name, log_mode from v$database;
+
+<img width="522" height="163" alt="image" src="https://github.com/user-attachments/assets/47de9d37-4007-4854-badc-a40a56087462" />
 
