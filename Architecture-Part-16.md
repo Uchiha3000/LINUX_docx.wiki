@@ -44,6 +44,16 @@ code: lsnrctl start listener
 
 <img width="964" height="582" alt="image" src="https://github.com/user-attachments/assets/992004ca-dc0b-4027-aa29-8bfd0a18c903" />
 
-Step 4: Next check the service file "tnsnames.ora".
+Step 4: Next check the service file "tnsnames.ora" and make sure you have inputted correct ip address and database name.
 
 code: vi tnsnames.ora
+
+<img width="961" height="1063" alt="image" src="https://github.com/user-attachments/assets/d4cb34e7-5944-4d24-99d9-4b8080f51b97" />
+
+Step 5: Check if the service is working or not by tnsping in machine 1 where this service is generated.
+
+code: tnsping prodtns
+
+<img width="962" height="270" alt="image" src="https://github.com/user-attachments/assets/a86bb0b9-eab3-408f-bea3-714cd966c464" />
+
+Step 6: Next step is to send the tnsnames.ora file to machine 2.
