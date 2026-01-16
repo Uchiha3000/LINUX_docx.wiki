@@ -142,3 +142,9 @@ code: set line 200
 code: select owner, db_link, username, host, created from dba_db_links;
 
 <img width="866" height="150" alt="image" src="https://github.com/user-attachments/assets/8a4fea59-ab4a-4533-a920-ff4e36f71a1c" />
+
+
+
+
+![WhatsApp Image 2026-01-09 at 8 42 34 PM](https://github.com/user-attachments/assets/06307ff6-82dd-4ec9-98ed-1037faed7961)
+
