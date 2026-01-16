@@ -57,3 +57,88 @@ code: tnsping prodtns
 <img width="962" height="270" alt="image" src="https://github.com/user-attachments/assets/a86bb0b9-eab3-408f-bea3-714cd966c464" />
 
 Step 6: Next step is to send the tnsnames.ora file to machine 2.
+
+code: scp tnsnames.ora oracle:10.104.190.159:/u01/app/oracle/product/19.0.0/dbhome_1/network/admin
+
+<img width="1918" height="516" alt="image" src="https://github.com/user-attachments/assets/6db95284-3d88-4780-911c-6fc19360ae43" />
+
+Step 7: Disable firewall on both machines.
+
+code: systemctl stop firewalld
+
+<img width="1918" height="960" alt="image" src="https://github.com/user-attachments/assets/ef5b6420-6878-474a-b522-e5086683b260" />
+
+Give the password "oracle" and both of the firewalls should be disabled.
+
+Step 8: Now tnsping the service file "tnsnames.ora" in machine 2.
+
+code: tnsping prodtns
+
+<img width="1918" height="692" alt="image" src="https://github.com/user-attachments/assets/54b87307-105b-464d-b728-d54085b2c556" />
+
+Step 9: Now login to SQL in machine 2 as sys user and Create a user who has permission to create a public DBlink and session. 
+
+[In machine 2 enter SQL]
+
+code: sqlplus / as sysdba
+
+code: create user akash identified by oracle quota unlimited on users;
+
+code: grant create session, create public and private database link to akash;
+
+code: grant create database link to akash;
+
+<img width="960" height="402" alt="image" src="https://github.com/user-attachments/assets/0c5ae359-dae3-4653-9bbe-1a5a1c0831e9" />
+
+<img width="536" height="101" alt="image" src="https://github.com/user-attachments/assets/51829b77-64f2-4a9c-8eec-83f2f3c15c92" />
+
+Step 10: Login as the user and create the dblink.
+
+[In machine 2]
+
+code: conn akash/oracle
+
+code: conn akash/oracle
+
+code: create public database link hr_link;
+
+<img width="449" height="174" alt="image" src="https://github.com/user-attachments/assets/77b0289a-4637-41d3-9f8c-d06ea51c18cb" />
+
+Step 11: Now using the dblink called hr_link we get employee_id and first_name from employees table.
+
+code: select employee_id, first_name from employees@hr_link;
+
+<img width="769" height="805" alt="image" src="https://github.com/user-attachments/assets/e46bba0f-7f3c-4d53-bba8-571e52d4d80a" />
+
+<img width="592" height="510" alt="image" src="https://github.com/user-attachments/assets/39d7bf3c-dea7-4ff7-a80b-8adb28ffc383" />
+
+Your dblink has been created and it is working because employees table is in machine 1 not machine 2.
+
+## How to check all db links and its owner?
+
+code: conn / as sysdba
+
+code: desc dba_db_links
+
+Or
+
+code: desc v$dblink
+
+[Both can be used to find out all dblinks. Here we are using dba_db_links.]
+
+code: col db_link for a20
+
+code: col owner for a20
+
+code: col username for a10
+
+code: col host for a20
+
+code: col created for a20
+
+code: set line 200
+
+
+code: select owner, db_link, username, host, created from dba_db_links;
+
+<img width="866" height="150" alt="image" src="https://github.com/user-attachments/assets/8a4fea59-ab4a-4533-a920-ff4e36f71a1c" />
