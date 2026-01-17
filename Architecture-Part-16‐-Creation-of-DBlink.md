@@ -100,7 +100,9 @@ code: conn akash/oracle
 
 code: conn akash/oracle
 
-code: create public database link hr_link;
+code: create public database link hr_link using 'tnsprod';
+
+_**[Note: This image  shown below 👇contains half code, so it might cause problem later please follow the code written above ☝️.]**_
 
 <img width="449" height="174" alt="image" src="https://github.com/user-attachments/assets/77b0289a-4637-41d3-9f8c-d06ea51c18cb" />
 
@@ -143,7 +145,14 @@ code: select owner, db_link, username, host, created from dba_db_links;
 
 <img width="866" height="150" alt="image" src="https://github.com/user-attachments/assets/8a4fea59-ab4a-4533-a920-ff4e36f71a1c" />
 
+## How to create a private dblink?
+Ans: Make sure your machine 1 has listener started. Both machines fire wall should be disabled. In machine 2 tnsping prodtns should be done.
 
+Step 1: Login to the user which has permission to create private db link.
+
+code: conn akash/oracle 
+
+Step 2: 
 
 
 ![WhatsApp Image 2026-01-09 at 8 42 34 PM](https://github.com/user-attachments/assets/06307ff6-82dd-4ec9-98ed-1037faed7961)
