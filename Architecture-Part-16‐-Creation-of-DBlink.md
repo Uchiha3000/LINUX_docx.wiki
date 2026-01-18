@@ -100,7 +100,7 @@ code: conn akash/oracle
 
 code: conn akash/oracle
 
-code: create public database link hr_link using 'tnsprod';
+code: create public database link hr_link using 'prodtns';
 
 _**[Note: This image  shown below 👇contains half code, so it might cause problem later please follow the code written above ☝️.]**_
 
@@ -146,13 +146,60 @@ code: select owner, db_link, username, host, created from dba_db_links;
 <img width="866" height="150" alt="image" src="https://github.com/user-attachments/assets/8a4fea59-ab4a-4533-a920-ff4e36f71a1c" />
 
 ## How to create a private dblink?
-Ans: Make sure your machine 1 has listener started. Both machines fire wall should be disabled. In machine 2 tnsping prodtns should be done.
+Ans: Make sure your machine 1 has listener started. Both machines fire wall should be disabled. Both of their network should be connected. In machine 2, tnsping prodtns should be done.
 
 Step 1: Login to the user which has permission to create private db link.
 
 code: conn akash/oracle 
 
-Step 2: 
+Step 2: Now write the code for creating a private DBlink.
+
+code:  create database link hrdblink connect to hr identified by oracle using '(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST = 10.104.190.158)(PORT = 1521)))(CONNECT_DATA=(SERVER = DEDICATED)(SERVICE_NAME = prod)))' ;
+
+[**Note:** We are getting this **'(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST = 10.104.190.158)(PORT = 1521)))(CONNECT_DATA=(SERVER = DEDICATED)(SERVICE_NAME = prod)))'** from the file tnsnames.ora.
+
+<img width="1918" height="690" alt="image" src="https://github.com/user-attachments/assets/db5dcdf0-887f-4941-b914-e727e70f663e" />
+
+]
+
+**OR**
+
+code: create database link hrdblink connect to hr identified by oracle using 'prodtns';
+
+<img width="1919" height="134" alt="image" src="https://github.com/user-attachments/assets/1ceacfff-6b2f-4cb1-ac0c-1832828f5c99" />
+
+Step 3: Next check if the private DBlink works or not by testing it a SELECT query.
+
+code: elect employee_id, first_name from employees@hrdblink;
+
+<img width="672" height="279" alt="image" src="https://github.com/user-attachments/assets/f030e81b-508d-4892-a8c2-8f58e2fab610" />
+
+<img width="415" height="236" alt="image" src="https://github.com/user-attachments/assets/0fe27716-8cdf-4ed2-90c5-6b87f6afbdf7" />
+
+## How to check all DBlink?
+Ans: Make sure you are logged in as sys user. Set all the columns size and page size.
+
+Code: select owner, db_link, username, host, created from dba_db_links;
+
+<img width="988" height="585" alt="image" src="https://github.com/user-attachments/assets/1ca02335-5f43-4765-9ed2-243bc263a33e" />
+
+[Note: When we create public DB link the owners name will be written as public, and when we create private DB link the owners name will the users name who created it.]
+
+## Check if this statement is true or not "Anyone can access public DB link"?
+
+Step 1: Create a user and grant him the privilege of creating session.
+
+code: create user Sus identified by oracle quota unlimited on users;
+
+<img width="729" height="211" alt="image" src="https://github.com/user-attachments/assets/99c10f86-78b0-4565-b5ec-7962db229670" />
+
+Step 2: Connect to the user and use the public db link.
+
+code: conn Sus/oracle
+
+code: select employee_id, first_name from employees@hr_link;
+
+<img width="715" height="292" alt="image" src="https://github.com/user-attachments/assets/bb61c3f9-2f83-40ab-9abe-ba8f4c93595c" />
 
 
 ![WhatsApp Image 2026-01-09 at 8 42 34 PM](https://github.com/user-attachments/assets/06307ff6-82dd-4ec9-98ed-1037faed7961)
