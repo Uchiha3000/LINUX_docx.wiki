@@ -201,6 +201,47 @@ code: select employee_id, first_name from employees@hr_link;
 
 <img width="715" height="292" alt="image" src="https://github.com/user-attachments/assets/bb61c3f9-2f83-40ab-9abe-ba8f4c93595c" />
 
+### DDL statements are not allowed to use, using DBlink.
+
+## Updating or Inserting a table values using DBlink
+
+Step 1: Create a table named test_dblink in machine 1 in HR user.
+
+code: 
+
+create table test_dblink(
+      id number(3),
+      name varchar2(10)
+     );
+
+<img width="570" height="243" alt="image" src="https://github.com/user-attachments/assets/547687cd-39e7-48b2-82c7-e9d2ff66c94c" />
+
+
+Step 2: Insert values in the table in machine 2 using dblink and commit it.
+
+code: insert into test_dblink@hr_link values(1,'RAJ');
+
+<img width="527" height="80" alt="image" src="https://github.com/user-attachments/assets/6398f6ba-979a-4be4-8885-1ddb99282348" />
+
+code: commit;
+
+<img width="1927" height="268" alt="image" src="https://github.com/user-attachments/assets/a1a3e527-5ce0-4f0f-b7a0-8e858b2e2f1b" />
+
+As you can see that after we commit the values in machine 2 we can see the values have been updated in machine 1.
+
+<img width="1927" height="268" alt="image" src="https://github.com/user-attachments/assets/54ce528d-1850-4317-9fd0-85c2239f877a" />
+
+## How to drop a dblink?
+Ans: For public Dblink the sys user can drop it and no one else.
+
+code: drop public database link [public dblink name];
+
+<img width="499" height="75" alt="image" src="https://github.com/user-attachments/assets/7b778168-0e8f-466c-b236-5c0ccf126fd6" />
+
+For private DBlink only th owner can drop it so make sure you login as the owner.
+
+code: drop database link [private dblink name];
 
 ![WhatsApp Image 2026-01-09 at 8 42 34 PM](https://github.com/user-attachments/assets/06307ff6-82dd-4ec9-98ed-1037faed7961)
 
+For local database there is client application so it has listener, for remote database the client application is the local database, so it too has a listner.
