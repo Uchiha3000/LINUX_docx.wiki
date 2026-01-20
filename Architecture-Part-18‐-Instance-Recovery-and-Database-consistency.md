@@ -16,7 +16,19 @@ This shows how many processes are running in prod database. Also not that backgr
 **code:** ps -ef | grep {database name}
 
 ## What is instance recovery?
-Ans: My Database is running and then suddenly due to power failure my Database crashed and shutdown. In this state there are many Dirty block in DB buffer cache that are left unwritten and redo entries in Redolog buffer cache. Now we start it up again. Then this SMON process comes into picture. It checks the redo log files, and find out how many committed statements are there in it and if those committed statements values are properly added in the Data blocks. It checks the the committed statements that are in redo log file, do their value are stored in undo data file, but the data block does not contain their value. If so then Smon will add those values in the data block via roll forwarding. The uncommitted statements that are in Redo log file, those statements will be rolled back. 
+Ans: My Database is running and then suddenly due to power failure my Database crashed and shutdown. In this state there are many Dirty block in DB buffer cache that are left unwritten and redo entries in Redolog buffer cache. Now we start it up again. Then this SMON process comes into picture. It checks the redo log files, and find out how many committed statements are there in it and if those committed statements values are properly added in the Data blocks. It checks the the committed statements that are in redo log file, do their value are stored in undo data file, but the data block does not contain their value. If so then SMON will add those values in the data block via roll forwarding. The uncommitted statements that are in Redo log file, those statements will be rolled back. Insatance recovery happens when we start up again after faulty shutdown.
+
+When a database crashes due to a power failure, dirty blocks in the database buffer cache may not have been written to datafiles, even though redo information for those changes exists in the online redo log files.
+
+When the database is started again, the SMON process performs instance recovery.
+
+During instance recovery, SMON:
+
+1. Rolls forward by reading the online redo log files and reapplies all changes (committed and uncommitted) to the datafiles to bring them to the latest SCN.
+
+2. Rolls back uncommitted transactions using undo data to maintain database consistency.
+
+After both phases complete, the database is opened in a consistent state.
 
 ## Define roll forwarding?
 Ans: All statements that are committed in redo log file but those values are not added in the data blocks. Then those values are added in the data block this is roll forwarding. 
