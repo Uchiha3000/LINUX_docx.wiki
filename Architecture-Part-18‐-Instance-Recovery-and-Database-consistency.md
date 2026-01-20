@@ -47,3 +47,9 @@ Ans: Undo retention policy specifies the minimum amount of time (in seconds) tha
 * Flashback Query
 
 * Instance recovery (rollback phase)
+
+## When does instance recovery happens and doesn't happen?
+Ans: Instance recovery happens when a database crashes. It doesn't happen when we shutdown a database, if any type of shutdown happens then your database can perform instance recovery. Even if a database hangs up and automatically starts again then also your instance recovery won't happen. Instacne recovery starts when we startup again.
+
+## What is dedicated serve and shared server?
+Ans:   
