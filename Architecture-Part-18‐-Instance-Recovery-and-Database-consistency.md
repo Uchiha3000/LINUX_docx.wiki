@@ -59,3 +59,6 @@ PGA: Program Global area is created when a user connects to a database then for 
 
 ## What is session variables?
 Ans: It is  temporary space where variables are stored. For example in a webpage we are filling out our contact details, after submitting them we are redirected to a new page and we see all the previous page details are there in the new page too. So whatever information we typed in previous page appear in the next page too because the information from the previous page is stored into a session variable in the background.
+
+### Important Interview question: What is the location of UGA?
+Ans: UGA- User Global Area. It also contains session variables, login info, PNSQL packages and, if we use dedicated server then UGA is under PGA and if we use shared server then UGA is under SGA.  
