@@ -62,3 +62,6 @@ Ans: It is  temporary space where variables are stored. For example in a webpage
 
 ### Important Interview question: What is the location of UGA?
 Ans: UGA- User Global Area. It also contains session variables, login info, PNSQL packages and, if we use dedicated server then UGA is under PGA and if we use shared server then UGA is under SGA.  
+
+## Backup
+There are two types of backup- 
