@@ -49,7 +49,13 @@ Ans: Undo retention policy specifies the minimum amount of time (in seconds) tha
 * Instance recovery (rollback phase)
 
 ## When does instance recovery happens and doesn't happen?
-Ans: Instance recovery happens when a database crashes. It doesn't happen when we shutdown a database, if any type of shutdown happens then your database can perform instance recovery. Even if a database hangs up and automatically starts again then also your instance recovery won't happen. Instacne recovery starts when we startup again.
+Ans: Instance recovery happens when a database crashes. It doesn't happen when we shutdown a database, if any type of shutdown happens then your database can perform instance recovery. Even if a database hangs up and automatically starts again then also your instance recovery won't happen. Instance recovery starts when we startup again.
 
-## What is dedicated serve and shared server?
-Ans:   
+## What is dedicated server and shared server?
+Ans: If a user is using dedicated server then he is getting his own personal SGA and PGA space. If a number of user uses shared server then they are their SGA and PGA shared.
+
+## When is a PGA is created and what does it contain?
+PGA: Program Global area is created when a user connects to a database then for hat user a personal space is dedicated, which contains session variables. 
+
+## What is session variables?
+Ans:
