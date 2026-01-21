@@ -58,4 +58,4 @@ Ans: If a user is using dedicated server then he is getting his own personal SGA
 PGA: Program Global area is created when a user connects to a database then for hat user a personal space is dedicated, which contains session variables. 
 
 ## What is session variables?
-Ans:
+Ans: It is  temporary space where variables are stored. For example in a webpage we are filling out our contact details, after submitting them we are redirected to a new page and we see all the previous page details are there in the new page too. So whatever information we typed in previous page appear in the next page too because the information from the previous page is stored into a session variable in the background.
