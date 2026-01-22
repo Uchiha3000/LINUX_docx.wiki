@@ -64,6 +64,12 @@ Ans: It is  temporary space where variables are stored. For example in a webpage
 Ans: UGA- User Global Area. It also contains session variables, login info, PNSQL packages and, if we use dedicated server then UGA is under PGA and if we use shared server then UGA is under SGA.  
 
 ## Backup
-There are two types of backup- 
+
 
 <img width="865" height="532" alt="image" src="https://github.com/user-attachments/assets/5d77e5c0-f756-47b1-96ff-949d152c7ced" />
+
+There are two types of backup- Physical backup and Logical Backup. Now Physical Backup is divided into two types- Cold Backup and Hot Backup.
+
+**Cold Backup-** When our database is in shutdown mode, and we take backup by copying our files from one location to other. In industry we rarely take cold backup because it is very time consuming and we don't shutdown the database very often. For example taking a cold backup of a 10tb database is going take 12-14 hrs by copying and pasting all the files.
+
+**Hot Backup-** It is taking our backup when our database is running. This hot backup is donw via a use of a tool called RMAN.
