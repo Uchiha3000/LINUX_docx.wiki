@@ -72,4 +72,98 @@ There are two types of backup- Physical backup and Logical Backup. Now Physical 
 
 **Cold Backup-** When our database is in shutdown mode, and we take backup by copying our files from one location to other. In industry we rarely take cold backup because it is very time consuming and we don't shutdown the database very often. For example taking a cold backup of a 10tb database is going take 12-14 hrs by copying and pasting all the files.
 
-**Hot Backup-** It is taking our backup when our database is running. This hot backup is done via a use of a tool called RMAN. Full form of RMAN is Recovery Manager.
+**Hot Backup-** It is taking our backup when our database is running. This hot backup is done via a use of a tool called **RMAN**. Full form of RMAN is Recovery Manager. 
+
+## What is the difference between physical backup and logical backup?
+**Ans:** In Physical Backup the data is backed up block by block. In logical backup the backup is taken in SQL query format.
+
+Both of the backups are important and are equally used in industry.
+
+## How much space will it consume to take a 10TB database backup using RMAN?
+**Ans:** Almost 10 tb space will be occupied for the backup of 10 tb database, because we are taking backup in block by block format. 
+
+## How much space will it consume to take a 10TB database backup using logical backup?
+**Ans:** It will take almost 30 to 35% of the original database size. It is because the backup is taken in SQL format. SO in this backup only SQL statements remains.
+
+## What is things we can take backup of as physical backup?
+**Ans:** 
+
+1.  Full Database 
+
+2.  Individual Datafiles 
+
+3.  Tablespace 
+
+4.  Archive log 
+
+### RMAN will only run if our database is in archive log mode. if it is not then RMAN backup will not work. Meaning the database should at least be in no mount state.
+
+## What is things we can take backup of as logical backup?
+**Ans:** 
+
+1.  Full Database 
+
+2.  Individual Schema
+
+3.  Individual Tables 
+
+4.  Individual Row 
+
+## What is read in no mount ,mount state and open state?
+**Ans:** 
+
+In no mount state the spfiles or pfiles are read. Basically parameter files.
+ 
+In mount state control files are read.
+
+In open state data files are read.
+
+## How to login to RMAN tool?
+**Ans:** First make sure your database is open and running, or at least it is in no mount stare. Then in LINUX prompt type.
+
+code: rman target /
+
+<img width="1126" height="872" alt="image" src="https://github.com/user-attachments/assets/9f2064ff-866a-4792-881b-a5f115064a0d" />
+
+## How to take backup of my database?
+
+[In RMAN prompt]
+
+code: backup database;
+
+<img width="1594" height="527" alt="image" src="https://github.com/user-attachments/assets/4901b5e5-6f27-4a9d-9454-f2c30222651f" />
+
+
+## How to check out our database size?
+**Ans:**
+
+## How to take individual data file backup like user datafile i.e. user01.dbf?
+**Ans:** Check the number for user01.dbf file. It is generally 7.
+
+<img width="1409" height="495" alt="image" src="https://github.com/user-attachments/assets/28449052-3b10-4f58-8dd7-f2215fd8d140" />
+
+[In RMAN]
+
+code: backup datafile 7;
+
+## Activity: Take the datafile backup, delete the data file and restore the data file from the backup.
+
+Step 1: Take the datafile as backup. We are taking the backup of user01.dbf file.
+
+[In RMAN]
+
+code: backup datafile 7;
+
+Step 2: In a new terminal open the activity or alert log file location and start it.
+
+code: cd /u01/app/oracle/diag/rdbms/prod/prod/trace/
+
+code: tail -15f alert_prod.log
+
+<img width="1922" height="631" alt="image" src="https://github.com/user-attachments/assets/af2d1bcd-5d08-4f0f-aead-3d047d8c012d" />
+
+Step 3: Open a new terminal and go to data file location and delete the data file named user01.dbf.
+
+code: cd /u01/app/oracle/oradata/PROD/
+
+code: ls -rtl 
