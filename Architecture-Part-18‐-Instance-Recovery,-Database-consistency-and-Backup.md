@@ -65,3 +65,5 @@ Ans: UGA- User Global Area. It also contains session variables, login info, PNSQ
 
 ## Backup
 There are two types of backup- 
+
+<img width="865" height="532" alt="image" src="https://github.com/user-attachments/assets/5d77e5c0-f756-47b1-96ff-949d152c7ced" />
