@@ -146,6 +146,8 @@ code: backup database;
 
 code: backup datafile 7;
 
+<img width="1412" height="329" alt="image" src="https://github.com/user-attachments/assets/cc1affb5-5c06-4067-9103-d60bd7f27e5c" />
+
 ## Activity: Take the datafile backup, delete the data file and restore the data file from the backup.
 
 Step 1: Take the datafile as backup. We are taking the backup of user01.dbf file.
@@ -153,6 +155,9 @@ Step 1: Take the datafile as backup. We are taking the backup of user01.dbf file
 [In RMAN]
 
 code: backup datafile 7;
+
+<img width="1412" height="329" alt="image" src="https://github.com/user-attachments/assets/682040e8-84c9-40a7-9c52-b58d93f35f58" />
+
 
 Step 2: In a new terminal open the activity or alert log file location and start it.
 
@@ -162,8 +167,104 @@ code: tail -15f alert_prod.log
 
 <img width="1922" height="631" alt="image" src="https://github.com/user-attachments/assets/af2d1bcd-5d08-4f0f-aead-3d047d8c012d" />
 
-Step 3: Open a new terminal and go to data file location and delete the data file named user01.dbf.
+Step 3: Open a new terminal and go to data file location and delete the data file named users01.dbf.
 
 code: cd /u01/app/oracle/oradata/PROD/
 
 code: ls -rtl 
+
+code: rm users01.dbf
+
+<img width="937" height="602" alt="image" src="https://github.com/user-attachments/assets/f00a463b-81f7-4a1e-b34a-d2fb6afa643f" />
+
+Step 4: Now we make a user in database, and make a table in the user and try to insert value in the table.
+
+code: create user hari identified by oracle quota unlimited on users;
+
+code: grant create session, create table to hari;
+
+code: conn hari/oracle
+
+code: 
+
+create table t1
+(
+id number(3)
+);
+
+code: insert into t1 values(1);
+
+<img width="1067" height="695" alt="image" src="https://github.com/user-attachments/assets/eeab14b7-3943-4a3c-96bf-fb058ba8a37d" />
+
+The insert doesn't work because we don't have the users01.dbf data file. As you can see in the picture below.
+
+<img width="741" height="329" alt="image" src="https://github.com/user-attachments/assets/120b3ea7-f870-4c44-aa85-f51b71a714c5" />
+
+Step 5: Check the alert log file.
+
+<img width="745" height="227" alt="image" src="https://github.com/user-attachments/assets/d83c367f-748e-4a41-b36d-4002cf0eda4a" />
+
+As you can see it is showing the reason for error is there is no users01.dbf file.
+
+
+
+Step 6: Now to restore the data file we have to offline it. 
+
+[Note: How will we restore it, do we close the database just to restore a single data file and create inconvenience for all users connected to the database.]
+
+[In SQL prompt as sys user]
+
+code: alter database datafile 7 offline;
+
+<img width="787" height="314" alt="image" src="https://github.com/user-attachments/assets/b59993da-c42d-4d99-af61-a1672490aa1f" />
+
+Step 7:  Now we have to go to RMAN and recover and restore the single data file that is missing.
+
+code: rman target /
+
+code: restore datafile 7;
+
+code: recover datafile 7;
+
+<img width="1560" height="662" alt="image" src="https://github.com/user-attachments/assets/e0f45570-1526-4a58-823b-14191ef7cd7a" />
+
+Step 8: Now we have to go back to SQL and alter database.
+
+code: sqlplus / as sysdba
+
+code: alter database datafile 7 online;
+
+<img width="797" height="389" alt="image" src="https://github.com/user-attachments/assets/0a95462a-1b64-45db-b5ea-1734d42cbe33" />
+
+Step 9: Now we check if the data file has been restored or not in data file location.
+
+code: cd /u01/app/oracle/oradata/PROD/
+
+code: ls -rtl 
+
+<img width="723" height="547" alt="image" src="https://github.com/user-attachments/assets/b31a7200-47c3-43e3-a483-de694803e6c5" />
+
+As you can see that the datafile which was not previously there "user01.dbf" is now here.
+
+## Where is the backup stored?
+
+code: cd /u01/app/oracle/fast_recovery_area/PROD/
+
+code: cd backupset/
+
+code: cd 2026_01_22/
+
+<img width="1140" height="437" alt="image" src="https://github.com/user-attachments/assets/67e397a0-ea31-43b4-bdd8-e9dc4783264e" />
+
+As you can see that we have two backups at the end of the picture. This backup only contains data file. Control file and spfile backups are in auto backup.
+
+## How to check our data file number?
+**Code:** col file_name for a40
+
+**Code:** set line 100
+
+**Code:** select file_id, file_name from dba_data_files;
+
+<img width="717" height="566" alt="image" src="https://github.com/user-attachments/assets/9f1b3924-4e0f-4805-9f28-6565d9d8c65c" />
+
+
