@@ -72,4 +72,4 @@ There are two types of backup- Physical backup and Logical Backup. Now Physical 
 
 **Cold Backup-** When our database is in shutdown mode, and we take backup by copying our files from one location to other. In industry we rarely take cold backup because it is very time consuming and we don't shutdown the database very often. For example taking a cold backup of a 10tb database is going take 12-14 hrs by copying and pasting all the files.
 
-**Hot Backup-** It is taking our backup when our database is running. This hot backup is donw via a use of a tool called RMAN.
+**Hot Backup-** It is taking our backup when our database is running. This hot backup is done via a use of a tool called RMAN. Full form of RMAN is Recovery Manager.
