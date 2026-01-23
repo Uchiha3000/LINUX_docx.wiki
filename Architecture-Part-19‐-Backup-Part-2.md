@@ -35,3 +35,32 @@ Ans: Lets take a example, in Sunday we take a level 0 backup and for the rest of
 code: rman target /
 
 code: list backup;
+
+<img width="1168" height="637" alt="image" src="https://github.com/user-attachments/assets/1fb383ac-58a7-4892-a03a-6db35d24e425" />
+
+<img width="1062" height="207" alt="image" src="https://github.com/user-attachments/assets/8eb52511-41a8-446f-bae2-24644ae90f41" />
+
+### Control file and spfile are taken as auto backup.
+
+## What is the location of auto backup?
+code: cd /u01/app/oracle/fast_recovery_area/PROD/autobackup/
+
+code: ls -rtl
+
+code: 2026_01_23
+
+[Note: This is the autobackup that was taken today. You can see it by seeing the directory name after autobackup:
+
+/u01/app/oracle/fast_recovery_area/PROD/autobackup/2026_01_23/o1_mf_s_1223253499_nq4xf4f5_.bkp
+
+**2026_01_23**- It is the directory with todays date defining when the backup was taken
+
+**o1_mf_s_1223253499_nq4xf4f5_.bkp**- Auto Backup file name
+
+]
+
+<img width="908" height="300" alt="image" src="https://github.com/user-attachments/assets/a04f7c44-2bf0-4aa6-9c00-991dbb3047b0" />
+
+
+## Interview Question: When does the auto backup of control file is taken or when does a auto backup start in database?
+Ans: 
