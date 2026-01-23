@@ -268,3 +268,95 @@ As you can see that we have two backups at the end of the picture. This backup o
 <img width="717" height="566" alt="image" src="https://github.com/user-attachments/assets/9f1b3924-4e0f-4805-9f28-6565d9d8c65c" />
 
 
+## Activity: Take the datafile backup of amazon01.dbf, delete the data file and restore the data file from the backup.
+
+Step 1: Remove the amazon01.dbf file.
+
+code: cd /u01/app/oracle/oradata/PROD/
+
+code: ls -rtl 
+
+code: rm amazon01.dbf  
+
+<img width="791" height="105" alt="image" src="https://github.com/user-attachments/assets/eb57aa14-27cd-45ed-89f5-c7e7d9d69800" />
+
+Step 2: Find the tablespace for amazon.
+
+[In SQL prompt]
+
+code: col tablespace_name for a20
+
+code: select file_id, file_name, tablespace_name from dba_data_files;
+
+<img width="1737" height="397" alt="image" src="https://github.com/user-attachments/assets/0b8868db-7874-46ac-a62a-f8b2a1fb094b" />
+
+Step 3: Now create a new user.
+
+code: create user neel identified by oracle default tablespace amazon quota unlimited on amazon; 
+
+code: grant create session, create table to neel;
+
+code: conn neel/oracle
+
+Step 4: Go to alert log.
+
+code: cd /u01/app/oracle/diag/rdbms/prod/prod/trace/
+
+code: tail -15f alert_prod.log
+
+Step 5: Create table and try to insert value.
+
+code:
+
+create table test
+(
+id number(3)
+);
+
+code: insert into test value(1);
+
+<img width="1387" height="381" alt="image" src="https://github.com/user-attachments/assets/b2d5511b-2287-4e2e-a550-e75a62c2c67a" />
+
+As you can see we are getting error.
+
+Step 6: Now we connect to sys user.
+
+code: conn / as sysdba
+
+Step 7: Now we change the datafile state to offline and enter recovery manager (RMAN).
+
+code: alter database datafile 9 offline;
+
+code: !rman target / 
+
+[Note: This **'!'** was used to exit SQL prompt. We can only enter RMAN through dollar prompt not SQL prompt.]
+
+<img width="1531" height="590" alt="image" src="https://github.com/user-attachments/assets/9fbd845f-80f3-4749-8107-cd3540e4c583" />
+
+Step 8: Now we recover and restore datafile.
+
+code: restore datafile 9;
+
+code: recover datafile 9;
+
+<img width="1903" height="710" alt="image" src="https://github.com/user-attachments/assets/8eb3080f-1da1-4375-884e-90d66c98df09" />
+
+<img width="983" height="394" alt="image" src="https://github.com/user-attachments/assets/e8903223-6d81-4744-bdd9-92c594537468" />
+
+Step 8: Exit RMAN and alter database in SQL.
+
+code: exit
+
+code: alter database datafile 9 online; 
+
+<img width="849" height="434" alt="image" src="https://github.com/user-attachments/assets/3f715df1-3a69-4914-8628-150371e2423f" />
+
+Step 9:  Now we check if the datafile has been restored.
+
+code: cd /u01/app/oracle/oradata/PROD/
+
+code: ls -rtl 
+
+<img width="1677" height="765" alt="image" src="https://github.com/user-attachments/assets/07fd1bbf-c07f-4b1e-bba4-e505c64b2f72" />
+
+As you can see the clearly the date and time the new datafile is generated. 
