@@ -65,8 +65,10 @@ code: 2026_01_23
 ## Interview Question: When does the auto backup of control file is taken or when does a auto backup start in database?
 Ans: 
 
-## 
+## How to see only expired backups?
+code: list expired backup;
 
+## 
 
 Step 1: Delete all backups. 
 
@@ -88,6 +90,16 @@ code: crosscheck backup;
 
 Now as you can see there are EXPIRED backup and AVAILABLE backups. The expired backups means that these backups are deleted physically.
 
+Step 3.5: Next we delete the control file auto backup.
+
+code:  cd /u01/app/oracle/fast_recovery_area/PROD/autobackup/
+
+code: ls -l 
+
+code: rm -rf *
+
+code: ls -l
+
 Step 4: Next we check the retention policy of backups.
 
 [In RMAN prompt:]
@@ -97,3 +109,34 @@ code: show all;
 As you can see the "RETENTION POLICY TO REDUNDANCY 1" means that after 1 day our backup will get obsolete. "BACKUP OPTIMIZATION OFF" means it is not being compressed, but even if we  compress it won't reduce the size much because it is a binary file.
 
 Step 5: Now we want the expired backup to be deleted.
+
+code: delete expired backup;
+
+Now it will ask for confirmation type YES.
+
+Step 6:  Now crosscheck the backups.
+
+code: crosscheck backup;
+
+code: list backup;
+
+As you can see that no backups are there.
+
+Step 7: Now we take full backup.
+
+code: backup database plus archivelog;
+
+Step 8: 
+
+## How to take level 0 backup?
+code: backup incremental level 0 database;
+
+code: list backup;
+
+## How to take level 1 backup?
+code: backup incremental level 1 database;
+
+## How to take cumulative backup?
+code: backup incremental level 1 cumulative database;
+
+## 
