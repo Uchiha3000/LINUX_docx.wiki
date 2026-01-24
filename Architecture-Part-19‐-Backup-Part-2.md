@@ -64,3 +64,10 @@ code: 2026_01_23
 
 ## Interview Question: When does the auto backup of control file is taken or when does a auto backup start in database?
 Ans: 
+
+## 
+
+
+Step 1: Delete all backups. 
+
+code: cd 
