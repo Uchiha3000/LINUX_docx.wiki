@@ -70,4 +70,30 @@ Ans:
 
 Step 1: Delete all backups. 
 
-code: cd 
+code: cd /u01/app/oracle/fast_recovery_area/PROD/backupset/
+
+code: rm -rf *
+
+[Note: Code for deleting everything]
+
+Step 2: GO to rman and list all the backups. Now the interesting thing over here is we know we deleted all the backups in LINUX but we still see the backups in the list all backup code.
+
+code: rman target /
+
+code: list backup;
+
+Step 3: Now to differentiate between the backups that are deleted and not deleted, we cross check the backups using this code.
+
+code: crosscheck backup;
+
+Now as you can see there are EXPIRED backup and AVAILABLE backups. The expired backups means that these backups are deleted physically.
+
+Step 4: Next we check the retention policy of backups.
+
+[In RMAN prompt:]
+
+code: show all;
+
+As you can see the "RETENTION POLICY TO REDUNDANCY 1" means that after 1 day our backup will get obsolete. "BACKUP OPTIMIZATION OFF" means it is not being compressed, but even if we  compress it won't reduce the size much because it is a binary file.
+
+Step 5: Now we want the expired backup to be deleted.
