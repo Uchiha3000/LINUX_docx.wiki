@@ -270,6 +270,7 @@ As you can see that we have two backups at the end of the picture. This backup o
 
 ## Activity: Take the datafile backup of amazon01.dbf, delete the data file and restore the data file from the backup.
 
+[As shown previously take the backup of amazon01.dbf file before you start executing he steps below.👇]
 Step 1: Remove the amazon01.dbf file.
 
 code: cd /u01/app/oracle/oradata/PROD/
