@@ -98,5 +98,5 @@ code: ls -rtl
 
 <img width="730" height="288" alt="image" src="https://github.com/user-attachments/assets/4573dc50-ee1a-409b-995b-147b084a5703" />
 
-## How to restore a backup with a different name.
-Step 1: 
+## How to restore a backup on a different server?
+Step 1: First of all shutdown the database.
