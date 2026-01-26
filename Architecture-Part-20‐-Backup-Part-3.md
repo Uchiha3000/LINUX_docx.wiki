@@ -99,4 +99,29 @@ code: ls -rtl
 <img width="730" height="288" alt="image" src="https://github.com/user-attachments/assets/4573dc50-ee1a-409b-995b-147b084a5703" />
 
 ## How to restore a backup on a different server?
-Step 1: First of all shutdown the database.
+
+Step 1: First of all shutdown the database and start it up again. Next go to RMAN.
+
+code: shu immediate
+
+code: startup
+
+code: !rman target /
+
+Step 2: Now take a full backup of database.
+
+code: backup database plus archivelog;
+
+Step 3: Go to the backup section in database where your full database backup is stored.
+
+code: cd /u01/app/oracle/fast_recovery_area/PROD/
+
+code: ls -l
+
+code: cd backupset/2026_01_28/
+
+Step 4: Copy all the backup of 2026_01_28 to a temp file called tmp. It is done so that we can access this temp file from Windows.
+
+code: cp * /tmp/
+
+code: ls -rtl /tmp/
