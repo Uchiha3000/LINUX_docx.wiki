@@ -49,3 +49,7 @@ code: select file_name from dba_data_files;
 
 <img width="741" height="319" alt="image" src="https://github.com/user-attachments/assets/2822c226-80eb-410f-a45e-cea0eef5beb8" />
 
+## How to check temporary file location?
+code: select file_name from dba_temp_files;
+
+<img width="816" height="138" alt="image" src="https://github.com/user-attachments/assets/bb5d0d17-cf99-44ab-859c-c24f983a6413" />
