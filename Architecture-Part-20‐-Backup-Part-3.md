@@ -53,3 +53,50 @@ code: select file_name from dba_data_files;
 code: select file_name from dba_temp_files;
 
 <img width="816" height="138" alt="image" src="https://github.com/user-attachments/assets/bb5d0d17-cf99-44ab-859c-c24f983a6413" />
+
+## How to create a tempfile?
+Step 1: Delete the previous tempfile.
+
+code: rm temp01.dbf
+
+<img width="725" height="293" alt="image" src="https://github.com/user-attachments/assets/dd7791ff-7700-48ec-af2f-6faebcd7ba61" />
+
+
+Step 2: Create a new temp file.
+
+code: create temporary tablespace temp02 tempfile '/u01/app/oracle/oradata/PROD/temp02.dbf' size 100M autoextend on next 10M maxsize 300M;
+
+Step 3: Alter the table space for the changes to take place.
+
+code: alter database default temporary tablespace temp02;
+
+<img width="1267" height="250" alt="image" src="https://github.com/user-attachments/assets/4b386a7a-d5fb-4f04-b272-b6e7ef07c66a" />
+
+
+Step 4: Now we check if the default temp table space has been set to temp02.
+
+code: col PROPERTY_NAME for a30
+
+code: col PROPERTY_VALUE for a30
+
+code: select property_name, property_value from database_properties;
+
+<img width="672" height="325" alt="image" src="https://github.com/user-attachments/assets/ea3c7d81-fc0f-4313-a6c0-cbe89744739d" />
+
+<img width="969" height="830" alt="image" src="https://github.com/user-attachments/assets/29a1f273-0fa8-4a22-89eb-e88511a8a3f7" />
+
+
+Step 4: Now we drop the previous table space.
+
+code: drop tablespace temp including contents and datafiles;
+
+<img width="547" height="107" alt="image" src="https://github.com/user-attachments/assets/173e886d-96ec-4fde-aecb-40e3b0ce7e20" />
+
+Step 5: Now check in linux dollar prompt.
+
+code: ls -rtl
+
+<img width="730" height="288" alt="image" src="https://github.com/user-attachments/assets/4573dc50-ee1a-409b-995b-147b084a5703" />
+
+## How to restore a backup with a different name.
+Step 1: 
