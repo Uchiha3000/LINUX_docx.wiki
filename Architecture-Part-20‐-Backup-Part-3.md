@@ -28,8 +28,24 @@ code: create undo tablespace undotbs2 datafile '/u01/app/oracle/oradata/PROD/und
 
 <img width="1373" height="247" alt="image" src="https://github.com/user-attachments/assets/3866b382-f279-467c-9738-71081027a866" />
 
-Step 3:  Now for this new tablespace to take effect we need to alter the system but first check if the new table space is in the database or not..
+Step 3:  Now for this new tablespace to take effect we need to alter the system as ou can see in the picture below even though we created the new table space it is not showing.
 
 code: show paramater undo_tablespace
 
 code: alter system set undo_tablespace = undotbs2 scope=both;
+
+code: show paramater undo_tablespace
+
+<img width="789" height="265" alt="image" src="https://github.com/user-attachments/assets/39ddce0a-b7cf-43c1-bd1a-c84eb6d7b577" />
+
+
+Step 4: Next drop the previous tablespace i.e. undotbs1.
+
+code: drop tablespace undotbs1 including contents and datafiles;
+
+Step 5: Now check if your datafile has been made or not.
+
+code: select file_name from dba_data_files;
+
+<img width="741" height="319" alt="image" src="https://github.com/user-attachments/assets/2822c226-80eb-410f-a45e-cea0eef5beb8" />
+
