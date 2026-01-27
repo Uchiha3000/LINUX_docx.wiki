@@ -358,7 +358,7 @@ Step 29: alter database open resetlogs
 
 code: alter database open resetlogs;
 
-Step 29: Now that the database has been created we can check.
+Step 30: Now that the database has been created we can check.
 
 code: select name, open_mode from v$database;
 
