@@ -192,7 +192,7 @@ As you can see all the backup from the VMbox can now be seen from Windows.
 
 Step 9: Now go to machine 2 since we are restoring the database of machine 1 in machine 2 or restoring the backup in a different server than the original one. Check all the databases in machine 2.
 
-code: cat /etc/oratab/
+code: cat /etc/oratab
 
 <img width="834" height="566" alt="image" src="https://github.com/user-attachments/assets/ad53237b-1215-4d4b-a881-05560a8290bb" />
 
@@ -205,3 +205,161 @@ code: su - root
 Step 11: Now we copy everything from the bkp directory of sf_software to u01 --> app.
 
 code: cp -r /media/sf_Software/bkp /u01/app/
+
+Step 12: Check if the bkp directory has been copied or not.
+
+code: ls -l /u01/app/
+
+<img width="630" height="143" alt="image" src="https://github.com/user-attachments/assets/80dfc592-7ff4-4d92-9c12-81867b296922" />
+
+Step 13: Now change owner and mode and exit from root user.
+
+code: chown -R oracle:oinstall /u01/app/bkp
+
+code: chmod -R 755 /u01/app/bkp
+
+code: exit
+
+<img width="592" height="112" alt="image" src="https://github.com/user-attachments/assets/da4fad8c-d254-4b26-9218-9549e34aa618" />
+
+Step 14: Check the files inside bkp if they are properly copied or not.
+
+code: ls -l /u01/app/bkp/
+
+<img width="917" height="179" alt="image" src="https://github.com/user-attachments/assets/650f3a64-0710-4fc0-a7c4-27a0d1fd655b" />
+
+Step 15: Now in the machine 2 define the addition of a new database in oratab file.
+
+code: vi /etc/oratab
+
+<img width="398" height="19" alt="image" src="https://github.com/user-attachments/assets/401ea3f6-3462-4618-bca6-70dea7054d94" />
+
+code: prod:/u01/app/oracle/product/19.0.0/dbhome_1:N
+
+<img width="959" height="1105" alt="image" src="https://github.com/user-attachments/assets/88842865-4d92-46bc-a483-9eaf0be8695d" />
+
+Step 16: Now we set the environment and start RMAN.
+
+code: . oraenv
+
+code: prod
+
+code: rman target /
+
+<img width="772" height="250" alt="image" src="https://github.com/user-attachments/assets/8c71088f-3198-4d8a-affb-35dd1fb0dc6a" />
+
+Step 17: Now we start the database in no mount state from RMAN.
+
+code: startup nomount
+
+<img width="911" height="312" alt="image" src="https://github.com/user-attachments/assets/6a5042fe-8d09-4f72-a9ee-42fc826e3e09" />
+
+
+Step 18: Now we restore the spfile from the control file backup because control file backup also contains backup of spfile.
+
+code: restore spfile from '/u01/app/bkp/o1_mf_s_1223643948_nqjtpnsf_.bkp';
+
+<img width="962" height="247" alt="image" src="https://github.com/user-attachments/assets/3add87f5-d334-43fd-8530-b99545ea4f08" />
+
+See this is the new file path for control file backup in machine 2 "u01/app/bkp/o1_mf_s_1223643948_nqjtpnsf_.bkp", the file name is "o1_mf_s_1223643948_nqjtpnsf_.bkp".
+
+This is the control file backup name.
+
+<img width="987" height="112" alt="image" src="https://github.com/user-attachments/assets/538bbccf-bab2-4e56-babc-ee44d7665a67" />
+
+Step 19: Now exit from RMAN, next enter SQL as sysdba and shutdown the database.
+
+code: exit
+
+code: sqlplus / as sysdba
+
+code: shu immediate
+
+<img width="718" height="424" alt="image" src="https://github.com/user-attachments/assets/e4b90b18-88ef-42dc-a2f3-4e6e290e89bd" />
+
+Step 20: Next we create a pfile from spfile.
+
+code: create pfile from spfile;
+
+<img width="369" height="119" alt="image" src="https://github.com/user-attachments/assets/161153a1-e0c9-4fa3-9c0c-0111fa5a8fdc" />
+
+Step 21: Now we create the folder path which is in initprod.ora file from new terminal but first we open the pfile that has all this paths.
+
+[In LINUX prompt]
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs/
+
+code: ls -rtl
+
+code: vi initprod.ora
+
+<img width="741" height="226" alt="image" src="https://github.com/user-attachments/assets/144d0389-0d26-494c-a101-678d180350e5" />
+
+Step 22: We copy the file path called "audit_file_dest" and control file from pfile called initprod.ora and we make those file paths. 
+
+<img width="1707" height="872" alt="image" src="https://github.com/user-attachments/assets/59613768-a1ea-4fb0-be00-55721340f5e2" />
+
+code: mkdir -p /u01/app/oracle/admin/prod/adump
+
+code: mkdir /u01/app/oracle/oradata/PROD/
+
+code: mkdir /u01/app/oracle/fast_recovery_area/PROD/
+
+code: mkdir /u01/control/
+
+Step 23: Now that we have created the file paths, we start up the database to no mount state again. The database will start from spfile, that we restored.
+
+code: startup nomount 
+
+<img width="464" height="229" alt="image" src="https://github.com/user-attachments/assets/9990e54a-3fe9-4d13-9765-7ad4349bda23" />
+
+Step 24: Now we go to rman and restore control file and take the database to mount state.
+
+code: !rman target /
+
+code: restore controlfile from '/u01/app/bkp/o1_mf_s_1223643948_nqjtpnsf_.bkp';
+
+code: alter database mount;
+
+<img width="1046" height="477" alt="image" src="https://github.com/user-attachments/assets/0528b29b-8c92-46ee-b882-d61069bd2825" />
+<img width="394" height="125" alt="image" src="https://github.com/user-attachments/assets/2931e089-b82a-4d47-902a-dfca24a62f96" />
+
+Step 25: Now we tell the system where should he take restore from the backup basically define the backup path, which is now '/u01/app/bkp/' instead of  '/u01/app/oracle/oradata/PROD/'. If we don't set it then it will start searching from **'/u01/app/oracle/oradata/PROD/'**.
+
+code: catalog start with '/u01/app/bkp/';
+
+Type 'YES'.
+
+<img width="932" height="708" alt="image" src="https://github.com/user-attachments/assets/87e7adde-3ac8-41de-a28c-67b311b7246c" />
+
+This code detects our backup file.
+
+Step 26: Now we finally restore and recover the database.
+
+code: restore database;
+
+<img width="939" height="375" alt="image" src="https://github.com/user-attachments/assets/84ec6b53-cfcc-4d1f-bbdf-48a7eab94928" />
+
+<img width="940" height="549" alt="image" src="https://github.com/user-attachments/assets/75d81d47-8e25-4c56-a32b-2b51aff47b77" />
+
+code: alter database open resetlogs;
+
+<img width="682" height="201" alt="image" src="https://github.com/user-attachments/assets/e5985dae-518f-479b-9b6d-0102023411c8" />
+
+Since the error is showing due to file log file path not being so in next step create the log file path.
+
+Step 27: Create the log path '/u01/log'
+
+code: mkdir /u01/log
+
+<img width="414" height="39" alt="image" src="https://github.com/user-attachments/assets/024470e2-073f-424c-ab5d-0a7b9487997c" />
+
+Step 29: alter database open resetlogs
+
+code: alter database open resetlogs;
+
+Step 29: Now that the database has been created we can check.
+
+code: select name, open_mode from v$database;
+
+<img width="617" height="308" alt="image" src="https://github.com/user-attachments/assets/54c278ce-1cc7-4f1a-b1aa-0191ca5fc9eb" />
