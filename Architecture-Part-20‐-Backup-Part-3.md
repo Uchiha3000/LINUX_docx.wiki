@@ -202,4 +202,6 @@ code: su - root
 
 <img width="839" height="176" alt="image" src="https://github.com/user-attachments/assets/3b8d2d83-c0c6-4ca0-909b-2f84e5fe565e" />
 
-Step 11: Now we take 
+Step 11: Now we copy everything from the bkp directory of sf_software to u01 --> app.
+
+code: cp -r /media/sf_Software/bkp /u01/app/
