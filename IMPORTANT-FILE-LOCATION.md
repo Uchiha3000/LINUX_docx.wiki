@@ -4,6 +4,13 @@ code: cd /u01/app/oracle/diag/rdbms/prod/prod/trace/
 
 code: tail -15f alert_prod.log
 
+# How to check how many DATABASE are there in our machine?
+
+code: cd /u01/app/oracle/oradata/
+
+<img width="547" height="172" alt="image" src="https://github.com/user-attachments/assets/ca9a3235-0011-4ed2-9cfe-a651502a86c8" />
+
+
 # Data file location
 code: cd /u01/app/oracle/oradata/PROD/
 
