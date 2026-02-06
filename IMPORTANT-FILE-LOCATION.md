@@ -24,5 +24,7 @@ code: cd 2026_01_22/
 
 <img width="1140" height="437" alt="image" src="https://github.com/user-attachments/assets/67e397a0-ea31-43b4-bdd8-e9dc4783264e" />
 
+# Listener file location
 
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/network/admin/
 
