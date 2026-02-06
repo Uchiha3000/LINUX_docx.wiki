@@ -28,3 +28,8 @@ code: cd 2026_01_22/
 
 code: cd /u01/app/oracle/product/19.0.0/dbhome_1/network/admin/
 
+# Parameter file location- spfile and pfile
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs/
+
+<img width="734" height="297" alt="image" src="https://github.com/user-attachments/assets/1138b9b4-6539-42ef-81b1-34c461e15a63" />
