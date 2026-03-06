@@ -72,6 +72,10 @@ code: select name, value, issys_modifiable from v$parameter where upper(name)='P
 <img width="899" height="531" alt="image" src="https://github.com/user-attachments/assets/a0da2560-1a2f-4a44-95ff-2acdd258bb65" />
 
 ## 8. How to check archive location
+code:
+```
+select name from v$archived_log;
+```
 ## 9. How to check datafile location
 
 Step 1: View the columns of the view.
