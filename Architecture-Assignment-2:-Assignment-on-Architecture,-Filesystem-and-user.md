@@ -76,6 +76,9 @@ code:
 ```
 select name from v$archived_log;
 ```
+
+<img width="1001" height="253" alt="image" src="https://github.com/user-attachments/assets/952bbe7e-5914-40fa-8e96-996d9630aa78" />
+
 ## 9. How to check datafile location
 
 Step 1: View the columns of the view.
@@ -110,6 +113,11 @@ code: ls -rtl
 <img width="817" height="391" alt="image" src="https://github.com/user-attachments/assets/679dedfa-ed2f-48ad-bb4d-c251fb28c201" />
 
 ## 12. How to check alert log file location
+
+code:  cd /u01/app/oracle/diag/rdbms/prod/prod/trace/
+
+<img width="667" height="67" alt="image" src="https://github.com/user-attachments/assets/b75aaedd-bdc8-4eac-938a-5fdb2e73340a" />
+
 ## 13. How to check redolog file location
 
 code: desc v$logfile
