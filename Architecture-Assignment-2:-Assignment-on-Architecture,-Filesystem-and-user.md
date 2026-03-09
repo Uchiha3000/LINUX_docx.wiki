@@ -142,8 +142,26 @@ alter tablespace akash drop datafile '/u01/app/oracle/oradata/PROD/Akash01.dbf';
 
 ## 16. How to create pfile from spfile
 
-code: 
+code: create pfile from spfile;
+
+<img width="616" height="136" alt="image" src="https://github.com/user-attachments/assets/9b0fc1de-22ca-424c-809d-cded891f2297" />
+
 ## 17. How to create spfile from pfile
+
+Step 1: Shutdown the database.
+
+code: shu immediate
+
+step 2: Start the database using pfile.
+
+code: startup pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initprod.ora';
+
+Step 3: Create spfile from pfile.
+
+code: create spfile from pfile;
+
+<img width="973" height="435" alt="image" src="https://github.com/user-attachments/assets/cb8f2b9c-0daf-4403-a6e7-3b860c4e2fdd" />
+
 ## 18. How to check maxsize of the datafile
 ## 19. How to create bigfile Tablespace
 ## 20. How to create temporary tablepsace
