@@ -127,6 +127,12 @@ code: select member from v$logfile;
 <img width="842" height="401" alt="image" src="https://github.com/user-attachments/assets/abaa4323-a65d-4a14-8b3f-a94d3bfcb70a" />
 
 ## 14. How to drop tablespace
+
+code: drop tablespace rumi including contents and datafiles;
+
+
+
+
 ## 15. How to drop datafile
 ## 16. How to create pfile from spfile
 ## 17. How to create spfile from pfile
