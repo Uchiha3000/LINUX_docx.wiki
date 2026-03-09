@@ -183,7 +183,18 @@ code: create temporary tablespace tempots tempfile '/u01/app/oracle/oradata/PROD
 <img width="961" height="151" alt="image" src="https://github.com/user-attachments/assets/74861d2a-d078-4feb-8344-066b1728c0f6" />
 
 ## 21. How to create undo tablespace
+
+code: create undo tablespace undots datafile '/u01/app/oracle/oradata/PROD/undo02.dbf' size 200M;
+
+<img width="884" height="106" alt="image" src="https://github.com/user-attachments/assets/6091e9d3-d876-4572-8b36-35369d9fb091" />
+
+<img width="1146" height="353" alt="image" src="https://github.com/user-attachments/assets/ad2a0972-fa01-4d15-904f-2dd38c6e9479" />
+
 ## 22. How to start database nomount
+
+code: startup nomount
+
+
 ## 23. How to start database mount
 ## 24. How to switch logfile
 ## 25. Create tablespace myprod and datafile myprod01.dbf
