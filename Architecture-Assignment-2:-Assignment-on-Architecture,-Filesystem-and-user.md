@@ -163,8 +163,25 @@ code: create spfile from pfile;
 <img width="973" height="435" alt="image" src="https://github.com/user-attachments/assets/cb8f2b9c-0daf-4403-a6e7-3b860c4e2fdd" />
 
 ## 18. How to check maxsize of the datafile
+
+code: select file_id, file_name, tablespace_name, maxbytes/1024/1024 "Size in MB", online_status from dba_data_files;
+
+<img width="1101" height="318" alt="image" src="https://github.com/user-attachments/assets/7e13e3d2-d8f2-480c-9125-4b845b42bd6a" />
+
 ## 19. How to create bigfile Tablespace
+
+code: create bigfile tablespace akashdey datafile '/u01/app/oracle/oradata/PROD/akashdey01.dbf' size 512M;
+
+<img width="1120" height="432" alt="image" src="https://github.com/user-attachments/assets/d13fb911-3c01-4cd3-80e6-7233058a40bf" />
+
 ## 20. How to create temporary tablepsace
+
+code: create temporary tablespace tempots tempfile '/u01/app/oracle/oradata/PROD/temp01.dbf' size 10M;
+
+<img width="919" height="73" alt="image" src="https://github.com/user-attachments/assets/8a46ab16-6b6c-45f1-8e68-69d17f87aa65" />
+
+<img width="961" height="151" alt="image" src="https://github.com/user-attachments/assets/74861d2a-d078-4feb-8344-066b1728c0f6" />
+
 ## 21. How to create undo tablespace
 ## 22. How to start database nomount
 ## 23. How to start database mount
