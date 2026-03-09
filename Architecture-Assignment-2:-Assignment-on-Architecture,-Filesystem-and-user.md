@@ -133,7 +133,16 @@ code: drop tablespace rumi including contents and datafiles;
 <img width="688" height="124" alt="Screenshot 2026-03-09 125036" src="https://github.com/user-attachments/assets/98107ac6-f0ee-404d-8241-dedaba3d60ea" />
 
 ## 15. How to drop datafile
+
+code: ALTER DATABASE DATAFILE '/u01/app/oracle/oradata/PROD/Akash01.dbf' OFFLINE DROP;
+
+or 
+
+alter tablespace akash drop datafile '/u01/app/oracle/oradata/PROD/Akash01.dbf';
+
 ## 16. How to create pfile from spfile
+
+code: 
 ## 17. How to create spfile from pfile
 ## 18. How to check maxsize of the datafile
 ## 19. How to create bigfile Tablespace
