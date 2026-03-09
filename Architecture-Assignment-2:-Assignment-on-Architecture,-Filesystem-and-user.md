@@ -130,8 +130,7 @@ code: select member from v$logfile;
 
 code: drop tablespace rumi including contents and datafiles;
 
-
-
+<img width="688" height="124" alt="Screenshot 2026-03-09 125036" src="https://github.com/user-attachments/assets/98107ac6-f0ee-404d-8241-dedaba3d60ea" />
 
 ## 15. How to drop datafile
 ## 16. How to create pfile from spfile
