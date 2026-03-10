@@ -249,10 +249,35 @@ code: drop user SHA;
 <img width="266" height="106" alt="image" src="https://github.com/user-attachments/assets/8d0beef6-492d-443e-b980-09a99a6fcbb4" />
 
 ## 31. Create another user with your first name and Set myprod as default tablespace
+
+code: create user AKASH identified by oracle default tablespace myprod;
+
+<img width="654" height="113" alt="image" src="https://github.com/user-attachments/assets/445a6214-09f4-4c41-852d-f266bd658e92" />
+
 ## 32. Give system privileges permission to user
+
+code: grant create session, create table to AKASH;
+
+<img width="537" height="106" alt="image" src="https://github.com/user-attachments/assets/1af412ba-d61b-4e93-8331-911611d4c049" />
+
 ## 33. Give select, Insert privileges of Employees table to your name user
+
+code: grant select, insert on employees to AKASH;
+
+<img width="490" height="68" alt="image" src="https://github.com/user-attachments/assets/69ccd954-743d-469e-a2b5-e8648edc05ba" />
+
 ## 34. Change the password of your name user
+
+code: alter user AKASH identified by dey;
+
+<img width="450" height="84" alt="image" src="https://github.com/user-attachments/assets/023410b7-2e7b-41a3-b83a-2b176f61e653" />
+
 ## 35. How to unlock user
+
+code: alter user AKASH account unlock;
+
+<img width="383" height="96" alt="image" src="https://github.com/user-attachments/assets/025c722c-cc3c-45ca-aab6-dd59e4bbc22f" />
+
 ## 36. How to check user login time
 ## 37. how to check user last login time
 ## 38. How to check users object privileges
