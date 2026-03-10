@@ -194,15 +194,60 @@ code: create undo tablespace undots datafile '/u01/app/oracle/oradata/PROD/undo0
 
 code: startup nomount
 
+<img width="454" height="204" alt="image" src="https://github.com/user-attachments/assets/a44bac96-6948-4a9e-999b-6e3d68fba100" />
 
 ## 23. How to start database mount
+
+code: startup mount
+
+<img width="438" height="264" alt="image" src="https://github.com/user-attachments/assets/208c0960-5a15-42be-ae55-ec1423139f31" />
+
 ## 24. How to switch logfile
+
+code: alter system switch logfile;
+
+<img width="573" height="430" alt="image" src="https://github.com/user-attachments/assets/930615e3-e958-47ad-a503-2a3215ca657a" />
+
 ## 25. Create tablespace myprod and datafile myprod01.dbf
-## 26. Create user SHA
+
+code: create tablespace myprod datafile '/u01/app/oracle/oradata/PROD/myprod01.dbf' size 10M;
+
+<img width="838" height="69" alt="image" src="https://github.com/user-attachments/assets/623f0817-0020-4b76-a9e1-f960d2510d87" />
+
+<img width="817" height="282" alt="image" src="https://github.com/user-attachments/assets/032eb7c5-9c18-461b-a9ef-0abce6809b66" />
+
+<img width="741" height="152" alt="image" src="https://github.com/user-attachments/assets/2591c74b-6464-47bc-8aa0-7b13fbf70d73" />
+
+## 26. Create user SHA?
+
+code: create user SHA identified by oracle;
+
+<img width="406" height="109" alt="image" src="https://github.com/user-attachments/assets/aad978d6-f48c-4ba5-ac95-45999c6462e4" />
+
 ## 27. Give quota 2GB to user SHA
+
+code: alter user SHA quota 2G on users;
+
+<img width="383" height="75" alt="image" src="https://github.com/user-attachments/assets/2bf18dad-5684-4ef7-90d3-a7f78c29ed41" />
+
 ## 28. Increase the quota size 2GB to 5GB
+
+code: alter user SHA quota 5G on users;
+
+<img width="376" height="106" alt="image" src="https://github.com/user-attachments/assets/4262686b-9216-46f3-adf4-997910e13e01" />
+
 ## 29. Give system permission to user SHA
+
+code: grant create session, create table to SHA;
+
+<img width="490" height="102" alt="image" src="https://github.com/user-attachments/assets/6644772f-0a5d-450c-b69d-aed54b22c094" />
+
 ## 30. Drop the user SHA
+
+code: drop user SHA;
+
+<img width="266" height="106" alt="image" src="https://github.com/user-attachments/assets/8d0beef6-492d-443e-b980-09a99a6fcbb4" />
+
 ## 31. Create another user with your first name and Set myprod as default tablespace
 ## 32. Give system privileges permission to user
 ## 33. Give select, Insert privileges of Employees table to your name user
