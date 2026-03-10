@@ -279,12 +279,40 @@ code: alter user AKASH account unlock;
 <img width="383" height="96" alt="image" src="https://github.com/user-attachments/assets/025c722c-cc3c-45ca-aab6-dd59e4bbc22f" />
 
 ## 36. How to check user login time
+
+code: select username, logon_time from v$session;
+
+<img width="695" height="805" alt="image" src="https://github.com/user-attachments/assets/0f790fbd-eac5-4092-909c-cec1dc23d79d" />
+
+<img width="343" height="512" alt="image" src="https://github.com/user-attachments/assets/e639e4a5-b803-40e8-8c84-8fdbefdf8c95" />
+
 ## 37. how to check user last login time
+
+code: select username, last_login from dba_users;
+
+<img width="803" height="280" alt="image" src="https://github.com/user-attachments/assets/74d5d507-296b-426b-9614-49b07f5b14ea" />
+
 ## 38. How to check users object privileges
+
+code: select grantee, owner, grantor, table_name, privilege from dba_tab_privs where grantee like 'AKASH';
+
+<img width="1022" height="378" alt="image" src="https://github.com/user-attachments/assets/65e27753-d3ea-4856-9ca3-f4171905ab6a" />
+
 ## 39. How to check users system privileges
+
+code: select grantee, privilege from dba_sys_privs where grantee like 'AKASH';
+
+<img width="772" height="156" alt="image" src="https://github.com/user-attachments/assets/e3f32c35-4713-4b31-b63b-8b010bb7a74c" />
+
 ## 40. How to check active and inactive session
 
-## 41. How to check how many usre in database
+code: select username, status from v$session;
+
+<img width="451" height="277" alt="image" src="https://github.com/user-attachments/assets/0efe90b9-a2ee-4ca9-83ac-5b93ca1c2790" />
+
+## 41. How to check how many users in database
+
+code: 
 ## 42. Create a synonym for hr.employees table
 ## 43. Write a script to grant all privileges of hr user to your name user
 ## 44. create a role rolename like Role_1
