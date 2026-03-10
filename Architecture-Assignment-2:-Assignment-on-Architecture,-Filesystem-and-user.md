@@ -312,9 +312,21 @@ code: select username, status from v$session;
 
 ## 41. How to check how many users in database
 
-code: 
+code: select count(*) from dba_users;
+
+<img width="383" height="161" alt="image" src="https://github.com/user-attachments/assets/abbbfba1-9ca1-4b86-b530-762c3c3984cc" />
+
 ## 42. Create a synonym for hr.employees table
+
+code: create public synonym employees for hr.employees; 
+
+<img width="538" height="156" alt="image" src="https://github.com/user-attachments/assets/1d8dbd6b-f1e5-4c07-a7a0-2786489efd30" />
+
 ## 43. Write a script to grant all privileges of hr user to your name user
+
+code: 
+
+
 ## 44. create a role rolename like Role_1
 ## 45. How to give system privileges to role_1
 ## 46. How to give object privileges to role_1
