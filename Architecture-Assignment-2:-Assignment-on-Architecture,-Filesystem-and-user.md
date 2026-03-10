@@ -328,8 +328,36 @@ code:
 
 
 ## 44. create a role rolename like Role_1
+
+code: create role Role_1;
+
+<img width="281" height="113" alt="image" src="https://github.com/user-attachments/assets/c755b62b-de0c-461d-8343-041bc3b7e3c8" />
+
 ## 45. How to give system privileges to role_1
+
+code: grant create session, create table to Role_1;
+
+<img width="492" height="138" alt="image" src="https://github.com/user-attachments/assets/0e5e7c5f-3fe0-40ab-a2d2-f498a8027eb8" />
+
 ## 46. How to give object privileges to role_1
+
+code: grant select, insert, update on employees to Role_1;
+
+<img width="541" height="122" alt="image" src="https://github.com/user-attachments/assets/1ce504ef-3853-4d22-8f08-f9dccb3ac02f" />
+
 ## 47. How to give role_1 privileges to new role
+
+code: create role Role_2;
+
+code: grant Role_1 to Role_2;
+
+
+<img width="335" height="204" alt="image" src="https://github.com/user-attachments/assets/774f7c67-6019-4942-ac83-861137d32398" />
+
 ## 48. How to drop role
+
+code: drop role Role_1;
+
+<img width="295" height="115" alt="image" src="https://github.com/user-attachments/assets/7e84bda5-5af1-48cc-b04b-ea8d905ce171" />
+
 
