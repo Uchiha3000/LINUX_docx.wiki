@@ -324,7 +324,116 @@ code: create public synonym employees for hr.employees;
 
 ## 43. Write a script to grant all privileges of hr user to your name user
 
-code: 
+**Step 1: Find out all privilege of Hr user.**
+
+code: conn / as sysdba
+
+code: desc dba_objects
+
+code: col owner for a20
+
+code: col object_name for a20
+
+code: col object_type for a20
+
+code: select owner, object_name, object_type from dba_objects where owner like 'HR' and object_type like 'TABLE';
+
+<img width="663" height="579" alt="image" src="https://github.com/user-attachments/assets/c94b5444-fe67-4b62-84b7-0e188131baa4" />
+
+<img width="286" height="61" alt="image" src="https://github.com/user-attachments/assets/b016befa-a3e2-428c-8ad8-eadc9885d424" />
+
+<img width="964" height="304" alt="image" src="https://github.com/user-attachments/assets/a41d3f3c-003c-40c3-a706-70a4a20738ca" />
+
+
+**Step 2: Create user and list all Hr tables privilege**
+
+code: create user dipanwita identified by oracle quota unlimited on users;
+
+[Note: "quota unlimited on users" this means that you are granting the user DIPANWITA unlimited storage space in the USERS tablespace.]
+
+code: grant create session, create view, create table to dipanwita;
+
+[Note: **"grant select, update on hr.employees to dipanwita;"** this is granting privilege of one table named employees to dipanwita, the employees table owner is hr user.]
+
+code: select 'grant select, update on '||owner||'.'||object_name||' to dipanwita;' from dba_objects where owner like 'HR' and object_type like 'TABLE';
+
+[Note: Now we are getting the output as statement that will help us in granting select and update privilege of all tables of Hr user.]
+
+<img width="664" height="184" alt="image" src="https://github.com/user-attachments/assets/76ba7c92-4cb9-416b-899d-be7b10408bed" />
+
+
+**Step 3: Create a file that will help in executing all the queries that is shown in the output above. In dollar prompt:-**
+
+Code: vi privs.sql
+
+**In side the privs.sql file type this code:**
+
+set echo off
+
+set heading off
+
+set underline off
+
+set feedback off
+
+set pagesize
+
+set verify off
+
+spool/home/oracle/dipanwita.sql
+
+select 'grant select, update on ' || owner || '.' || object_name||' to dipanwita;' from dba_objects where owner like 'HR' and object type like 'TABLE';
+
+spool off
+
+set echo on
+
+set heading on
+
+set underline on
+
+set feedback on
+
+set pagesize 199
+
+set verify on
+
+@/home/oracle/dipanwita.sql
+
+<img width="1919" height="919" alt="image" src="https://github.com/user-attachments/assets/a987420c-3e82-4b1e-9466-4e36b7c5c638" />
+
+<img width="960" height="1102" alt="image" src="https://github.com/user-attachments/assets/12989aba-4afd-4793-a1a1-cb3c5294a0e6" />
+
+
+[Note:-
+* SPOOL tells SQL to save (write) all output generated after this command into a file.  
+
+* So **"spool/home/oracle/dipanwita.sql"** is used for saving the statement 
+**"select 'grant select, update on' || owner || '.' || object_name||' to dipanwita;' from dba_objects where owner like 'HR' and object type like 'TABLE';**
+**"** into the file location- /home/oracle/dipanwita.sql. 
+
+* Next **spool off** means that it's stopped there is no longer any need to send queries to the file location-  /home/oracle/dipanwita.sql
+
+* Now as you can see the grant sql queries are in dipanwita.sql file
+
+<img width="483" height="180" alt="image" src="https://github.com/user-attachments/assets/06ce10a0-7e52-41b8-b7f9-b483904fd98c" />
+
+
+]
+
+**Step 3: Now we execute the file called privs.sql**
+
+code: set feedback on
+
+code: @/home/oracle/privs.sql
+
+<img width="286" height="34" alt="image" src="https://github.com/user-attachments/assets/ec71da2d-ee0f-4cd3-bd26-603ec35d0827" />
+
+<img width="386" height="42" alt="image" src="https://github.com/user-attachments/assets/481a7d33-c4f3-4c82-9899-79c776962e96" />
+
+<img width="1203" height="624" alt="image" src="https://github.com/user-attachments/assets/5ca26b84-398c-47d0-902c-b704a155607d" />
+
+<img width="596" height="523" alt="image" src="https://github.com/user-attachments/assets/fcb17517-d89a-4be0-95b2-7e1ceb3197ec" />
 
 
 ## 44. create a role rolename like Role_1
