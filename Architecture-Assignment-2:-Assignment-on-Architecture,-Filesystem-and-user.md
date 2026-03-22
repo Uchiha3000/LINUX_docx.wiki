@@ -20,6 +20,11 @@ code: select status from v$instance;
 
 ## 3. How to check Processes up/running
 
+code: select count(*) as total_session from v$session;
+
+<img width="636" height="164" alt="image" src="https://github.com/user-attachments/assets/43b9aa9a-8e1e-4859-a8c9-69bffe02531b" />
+
+
 ## 4. How to check Tablespace size
 
 code: desc dba_data_files
