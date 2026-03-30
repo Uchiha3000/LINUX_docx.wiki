@@ -12,6 +12,7 @@ Select Other.
 Now go to D drive, and create  
 <img width="969" height="619" alt="image" src="https://github.com/user-attachments/assets/2002f269-924f-4c90-b48d-1799d864d70c" />
 
+<img width="1009" height="703" alt="image" src="https://github.com/user-attachments/assets/70343a91-9ee5-4919-900b-e3966eec5931" />
 
 
 # Installation of Oracle Application & Creation of Database
