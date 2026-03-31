@@ -49,5 +49,34 @@ Step 12: Finally click on Finish.
 
 <img width="987" height="690" alt="image" src="https://github.com/user-attachments/assets/a3d8a58e-f64d-4a79-ad74-b94522fc4d62" />
 
+Step 13: Start the newly created machine.
+
+<img width="849" height="638" alt="image" src="https://github.com/user-attachments/assets/a5e83c9d-c653-4462-bf40-54c2d72c09f6" />
+
+Step 14: Press enter.
+
+<img width="633" height="559" alt="image" src="https://github.com/user-attachments/assets/c520c31c-8bb4-4f95-b879-d00dcaf8faa9" />
+ 
+Step 15: Now the hard drive is being scanned and OS LINUX is being installed.
+
+<img width="798" height="656" alt="image" src="https://github.com/user-attachments/assets/4b632357-4dc8-487c-b0a4-0eea556cefb5" />
+
+Step 16: From Now onwards we will have 2 mouse pointers.
+
+<img width="818" height="629" alt="image" src="https://github.com/user-attachments/assets/3455c2a2-4c59-4aa1-a7dc-16e0c9a2913d" />
+
+Select English and click continue.
+
+<img width="817" height="628" alt="image" src="https://github.com/user-attachments/assets/37b52041-feb2-4422-bf91-f0768959c3a4" />
+
+Step 17: Click on Data and Time and when the world map comes up click on India and double click on Done.
+
+<img width="853" height="625" alt="image" src="https://github.com/user-attachments/assets/8b4e3bef-71d6-4075-b7c9-03351b125b9f" />
+
+<img width="838" height="615" alt="image" src="https://github.com/user-attachments/assets/9a4f5d93-ee73-4dec-9a68-13464df35af3" />
+
+
+
+
 # Installation of Oracle Application & Creation of Database
 
