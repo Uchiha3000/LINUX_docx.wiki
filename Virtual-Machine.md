@@ -123,6 +123,88 @@ Now we have to wait for some time as the installations are being done, after it 
 
 <img width="921" height="692" alt="image" src="https://github.com/user-attachments/assets/886ee655-b9a2-40fa-ba7c-fad1365c5845" />
 
+Step 21: Now click on License Information.
+
+<img width="935" height="673" alt="image" src="https://github.com/user-attachments/assets/35228c10-de93-4ffa-90b9-5e700405b273" />
+
+Click on the check box of I accept the license aggrement and click on Done button.
+
+<img width="942" height="688" alt="image" src="https://github.com/user-attachments/assets/3425e9e1-b065-4e1f-a284-e8370feecf66" />
+
+Now click on Finish Configuration to complete the LINUX installation.
+
+<img width="866" height="618" alt="image" src="https://github.com/user-attachments/assets/83ddde65-0cb8-40b1-b903-77602ec74e34" />
+
+Step 22: Click on not listed and login as root user whose password is oracle.
+
+<img width="940" height="733" alt="image" src="https://github.com/user-attachments/assets/cab86ecf-1b38-4663-a05f-6cba0333675b" />
+
+<img width="856" height="650" alt="image" src="https://github.com/user-attachments/assets/ef73a55b-8449-4a74-b553-39ff3830a5e1" />
+
+<img width="872" height="666" alt="image" src="https://github.com/user-attachments/assets/71ae056e-3394-4fff-8304-3b47209ddde1" />
+
+
+<img width="985" height="734" alt="image" src="https://github.com/user-attachments/assets/9d68beff-7a20-4338-8e0c-9be17fe9cafe" />
+
+Now, a lot of this pop-up screen will come, you just need to continuously click on Next.
+
+<img width="825" height="653" alt="image" src="https://github.com/user-attachments/assets/c7c54cba-18df-40dc-b192-3c83fd06ed4a" />
+
+<img width="911" height="679" alt="image" src="https://github.com/user-attachments/assets/3dbd0b07-a020-4269-adca-1a4ffce0def1" />
+
+<img width="878" height="658" alt="image" src="https://github.com/user-attachments/assets/52af04fa-da41-409e-a40e-8d3f849fcb7b" />
+
+<img width="898" height="684" alt="image" src="https://github.com/user-attachments/assets/2d24a2c2-8aab-42da-aeeb-0ef634144fdc" />
+
+<img width="833" height="667" alt="image" src="https://github.com/user-attachments/assets/26396464-b4a7-4890-86ee-1b1b3e9cb4f6" />
+
+<img width="832" height="634" alt="image" src="https://github.com/user-attachments/assets/1e58f29d-e9c6-44ed-80c9-f6686c73d7bd" />
+
+
+From now on, we will solve the issue of two mouse pointers.
+
+Click on Devices menu and click on Shared Folder --> Shared Folder settings.
+
+<img width="1140" height="493" alt="image" src="https://github.com/user-attachments/assets/a56fae26-d9a5-4a44-8d2a-9a2eb8ffe2fb" />
+
+In shared folder setting click on this folder + button.
+
+<img width="1028" height="697" alt="image" src="https://github.com/user-attachments/assets/062b44cf-b430-4cda-b4f8-219af7d2ceda" />
+
+Now click on the folder name ---> Others ----> D Drive (where our Shared folder named Software is placed) -----> Software (Clck on Software)
+
+<img width="1217" height="807" alt="image" src="https://github.com/user-attachments/assets/4d873f66-f71b-45ea-a088-2dba4eb904c3" />
+
+Click on the check box of auto mount and make permanent then click OK.
+
+<img width="1168" height="785" alt="image" src="https://github.com/user-attachments/assets/71685fc6-7d94-4490-a983-8535f1312402" />
+ 
+Click OK again.
+
+<img width="1176" height="742" alt="image" src="https://github.com/user-attachments/assets/ca3111f8-21c6-4028-81d5-7d41b7bc7634" />
+
+Now go to Device menu again and now click on Shared Clipboard ----> Bidirectional
+
+and click on Drag and Drop ----> Bidirectional
+
+<img width="1007" height="518" alt="image" src="https://github.com/user-attachments/assets/afe675d9-68cf-4610-8556-10281d0e6649" />
+
+Now click on Insert Guest Additional CD 
+
+<img width="1007" height="518" alt="image" src="https://github.com/user-attachments/assets/aa2ee670-82ba-46a0-99da-f18f35309192" />
+
+Now click on Run.
+
+<img width="862" height="617" alt="image" src="https://github.com/user-attachments/assets/e63b0e20-57e2-4972-a1e2-7c77bf5295c0" />
+
+Once the black screen is shown press enter.
+
+<img width="888" height="676" alt="image" src="https://github.com/user-attachments/assets/dab5420f-dc05-4ebd-bc2e-8262d9e41344" />
+
+Now it is done.
+
+<img width="905" height="607" alt="image" src="https://github.com/user-attachments/assets/44fa690c-2d6e-4db8-b5f8-6c3e25ddff51" />
+
 
 # Installation of Oracle Application & Creation of Database
 
