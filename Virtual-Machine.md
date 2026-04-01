@@ -75,8 +75,17 @@ Step 17: Click on Data and Time and when the world map comes up click on India a
 
 <img width="838" height="615" alt="image" src="https://github.com/user-attachments/assets/9a4f5d93-ee73-4dec-9a68-13464df35af3" />
 
+Step 18: The next step is software selection.
 
+<img width="911" height="696" alt="image" src="https://github.com/user-attachments/assets/a842f93f-8bac-4341-9217-83e726c9897d" />
 
+In basic environment select Server with GUI. This will help in installing other packages that we need with LINUX.
+
+<img width="822" height="611" alt="image" src="https://github.com/user-attachments/assets/ce12ab36-a0df-4c78-b334-d07b8149d27a" />
+
+Now we will check all the check box on the right-hand side under Add-Ons for selected Sever.
+
+<img width="845" height="601" alt="image" src="https://github.com/user-attachments/assets/d494c537-cc13-4059-9171-22de9abe234b" />
 
 # Installation of Oracle Application & Creation of Database
 
