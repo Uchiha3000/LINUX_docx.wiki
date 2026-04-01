@@ -117,6 +117,12 @@ Now for the creation of user give user name and password, I am giving akash and 
 
 <img width="933" height="723" alt="image" src="https://github.com/user-attachments/assets/543a0f8a-53a7-4e94-8f1f-da080c4fdfbb" />
 
+Now we have to wait for some time as the installations are being done, after it is done we will see a reboot button.
+
+<img width="949" height="701" alt="image" src="https://github.com/user-attachments/assets/b9af3ec0-3d6f-4a17-abd2-7fb1665bb417" />
+
+<img width="921" height="692" alt="image" src="https://github.com/user-attachments/assets/886ee655-b9a2-40fa-ba7c-fad1365c5845" />
+
 
 # Installation of Oracle Application & Creation of Database
 
