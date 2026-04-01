@@ -87,5 +87,36 @@ Now we will check all the check box on the right-hand side under Add-Ons for sel
 
 <img width="845" height="601" alt="image" src="https://github.com/user-attachments/assets/d494c537-cc13-4059-9171-22de9abe234b" />
 
+Step 19: Now we will select installation destination.
+
+<img width="813" height="627" alt="image" src="https://github.com/user-attachments/assets/d7973ae9-cd0a-40fb-9e75-5fbcc1e7a2b8" />
+
+Click on this 60 Gb local Standard Disk, then click on Done.
+
+<img width="1027" height="837" alt="image" src="https://github.com/user-attachments/assets/14f07fee-b10a-48a0-aa31-3447f505a1e0" />
+
+After this wait for a while for the packages to get the packages accumulated.
+
+<img width="958" height="708" alt="image" src="https://github.com/user-attachments/assets/0e77e468-cf12-4470-ad78-d2e3f99ec953" />
+
+As you can see there are no grey options that means all the packages has been accumulated. Now click Begin Installation.
+
+<img width="890" height="657" alt="image" src="https://github.com/user-attachments/assets/123f97a1-1838-4ed8-9745-83ed71e1b26d" />
+
+<img width="890" height="657" alt="image" src="https://github.com/user-attachments/assets/90986244-a9a6-4fbf-8e3f-b1e734505fd4" />
+
+Step 20: As the installation is being done we will set the root password and user.
+
+<img width="921" height="639" alt="image" src="https://github.com/user-attachments/assets/7c3a0ab8-c012-484f-a3d5-95e97198ade6" />
+
+The first one we will set is root password, for my machine and it's simplicity we are giving the password as oracle, after that is done click on Done button.
+
+<img width="932" height="752" alt="image" src="https://github.com/user-attachments/assets/0d73be27-4c63-4c45-b7a3-a03b1b39ff26" />
+
+Now for the creation of user give user name and password, I am giving akash and password as oracle.
+
+<img width="933" height="723" alt="image" src="https://github.com/user-attachments/assets/543a0f8a-53a7-4e94-8f1f-da080c4fdfbb" />
+
+
 # Installation of Oracle Application & Creation of Database
 
