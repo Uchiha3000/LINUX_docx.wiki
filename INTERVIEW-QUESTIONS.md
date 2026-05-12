@@ -46,14 +46,83 @@ PGA is private to a process, unlike SGA which is shared.
  
 ## 3. What is SMON? 
 
-Ans: SMON or System Monitor Process is a background process, responsible for instance recovery after failure or crash of database.
+Ans: SMON or System Monitor Process is a background process, responsible for instance recovery after failure or crash of the database, cleaning temporary segments, coalescing free space, and recovering transactions during startup.
 
 ## 4. What is the general size of a data block?
+
+Ans: The general size of a datablock is 8kb. Other sizes include 2kb, 4kb, 16kb, and 32kb.
+
 ## 5. If a data block is of 8kb, then what will be the maximum size of its datafile, both small and big datafile?
+
+Ans: 
+
+A. Smallfile Tablespace
+
+Maximum blocks = 4 million blocks (2²²)
+
+Formula:
+
+4194304×8KB=32GB
+
+So:
+
+Maximum smallfile datafile size = 32 GB
+B. Bigfile Tablespace
+
+Maximum blocks = 4 billion blocks (2³²)
+
+Formula:
+
+4294967296×8KB=32TB
+
+So:
+
+Maximum bigfile datafile size = 32 TB
+
 ## 6. Difference between small size tablespace and big size tablespace?
+
+Ans: 
+
+**Small size tablespace**
+
+* Can contain multiple datafiles
+* Maximum size is smaller
+* Easier file management for small DBs
+* Default tablespace type
+* Max file size depends on block size
+
+**Big size tablespace**
+
+* Contains only one datafile
+* Maximum size is very large
+* Suitable for VLDB (Very Large Databases)
+* Must be explicitly created
+* Supports huge single file
+
+
 ## 7. What is the maximum number of data files in a tablespace?
+
+Smallfile Tablespace
+* Maximum datafiles = 1022
+
+Bigfile Tablespace
+* Maximum datafiles = 1
+
+Maximum number of datafile depends on control file. Check the maximum number of datafile via this code:-
+
+```
+show parameter db_files;
+```
+
 ## 8. What is the default maximum number of data files in a tablespace?
+
+Ans: By default a smallfile tablespace can have up to 1022 datafiles. Oracle uses smallfile tablespaces by default.
+
 ## 9. What is log writer (LGWR)?
+
+Ans: LGWR or Log writer is a background process. It writes the log from Redo Log Buffer Cache to the Redo Log file. It writes during the commit statement, and every 3 seconds, and when redo log  buffer is 1/3 full.
+
 ## 10. What is CKPT?
+
 ## 11. What are the types of CKPT?
 ## 12. Difference between Full Checkpoint and Incremental Checkpoint?
