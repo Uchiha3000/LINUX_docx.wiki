@@ -45,7 +45,9 @@ Stores process execution variables.
 PGA is private to a process, unlike SGA which is shared.
  
 ## 3. What is SMON? 
-Ans: SMON is a background process, 
+
+Ans: SMON or System Monitor Process is a background process, responsible for instance recovery after failure or crash of database.
+
 ## 4. What is the general size of a data block?
 ## 5. If a data block is of 8kb, then what will be the maximum size of its datafile, both small and big datafile?
 ## 6. Difference between small size tablespace and big size tablespace?
