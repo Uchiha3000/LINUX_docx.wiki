@@ -26,17 +26,26 @@ Ans: PGA (Program Global Area) is a private memory area allocated for each serve
 
 Components of PGA:
 
-Session Memory
+**1. Session Memory**
+
 Stores session variables and session information.
-Private SQL Area
+
+**2. SQL Area**
+
 Stores bind variables and runtime information of SQL.
-SQL Work Area
+
+**3. SQL Work Area**
+
 Used for sorting, hashing, bitmap merge, etc.
-Stack Space
+
+**4. Stack Space**
+
 Stores process execution variables.
+
 PGA is private to a process, unlike SGA which is shared.
  
 ## 3. What is SMON? 
+Ans: SMON is a background process, 
 ## 4. What is the general size of a data block?
 ## 5. If a data block is of 8kb, then what will be the maximum size of its datafile, both small and big datafile?
 ## 6. Difference between small size tablespace and big size tablespace?
