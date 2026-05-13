@@ -124,5 +124,31 @@ Ans: LGWR or Log writer is a background process. It writes the log from Redo Log
 
 ## 10. What is CKPT?
 
+Ans: It is a background process. It stands for checkpoint. It updates checkpoint information in the datafile header and the control file header. It signals the lazy writer DBWn to update the data blocks in the Datafile from the Dirty blocks in the DB buffer cache. 
+
 ## 11. What are the types of CKPT?
-## 12. Difference between Full Checkpoint and Incremental Checkpoint?
+
+Ans: There are two types of CKPT:-
+    
+     * Full Checkpoint
+     * Incremental Checkpoint
+
+## 12. What is the difference between Full Checkpoint and Incremental Checkpoint?
+
+Ans: 
+
+**Full Checkpoint**
+
+* Writes all dirty buffers to disk
+* Happens during shutdown/startup/log switch
+* More I/O activity
+* Slower
+* Recovery time is reduced significantly
+
+**Incremental Checkpoint**
+
+* Writes only selected dirty buffers
+* Happens continuously in background
+* Less I/O activity
+* Faster
+* Maintains fast recovery gradually
