@@ -152,3 +152,25 @@ Ans:
 * Less I/O activity
 * Faster
 * Maintains fast recovery gradually
+
+1. What are the types of locks?
+
+2. What is a deadlock?
+
+3. What are the shutdown modes?
+
+4. What is rollback and roll forward?
+
+5. What is Log Writer (LGWR)?
+
+6. Where do we get the SCN number?
+
+7. How does Oracle identify committed and non-committed statements?
+
+8. What is Instance Recovery?
+
+9. What is Undo Read Consistency?
+
+10. What are the contents of a control file?
+
+11. What is the purpose of redo log files?
