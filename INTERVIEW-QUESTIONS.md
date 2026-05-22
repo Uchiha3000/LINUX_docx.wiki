@@ -187,3 +187,5 @@ Ans: Instance Recovery is the automatic process performed by Oracle after an abn
 ## 10. What are the contents of a control file?
 
 ## 11. What is the purpose of redo log files?
+
+## 12. Difference between shutdown immedite and shutdown transactional?
