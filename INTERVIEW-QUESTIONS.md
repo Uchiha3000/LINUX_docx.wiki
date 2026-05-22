@@ -1,4 +1,4 @@
-# Architecture
+# Architecture Interview Day 1
 
 ## 1. As a DBA, what do you understand by Database Architecture?
 
@@ -153,24 +153,30 @@ Ans:
 * Faster
 * Maintains fast recovery gradually
 
-1. What are the types of locks?
 
-2. What is a deadlock?
+# Architecture Interview Day 2
 
-3. What are the shutdown modes?
+## 1. What are the types of locks?
 
-4. What is rollback and roll forward?
+## 2. What is a deadlock?
 
-5. What is Log Writer (LGWR)?
+## 3. What are the shutdown modes?
 
-6. Where do we get the SCN number?
+## 4. What is rollback and roll forward?
 
-7. How does Oracle identify committed and non-committed statements?
+## 5. What is Log Writer (LGWR)?
 
-8. What is Instance Recovery?
+## 6. Where do we get the SCN number?
 
-9. What is Undo Read Consistency?
+## 7. How does Oracle identify committed and non-committed statements?
 
-10. What are the contents of a control file?
+## 8. What is Instance Recovery?
 
-11. What is the purpose of redo log files?
+Ans: Instance Recovery is the automatic process performed by Oracle after an abnormal shutdown or database crash to bring the database back to a consistent state. During instance recovery, Oracle uses Redo Log Files to recover committed transactions (roll forward) and Undo data to remove uncommitted transactions (rollback). This recovery process is mainly handled by the SMON (System Monitor) background process.
+
+
+## 9. What is Undo Read Consistency?
+
+## 10. What are the contents of a control file?
+
+## 11. What is the purpose of redo log files?
