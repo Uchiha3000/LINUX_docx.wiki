@@ -164,6 +164,13 @@ Ans:
 
 ## 4. What is rollback and roll forward?
 
+Ans:
+
+Roll Forward is the recovery process in which Oracle reapplies committed changes from the Redo Log Files to the Data Files after a database crash. It ensures that committed transactions are recovered and no committed data is lost.
+
+Rollback is the process of undoing uncommitted transactions using Undo data stored in the `undo01.dbf` file. During instance recovery, Oracle uses the undo information from the Undo Tablespace (`undo01.dbf`) to remove incomplete changes and bring the database back to a consistent state.
+
+
 ## 5. What is Log Writer (LGWR)?
 
 ## 6. Where do we get the SCN number?
