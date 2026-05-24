@@ -222,6 +222,13 @@ Ans: It is generated every nanosecond automatically by Oracle. Whenever a transa
 
 ## 7. How does Oracle identify committed and non-committed statements?
 
+Ans: Oracle identifies committed and uncommitted statements using Redo Log Files, Undo Data, and SCN (System Change Number).
+
+* When a user commits a transaction, Oracle assigns an SCN number to that transaction and writes the commit information into the Redo Log Files. This indicates that the transaction is committed.
+
+* If a transaction does not have a COMMIT record or SCN in the Redo Log Files, Oracle treats it as uncommitted and uses Undo data to roll back the changes during recovery.
+
+
 ## 8. What is Instance Recovery?
 
 Ans: Instance Recovery is the automatic process performed by Oracle after an abnormal shutdown or database crash to bring the database back to a consistent state. During instance recovery, Oracle uses Redo Log Files to recover committed transactions (roll forward) and Undo data to remove uncommitted transactions (rollback). This recovery process is mainly handled by the SMON (System Monitor) background process.
@@ -229,9 +236,29 @@ Ans: Instance Recovery is the automatic process performed by Oracle after an abn
 
 ## 9. What is Undo Read Consistency?
 
+Ans: If the default salary of employee 101 is 5000, then a user puts a query **"Update employees set salary=25000 where employee_id= 101;"** but doesn't commit it. Now the salary for employee 101 will still show 5000 instead of 25000. This process is known as undo read consistency.
+
+Undo Read Consistency is an Oracle mechanism that allows users to see only committed data even when another user is modifying the same data. Oracle uses Undo data stored in the Undo Tablespace (undo01.dbf) to provide the previous committed version of the data until the transaction is committed.
+
 ## 10. What are the contents of a control file?
 
+Ans: A Control File contains important metadata about the Oracle database. It stores information such as:
+
+* Database name
+* Datafile names and locations
+* Redo Log File names and locations
+* Checkpoint information
+* SCN (System Change Number)
+* Log Sequence Number
+* Archive log history
+* Backup and recovery information
+* Timestamp information of the database
+
+The Control File is essential for database startup, recovery, and overall database management.
+
 ## 11. What is the purpose of redo log files?
+
+Ans: Redo Log Files are used to store all changes made to the database before they are written permanently to the Data Files. Their main purpose is to help Oracle recover committed transactions during instance recovery or database crash recovery. Redo Log Files ensure data durability, transaction consistency, and prevent loss of committed data in case of system failure.
 
 ## 12. Difference between shutdown immediate and shutdown transactional?
 
