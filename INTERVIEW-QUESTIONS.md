@@ -277,3 +277,21 @@ In Shutdown Transactional mode, Oracle waits for all active transactions to comp
 ```
 SHUTDOWN TRANSACTIONAL;
 ```
+
+## What is Library Cache Hit and Miss?
+
+_**Library Cache Hit**_
+
+A Library Cache Hit occurs when Oracle finds the required SQL statement and its execution plan already present in the Library Cache of the Shared Pool. In this case, Oracle reuses the existing execution plan, which improves performance and reduces parsing time.
+
+---
+
+_**Library Cache Miss**_
+
+A Library Cache Miss occurs when the required SQL statement is not found in the Library Cache. Oracle must then parse the SQL statement again, create a new execution plan, and store it in the Library Cache, which increases processing time and memory usage.
+
+---
+
+ Interview-Friendly Summary
+
+ If Oracle finds the SQL statement in the Library Cache, it is called a Library Cache Hit. If Oracle does not find it and has to parse the SQL again, it is called a Library Cache Miss.
