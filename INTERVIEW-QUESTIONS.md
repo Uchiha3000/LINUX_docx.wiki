@@ -158,9 +158,45 @@ Ans:
 
 ## 1. What are the types of locks?
 
+Ans: Oracle mainly has two types of locks:
+
+1. Shared Lock
+
+A Shared Lock allows multiple users to read the same data simultaneously, but it prevents other users from modifying the data until the lock is released.
+
+2. Exclusive Lock
+
+An Exclusive Lock allows only one user to modify the data at a time. Other users cannot modify the same data until the transaction is committed or rolled back.
+
+Oracle also uses:
+
+* Row-level locks
+* Table-level locks
+
+to maintain data consistency and concurrency control.
+
 ## 2. What is a deadlock?
 
+Ans: Suppose User 1 updates Employee 101 and does not commit, while User 2 updates Employee 102 and also does not commit. Now if User 1 tries to update Employee 102 and User 2 tries to update Employee 101, both users will wait for each other’s locks to be released. This situation is called a deadlock.
+
+The ways to resolve a deadlock are:-
+
+1. Each user should commit the transactions.
+
+2. Deadlock is usually resolved by the oracle. Oracle automatically detects a deadlock and resolves it by rolling back one of the transactions automatically.
+
+3. Rolling back removes the uncommitted changes and releases the locks.
+
+4. Access tables and rows in the same order in all transactions to avoid deadlocks.
+ 
 ## 3. What are the shutdown modes?
+
+Ans: There are 4 types of shutdown modes:-
+
+* Shutdown normal
+* Shutdown transactional
+* Shutdown abort
+* Shutdown immediate
 
 ## 4. What is rollback and roll forward?
 
@@ -188,4 +224,4 @@ Ans: Instance Recovery is the automatic process performed by Oracle after an abn
 
 ## 11. What is the purpose of redo log files?
 
-## 12. Difference between shutdown immedite and shutdown transactional?
+## 12. Difference between shutdown immediate and shutdown transactional?
