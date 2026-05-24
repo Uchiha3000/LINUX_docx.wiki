@@ -209,9 +209,16 @@ Rollback is the process of undoing uncommitted transactions using Undo data stor
 
 ## 5. What is Log Writer (LGWR)?
 
-Ans: It is a background process. 
+Ans: It is a background process. It is responsible for writing redo log entries from Redo log Buffer Cache to Redo log Files. It works under these conditions:-
+
+* It writes the redo information during COMMIT operations.
+* After every 3 seconds.
+* When one-third of the Redo Log Buffer becomes full. 
+* When the Redo log buffer size reaches 1 MB.
 
 ## 6. Where do we get the SCN number?
+
+Ans: It is generated every nanosecond automatically by Oracle. Whenever a transaction is commited the SCN number gets attached to it. 
 
 ## 7. How does Oracle identify committed and non-committed statements?
 
