@@ -209,6 +209,8 @@ Rollback is the process of undoing uncommitted transactions using Undo data stor
 
 ## 5. What is Log Writer (LGWR)?
 
+Ans: It is a background process. 
+
 ## 6. Where do we get the SCN number?
 
 ## 7. How does Oracle identify committed and non-committed statements?
@@ -225,3 +227,19 @@ Ans: Instance Recovery is the automatic process performed by Oracle after an abn
 ## 11. What is the purpose of redo log files?
 
 ## 12. Difference between shutdown immediate and shutdown transactional?
+
+Ans:
+
+**Shutdown Immediate**
+
+In Shutdown Immediate mode, Oracle immediately disconnects all users and rolls back any uncommitted transactions before shutting down the database.
+```
+SHUTDOWN IMMEDIATE;
+```
+
+**Shutdown Transactional**
+
+In Shutdown Transactional mode, Oracle waits for all active transactions to complete successfully before shutting down the database. No new transactions are allowed during this time.
+```
+SHUTDOWN TRANSACTIONAL;
+```
