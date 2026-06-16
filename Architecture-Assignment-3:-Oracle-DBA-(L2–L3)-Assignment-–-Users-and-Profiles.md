@@ -147,3 +147,15 @@ select profile, resource_name, resource_type, limit from dba_profiles where prof
 
 <img width="1058" height="757" alt="image" src="https://github.com/user-attachments/assets/362b6841-5b6d-4db5-824c-c567aa4aaef2" />
 
+
+# Section C: Password and Account Management
+
+## Force password expiration for APP_USER.
+
+## Unlock a locked user account and reset the password.
+
+## Identify all users whose passwords will expire within the next 15 days.
+
+## Find all locked accounts in the database.
+
+## Identify users assigned to the DEFAULT profile.
