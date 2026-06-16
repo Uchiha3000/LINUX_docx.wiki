@@ -152,10 +152,43 @@ select profile, resource_name, resource_type, limit from dba_profiles where prof
 
 ## Force password expiration for APP_USER.
 
+code: 
+```
+alter user APP_USER password expire;
+```
+
+<img width="468" height="287" alt="image" src="https://github.com/user-attachments/assets/1c76d3c9-f1d3-4500-9ed7-2ce855a657e8" />
+
 ## Unlock a locked user account and reset the password.
+
+code: alter user APP_USER identified by oracle1 account unlock;
+
+<img width="647" height="101" alt="image" src="https://github.com/user-attachments/assets/46f37e17-c126-4e90-86d5-88fa6ff8eebd" />
 
 ## Identify all users whose passwords will expire within the next 15 days.
 
+code: 
+```
+
+```
+
+
 ## Find all locked accounts in the database.
 
+code:
+```
+select username, user_id, account_status from dba_users where account_status like 'LOCKED';
+```
+
+<img width="1031" height="613" alt="image" src="https://github.com/user-attachments/assets/7f6bb626-be4f-4544-b652-f9d5a4f5988b" />
+<img width="592" height="331" alt="image" src="https://github.com/user-attachments/assets/3df7f8f5-a39b-4f81-bc1e-517f1b348263" />
+
 ## Identify users assigned to the DEFAULT profile.
+
+code:
+```
+select username, profile from dba_users where profile like 'DEFAULT';
+```
+
+<img width="712" height="780" alt="image" src="https://github.com/user-attachments/assets/0f61ae51-3e20-4bed-9ed2-6eb08cfb4020" />
+<img width="371" height="247" alt="image" src="https://github.com/user-attachments/assets/91a1cbbe-4941-4f32-8216-4a203152c80b" />
