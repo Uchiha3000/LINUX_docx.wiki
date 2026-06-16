@@ -142,3 +142,8 @@ select username, profile from dba_users where username like 'APP_USER';
 
 code:
 ```
+select profile, resource_name, resource_type, limit from dba_profiles where profile like 'APP_SEC_PROFILE';
+```
+
+<img width="1058" height="757" alt="image" src="https://github.com/user-attachments/assets/362b6841-5b6d-4db5-824c-c567aa4aaef2" />
+
