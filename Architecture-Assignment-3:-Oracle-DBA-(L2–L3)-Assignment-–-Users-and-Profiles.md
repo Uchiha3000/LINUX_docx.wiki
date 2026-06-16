@@ -93,3 +93,52 @@ select grantee, granted_role from dba_role_privs where grantee like 'APP_USER';
 ```
 
 <img width="827" height="150" alt="image" src="https://github.com/user-attachments/assets/f265983c-13ba-42bb-87df-f921e1f724c8" />
+
+# Section B: Profile Management
+
+## Create a profile named APP_SEC_PROFILE with the following requirements:
+
+**1. Maximum 2 concurrent sessions per user**
+
+**2. Account locked after 3 failed login attempts**
+
+**3. Password expiry after 60 days**
+
+**4. Password reuse restricted for 365 days**
+
+**5. Account unlock after 1 hour**
+
+**6. Maximum connect time of 120 minutes**
+
+**7. Idle session timeout of 30 minutes**
+
+code:
+```
+create profile	APP_SEC_PROFILE limit SESSIONS_PER_USER 2 FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LIFE_TIME 60 PASSWORD_REUSE_TIME 365 PASSWORD_LOCK_TIME 1/24 CONNECT_TIME 120 IDLE_TIME 30
+```
+
+<img width="1732" height="148" alt="image" src="https://github.com/user-attachments/assets/d63de076-b343-49d4-b3e1-f67ccbcd789f" />
+
+
+## Assign APP_SEC_PROFILE to APP_USER.
+
+code: 
+```
+alter user APP_USER profile APP_SEC_PROFILE;
+```
+
+
+## Verify the profile assignment.
+
+code:
+```
+select username, profile from dba_users where username like 'APP_USER';
+```
+
+<img width="797" height="147" alt="image" src="https://github.com/user-attachments/assets/6ea5137d-3992-4d3c-85d8-8b5aaace9175" />
+
+
+## Generate a report showing all profile resource limits configured in the database.
+
+code:
+```
