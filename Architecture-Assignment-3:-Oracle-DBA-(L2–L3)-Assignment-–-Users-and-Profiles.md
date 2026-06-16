@@ -194,25 +194,43 @@ select username, profile from dba_users where profile like 'DEFAULT';
 <img width="371" height="247" alt="image" src="https://github.com/user-attachments/assets/91a1cbbe-4941-4f32-8216-4a203152c80b" />
 
 # Section D: Monitoring and Reporting
+
 ## Generate a report containing:
-Username
-Profile Name
-Account Status
-Created Date
-Expiry Date
-Lock Date
-Generate a report showing:
-Username
-Profile
-Sessions Per User Limit
-Failed Login Attempts
-Password Life Time
-List all users with administrative privileges.
-Identify users who have unlimited tablespace quota.
-Generate a report of users who have not logged in during the last 90 days.
+
+* **Username**
+
+* **Profile Name**
+
+* **Account Status**
+
+* **Created Date**
+
+* **Expiry Date**
+
+* **Lock Date**
 
 code:
 ```
 select USERNAME, PROFILE, ACCOUNT_STATUS, CREATED, EXPIRY_DATE, LOCK_DATE from dba_users order by username;
 ```
+<img width="1165" height="785" alt="image" src="https://github.com/user-attachments/assets/794c7b88-4a9d-46f5-80b0-5664839d3243" />
+
+<img width="1140" height="265" alt="image" src="https://github.com/user-attachments/assets/76485666-7161-4021-8a17-bd6dede9a3a3" />
+
+## Generate a report showing:
+
+**1. Username**
+
+**2. Profile**
+
+**3. Sessions Per User Limit**
+
+**4. Failed Login Attempts**
+
+**5. Password Life Time**
+
+List all users with administrative privileges.
+Identify users who have unlimited tablespace quota.
+Generate a report of users who have not logged in during the last 90 days.
+
 
