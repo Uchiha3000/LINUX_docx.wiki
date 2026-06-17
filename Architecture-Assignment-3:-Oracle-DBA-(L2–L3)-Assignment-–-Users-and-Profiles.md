@@ -169,8 +169,10 @@ code: alter user APP_USER identified by oracle1 account unlock;
 
 code: 
 ```
-
+select username, profile, expiry_date from dba_users where expiry_date between sysdate and sysdate + 15 order by expiry_date;
 ```
+
+<img width="1181" height="117" alt="image" src="https://github.com/user-attachments/assets/c0758171-62a8-40ad-8e63-56bcea61970f" />
 
 
 ## Find all locked accounts in the database.
