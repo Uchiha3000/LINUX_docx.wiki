@@ -233,6 +233,15 @@ select USERNAME, PROFILE, ACCOUNT_STATUS, CREATED, EXPIRY_DATE, LOCK_DATE from d
 
 ## List all users with administrative privileges.
 
+code:
+```
+select grantee, granted_role from dba_role_privs where granted_role like 'DBA';
+```
+
+<img width="840" height="161" alt="image" src="https://github.com/user-attachments/assets/f2117242-5336-45a3-a8e1-d761a274ab55" />
+
+
+
 ## Identify users who have unlimited tablespace quota.
 
 ## Generate a report of users who have not logged in during the last 90 days.
