@@ -229,8 +229,24 @@ select USERNAME, PROFILE, ACCOUNT_STATUS, CREATED, EXPIRY_DATE, LOCK_DATE from d
 
 **5. Password Life Time**
 
-List all users with administrative privileges.
-Identify users who have unlimited tablespace quota.
-Generate a report of users who have not logged in during the last 90 days.
+## List all users with administrative privileges.
 
+## Identify users who have unlimited tablespace quota.
 
+## Generate a report of users who have not logged in during the last 90 days.
+
+# Section E: Troubleshooting Scenarios
+
+## A user receives:
+
+ORA-28000: The account is locked
+Explain the investigation and resolution steps.
+
+## A user receives:
+
+ORA-02391: exceeded simultaneous SESSIONS_PER_USER limit
+Explain how to identify active sessions and resolve the issue.
+
+## A user receives:
+
+ORA-01045: user lacks CREATE SESSION privilege
