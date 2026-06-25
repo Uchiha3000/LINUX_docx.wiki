@@ -295,3 +295,19 @@ A Library Cache Miss occurs when the required SQL statement is not found in the 
  Interview-Friendly Summary
 
  If Oracle finds the SQL statement in the Library Cache, it is called a Library Cache Hit. If Oracle does not find it and has to parse the SQL again, it is called a Library Cache Miss.
+
+
+# Architecture Interview Day 3
+
+## What is MMON?
+## What is UGA?
+## What is the difference between UGA and PGA?
+## Why do we call Database Writer as DBWn, where does this n comes from?
+## What is CKPT?
+## What is CKPT information?
+## What is SMON?
+## What is Instance Recovery?
+## What is control file made of?
+## What is backup rpository?
+## What is the use of temp datafile?
+## What if temp datafile is not present and there is not enough space in PGA?
