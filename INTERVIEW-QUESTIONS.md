@@ -308,6 +308,6 @@ A Library Cache Miss occurs when the required SQL statement is not found in the 
 ## What is SMON?
 ## What is Instance Recovery?
 ## What is control file made of?
-## What is backup rpository?
+## What is backup repository?
 ## What is the use of temp datafile?
 ## What if temp datafile is not present and there is not enough space in PGA?
