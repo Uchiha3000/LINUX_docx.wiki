@@ -309,11 +309,29 @@ Ans: UGA stands for User Global Area. It is also a part of PGA. It is a memory a
 
 ## What is the difference between UGA and PGA?
 ## Why do we call Database Writer as DBWn, where does this n comes from?
+
+Ans: The "n" in DBWn means n number of process, like DBW1, DBW2, DBW3,......,DBWn.
+
 ## What is CKPT?
+
+Ans: It is a background process. It stands for checkpoint. It updates checkpoint information in the datafile header and the control file header. It signals the lazy writer DBWn to update the data blocks in the Datafile from the Dirty blocks in the DB buffer cache. 
+
 ## What is CKPT information?
+
+Ans: Checkpoint information mainly consists of SCN (System Change Number), Log Sequence Number, Log Switch number, CKPT time and position, Redo byte address. 
+
 ## What is SMON?
+
+Ans: SMON or System Monitor Process is a background process, responsible for instance recovery after failure or crash of the database, cleaning temporary segments, coalescing free space, and recovering transactions during startup.
+ 
 ## What is Instance Recovery?
+
+Ans:  Instance Recovery is the automatic process performed by Oracle after an abnormal shutdown or database crash to bring the database back to a consistent state. During instance recovery, Oracle uses Redo Log Files to recover committed transactions (roll forward) and Undo data to remove uncommitted transactions (rollback). This recovery process is mainly handled by the SMON (System Monitor) background process.
+
 ## What is control file made of?
+
+Ans: 
+
 ## What is backup repository?
 ## What is the use of temp datafile?
 ## What if temp datafile is not present and there is not enough space in PGA?
