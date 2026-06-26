@@ -330,7 +330,17 @@ Ans:  Instance Recovery is the automatic process performed by Oracle after an ab
 
 ## What is control file made of?
 
-Ans: 
+Ans: A control file contains metadata about the database, including:
+
+* Database name
+* Datafile names and locations
+* Redo log file information
+* Checkpoint information
+* SCN information
+* Archive log history
+* Backup and recovery information
+
+The control file is essential for database startup and recovery.
 
 ## What is backup repository?
 ## What is the use of temp datafile?
