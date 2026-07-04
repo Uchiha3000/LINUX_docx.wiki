@@ -343,5 +343,28 @@ Ans: A control file contains metadata about the database, including:
 The control file is essential for database startup and recovery.
 
 ## What is backup repository?
+
+**Ans:** A Backup Repository is a designated storage location where backup copies of data are securely kept and managed. It acts as the central warehouse for your restore points, whether they are database backups, virtual machine images, or physical server files.
+
 ## What is the use of temp datafile?
+
+**Ans:** In an Oracle Database, 1000 of queries are being sorted per minute. When SGA doesn't have enough space to hanle them then PGA is used for sorting the queries. When PGA doesn't have enough space then temp01.dbf datafile is used.
+
 ## What if temp datafile is not present and there is not enough space in PGA?
+
+**Ans:** Then system tablespace works on behalf of temp data file.
+
+# Architecture Interview Day 4
+
+## What is the difference between users and schema?
+
+**Ans:**
+
+A user is a database account used to log in to the Oracle database. A user is created using the CREATE USER command and is authenticated with a username and password. Users are granted privileges and roles to perform operations in the database.
+
+code:
+```
+CREATE USER dhanraj IDENTIFIED BY oracle;
+```
+
+A schema is a storage for user, where objects owned by user are stored. When a user is created, Oracle automatically creates a schema with the same name as the user. The schema becomes populated as the user creates database objects.
