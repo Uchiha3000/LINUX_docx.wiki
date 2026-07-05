@@ -393,6 +393,75 @@ code: grant select, insert, update on hr.employees to dhanraj with grant option;
 
 **Ans:** System privilege given by Akash user to other user will remain, but object privileges will be revoked from other users too. 
 
-## What is profile?
+## What is a profile?
 
-**Ans:** It is a group of restrictions.
+**Ans:** It is a set of rules that controls a user's password and database resource usage.
+
+OR, A profile is a collection of password policies and resource limits assigned to users.(best for interview)
+
+## What are the types of profiles?
+
+**Ans:** They are Default and Manually
+
+## What is grace time?
+
+**Ans:** It defines a password grace time, suppose a password has been same for 180 days it will give you 7 days of grace time to change your old password to a new one. If you fail to change your password within that time then your system will get locked.
+
+## What is password verify function?
+
+**Ans:** We can set conditions of good or strong password like a password should have a special character and it should be no less than 8 letters long. As a dba we can use this resource to set conditions on users password, so that user id forced to make a strong password.
+
+## How to start password verify function?
+
+**Ans:**
+
+Step 1: Enable the Password Verify Function
+
+Oracle provides built-in password verify functions (such as ORA12C_STRONG_VERIFY_FUNCTION in 12c/19c). Assign one to a profile:
+
+code:
+```
+ALTER PROFILE DEFAULT
+LIMIT PASSWORD_VERIFY_FUNCTION ora12c_strong_verify_function;
+```
+
+Or create your own profile:
+code:
+```
+CREATE PROFILE secure_profile
+LIMIT
+PASSWORD_VERIFY_FUNCTION ora12c_strong_verify_function;
+```
+Step 2: Assign the Profile to a User
+
+code:
+```
+ALTER USER akash PROFILE secure_profile;
+```
+Now the user AKASH must choose passwords that satisfy the rules defined by the verify function.
+
+Step 3: Verify the Profile
+
+code:
+```
+SELECT profile, resource_name, limit
+FROM dba_profiles
+WHERE resource_name = 'PASSWORD_VERIFY_FUNCTION';
+```
+
+## What is role?
+
+**Ans:**  A role in SQL is a collection of privileges that can be granted to users or other roles to simplify privilege management.
+
+## How to create a password verified role?
+
+**Code:**
+```
+create role Akash identified by oracle
+```
+
+"identified by" this statement sets the password for the role named Akash. The password for Akash role is oracle.
+
+## Difference between shutdown transactional and shutdown immediate?
+
+<img width="1533" height="585" alt="image" src="https://github.com/user-attachments/assets/cc943b87-a2cc-4972-8409-85ade331b1b2" />
