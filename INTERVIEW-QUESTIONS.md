@@ -389,4 +389,10 @@ code: grant create session to dhanraj with admin option;
 
 code: grant select, insert, update on hr.employees to dhanraj with grant option;
 
-## 
+## If sys user gives Akash user system privilege and object privileges with admin option and grant option, then Akash user gives those privileges to other users. Now if sys user revokes both system and object privileges from Akash user, then will the other users still have the privileges that were given by Akash users?
+
+**Ans:** System privilege given by Akash user to other user will remain, but object privileges will be revoked from other users too. 
+
+## What is profile?
+
+**Ans:**
