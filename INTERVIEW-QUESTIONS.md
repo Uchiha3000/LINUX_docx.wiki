@@ -395,4 +395,4 @@ code: grant select, insert, update on hr.employees to dhanraj with grant option;
 
 ## What is profile?
 
-**Ans:**
+**Ans:** It is a group of restrictions.
