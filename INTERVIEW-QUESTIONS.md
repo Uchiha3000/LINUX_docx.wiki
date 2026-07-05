@@ -369,4 +369,24 @@ CREATE USER dhanraj IDENTIFIED BY oracle;
 
 A schema is a storage for user, where objects owned by user are stored. When a user is created, Oracle automatically creates a schema with the same name as the user. The schema becomes populated as the user creates database objects. If HR user creates employees table and departments table. Then this tables which are objects will belong to HR schema.
 
+## What are the types of privilege?
+
+**Ans:** There are two types of privilege:-
+
+System Privilege: System privileges allow a user to perform database-level operations.
+
+code: grant create session to dhanraj;
+
+Object Privilege: Object privileges allow a user to perform specific operations on another user's database objects, such as tables, views, sequences, or procedures.
+
+code: grant select, insert, update on hr.employees to dhanraj;
+
+## What is the code that a sys user gives to Dhanraj user to give system privilege to other user?
+
+code: grant create session to dhanraj with admin option;
+
+## What is the code that a sys user gives to Dhanraj user to give object privilege to other user?
+
+code: grant select, insert, update on hr.employees to dhanraj with grant option;
+
 ## 
