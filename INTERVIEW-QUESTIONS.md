@@ -513,7 +513,27 @@ SELECT * FROM V$TRANSACTION;
 
 ## What is undo retention policy?
 
-**Ans:** 
+**Ans:** Undo Retention is the amount of time, in seconds, that Oracle attempts to retain undo data before it can be overwritten. It helps provide read consistency and supports Flashback operations.
 
 ## How to set undo retention policy?
+
+**Ans:** 
+
+code:
+```
+ALTER SYSTEM SET UNDO_RETENTION = 1800 SCOPE=BOTH;
+```
+
 ## What is deadlock?
+
+**Ans:** Suppose User 1 updates Employee 101 and does not commit, while User 2 updates Employee 102 and also does not commit. Now if User 1 tries to update Employee 102 and User 2 tries to update Employee 101, both users will wait for each other’s locks to be released. This situation is called a deadlock.
+
+The ways to resolve a deadlock are:-
+
+1. Each user should commit the transactions.
+
+2. Deadlock is usually resolved by the oracle. Oracle automatically detects a deadlock and resolves it by rolling back one of the transactions automatically.
+
+3. Rolling back removes the uncommitted changes and releases the locks.
+
+4. Access tables and rows in the same order in all transactions to avoid deadlocks.
