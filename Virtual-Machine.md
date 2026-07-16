@@ -208,3 +208,73 @@ Now it is done.
 
 # Installation of Oracle Application & Creation of Database
 
+Step 1: Enter as root user.
+
+Step 2: Turn on the wired connection. This means now our machine is connected to internet
+
+<img width="383" height="402" alt="image" src="https://github.com/user-attachments/assets/7b4f71c9-c4d6-4a30-8427-ad886afe1351" />
+
+Step 3: Open terminal, and see all LINUX installation options by typing this code 
+
+```
+yum list oracle*
+```
+
+It is the repository.
+
+Step 4: Now we install LINUX by typing.
+
+code:
+```
+yum install oracle-database-preinstall-19c.x86_64
+```
+
+<img width="1917" height="918" alt="image" src="https://github.com/user-attachments/assets/b82e37de-c727-4234-a583-28ed471c5813" />
+<img width="1917" height="892" alt="image" src="https://github.com/user-attachments/assets/6355c537-23b8-4b3f-9345-d9ea1d2916f8" />
+<img width="1482" height="405" alt="image" src="https://github.com/user-attachments/assets/e6cd8e08-5712-4d8d-b9a9-c0795f7249aa" />
+
+Step 5: Now we create a pasword file.
+
+code: 
+```
+passwd oracle
+```
+
+<img width="637" height="176" alt="image" src="https://github.com/user-attachments/assets/392fb14f-fd79-470d-a80a-191db44d1aaf" />
+
+Step 6: Now we create directories.
+
+code: mkdir -p /u01/app/oracle/product/19.0.0/dbhome_1
+
+Now go to this home location.
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1
+
+Step 7: Now here in this location we will unzip the zip file called "LINUX.X64_193000_db_home.zip".
+
+<img width="841" height="43" alt="image" src="https://github.com/user-attachments/assets/c4dbf5cf-5886-4210-aed1-42abac44cb78" />
+
+Step 8: once the unzip completes we will change ownership and mode of the /u01 directories.
+
+code: chmod -R 755 /u01
+
+code: chown -R oracle:oinstall /u01
+
+<img width="748" height="110" alt="image" src="https://github.com/user-attachments/assets/5140a3e4-1d0f-4638-9686-da1701e1457f" />
+
+Step 9: Now we make changes in a configuration file.
+
+code: vi /etc/selinux/config
+
+<img width="892" height="332" alt="image" src="https://github.com/user-attachments/assets/0d89f979-1f12-44f6-a730-048b5b85c75f" />
+
+Over here change SELINUX=enforcing to SELINUX=permissive
+
+<img width="991" height="322" alt="image" src="https://github.com/user-attachments/assets/e3426a47-37c1-4d6d-9171-4622951eaeab" />
+
+Now restart the system by code: init 6
+
+Step 10: Now we have oracle user.
+
+<img width="1160" height="551" alt="image" src="https://github.com/user-attachments/assets/aa9b0e35-c05d-460b-9099-d8a95a180dbf" />
+ 
