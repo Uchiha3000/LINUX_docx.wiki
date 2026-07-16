@@ -465,3 +465,23 @@ create role Akash identified by oracle
 ## Difference between shutdown transactional and shutdown immediate?
 
 <img width="1533" height="585" alt="image" src="https://github.com/user-attachments/assets/cc943b87-a2cc-4972-8409-85ade331b1b2" />
+
+## What is the difference between SID and DB name?
+
+**Ans:** SID (System Identifier) is the unique name of an Oracle instance, which consists of the SGA and background processes. DB_NAME is the name of the Oracle database, which consists of the physical files such as datafiles, control files, and redo log files. In a single glance both can look the same but multiple instances name or SID can be used to connect to a single database. 
+
+## What is the difference between listener.ora and tnsnames.ora?
+
+**Ans:** 
+
+Listener.ora: It contains the information of listener. This file is present in server. So that client can aceess the server through listener.
+
+Tnsname.ora: It contains data about the tns. This file is present in both the client side and server side. It is necessary because client wants to connect to server and for that we need this file, and sometimes the server might want access to client side. 
+ 
+## What is the difference between oracle base and oracle home?
+## What is Redo Byte Address?
+## What is undo read consistency?
+## How to check old values from undo read consistency?
+## What is undo retention policy?
+## How to set undo retention policy?
+## What is deadlock?
