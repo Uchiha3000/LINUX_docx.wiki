@@ -278,3 +278,81 @@ Step 10: Now we have oracle user.
 
 <img width="1160" height="551" alt="image" src="https://github.com/user-attachments/assets/aa9b0e35-c05d-460b-9099-d8a95a180dbf" />
  
+Step 11: Now once inside oracle user go to this directory.
+
+code: cd /u01/app/oracle/product/19.0.0/dbhome_1
+
+<img width="851" height="182" alt="image" src="https://github.com/user-attachments/assets/d88734d3-9080-40c2-a248-53a96155c999" />
+
+Step 12: Once inside oracle home directory run this command below. It is used to install oracle Database software.
+
+code: ./runInstaller
+
+<img width="801" height="615" alt="image" src="https://github.com/user-attachments/assets/e399bd66-a293-4de8-97c5-b05dc4254f84" />
+
+<img width="807" height="605" alt="image" src="https://github.com/user-attachments/assets/6f40298e-4873-4ba9-a365-97f114c85bbf" />
+
+<img width="815" height="612" alt="image" src="https://github.com/user-attachments/assets/3bafd0f5-78b6-42d3-98b7-d9646bfca684" />
+
+<img width="805" height="613" alt="image" src="https://github.com/user-attachments/assets/cdb982f9-9212-4c35-8106-e2c120b8fdbd" />
+
+<img width="807" height="615" alt="image" src="https://github.com/user-attachments/assets/faa4a129-6f8c-4150-a30d-cf1846bfbaca" />
+
+<img width="797" height="617" alt="image" src="https://github.com/user-attachments/assets/d9d42434-ac25-4354-80c2-f664db42d7d1" />
+
+<img width="785" height="601" alt="image" src="https://github.com/user-attachments/assets/ea3cb3e6-47eb-45a7-9538-1ddba45a597f" />
+
+<img width="812" height="617" alt="image" src="https://github.com/user-attachments/assets/5a757e95-f128-47ca-9e4c-87bd6068b714" />
+
+<img width="812" height="620" alt="image" src="https://github.com/user-attachments/assets/1ff056c0-f5c3-49f2-a47a-961ebaf0f5f0" />
+
+Once you are in install product tab, go back and open a new terminal and log in via root user.
+
+code: su - root
+
+Now after a while run this command in the root user.
+
+<img width="842" height="607" alt="image" src="https://github.com/user-attachments/assets/d70da08c-993a-44f1-8853-48152fbb73f3" />
+
+code: /u02/app/oracle/product/19.0.0/dbhome_1/root.sh
+
+Then click okay.
+
+Step 13: Now we install database. Go to bin directory.
+
+code:  cd /u02/app/oracle/product/19.0.0/dbhome_1/bin/
+
+Step 14: Now we run ./dbca
+
+code: ./dbca
+
+<img width="490" height="72" alt="image" src="https://github.com/user-attachments/assets/a6cb167b-515d-42c0-ac3f-c18d970634b4" />
+
+<img width="820" height="622" alt="image" src="https://github.com/user-attachments/assets/41db8afb-7411-4b02-a649-c09d43d5fba1" />
+
+<img width="857" height="646" alt="image" src="https://github.com/user-attachments/assets/06026f5f-baec-4b15-b487-079f565d5138" />
+
+<img width="812" height="622" alt="image" src="https://github.com/user-attachments/assets/a47fd555-24ce-4d84-a5c5-9b63738c8cea" />
+
+<img width="821" height="624" alt="image" src="https://github.com/user-attachments/assets/495f343d-4b86-4987-a49b-7af1cc6f0ded" />
+
+<img width="822" height="642" alt="image" src="https://github.com/user-attachments/assets/f40fc5a0-8322-49c1-8cd4-9036203e7bd1" />
+
+<img width="812" height="627" alt="image" src="https://github.com/user-attachments/assets/1c77ca92-92e1-4529-9056-1d5a11ad9361" />
+
+<img width="825" height="637" alt="image" src="https://github.com/user-attachments/assets/24370efa-5046-4272-a2ec-d46f42036faa" />
+
+<img width="827" height="655" alt="image" src="https://github.com/user-attachments/assets/6a401983-63cf-46e4-8f8f-1a2998d5666f" />
+
+<img width="871" height="655" alt="image" src="https://github.com/user-attachments/assets/07f96571-99fc-4cdf-acc5-43d05a14e3e7" />
+
+<img width="827" height="625" alt="image" src="https://github.com/user-attachments/assets/5ff94f42-531f-4cb7-a7fe-21eef29d74a2" />
+
+<img width="827" height="628" alt="image" src="https://github.com/user-attachments/assets/31c8ea48-5b4a-4aa1-84a9-403e469e31cf" />
+
+<img width="837" height="657" alt="image" src="https://github.com/user-attachments/assets/da3fdfe4-c5ba-4622-9d3c-f867711af8fa" />
+
+<img width="816" height="633" alt="image" src="https://github.com/user-attachments/assets/7daadbe3-c7a4-4e23-be6e-c695fb0bb208" />
+
+<img width="833" height="641" alt="image" src="https://github.com/user-attachments/assets/0320e105-afa0-4b51-baeb-7f9df2992691" />
+
