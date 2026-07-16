@@ -479,9 +479,41 @@ Listener.ora: It contains the information of listener. This file is present in s
 Tnsname.ora: It contains data about the tns. This file is present in both the client side and server side. It is necessary because client wants to connect to server and for that we need this file, and sometimes the server might want access to client side. 
  
 ## What is the difference between oracle base and oracle home?
+
+**Ans:** Oracle Base is the top-level directory that serves as the common root for all Oracle software installations and database-related files on a server. Oracle Home is the directory where a specific version of Oracle Database software is installed. One Oracle Base can contain multiple Oracle Homes, each representing a different Oracle version or installation. 
+
+For example: 
+
+* **_Oracle Base=_** **/u01/app/oracle/**
+* **_Oracle Home=_** **/u01/app/oracle/product/19.0.0/dbhome_1/**, **/u01/app/oracle/product/12.0.0/dbhome_1/**
+
 ## What is Redo Byte Address?
-## What is undo read consistency?
+
+**Ans:** Redo Byte Address (RBA) is the unique physical location of a redo record within the redo log files. Oracle uses the Redo Byte Address to identify and locate redo information during instance recovery and media recovery.
+
+## What is Undo Read Consistency?
+
+**Ans:** Undo Read Consistency is an Oracle mechanism that allows users to view the last committed version of data while another transaction is modifying it. Oracle uses undo data to reconstruct the old version of the data, ensuring consistent query results.
+
+For example, user a updates the salary of employee 102 from 500 to 5000, using the code **"UPDATE employees SET salary = 5000 WHERE employee_id = 102;"** but doesn't commit it, now user b check the salary of employee 102 he will see the salary is 500 not 5000, since user a hasn't performed commit. This is undo read consistency.
+
 ## How to check old values from undo read consistency?
+
+**Ans:** Oracle automatically retrieves old committed values from the Undo Tablespace using undo records. DBAs can monitor undo usage through views such as V$UNDOSTAT and V$TRANSACTION, but users do not manually retrieve old values for read consistency.
+
+code:
+```
+SELECT * FROM V$UNDOSTAT;
+```
+
+code:
+```
+SELECT * FROM V$TRANSACTION;
+```
+
 ## What is undo retention policy?
+
+**Ans:** 
+
 ## How to set undo retention policy?
 ## What is deadlock?
