@@ -96,9 +96,7 @@ code:
 ```
 select * from t1 where id=2;
 ```
-<img width="1006" height="760" alt="image" src="https://github.com/user-attachments/assets/d5aea8f7-d550-470e-878e-e1dc167b42bc" />
-<img width="618" height="307" alt="image" src="https://github.com/user-attachments/assets/9e686015-ccc9-4aa3-a69e-5b6c270d233f" />
-
+<img width="941" height="791" alt="image" src="https://github.com/user-attachments/assets/7da54113-4548-4cac-acc1-cb82e796e5f6" />
 
 Step 8: Now lets search using index.
 
