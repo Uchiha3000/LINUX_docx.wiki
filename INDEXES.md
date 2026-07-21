@@ -59,7 +59,7 @@ set time on
 
 <img width="458" height="172" alt="image" src="https://github.com/user-attachments/assets/03b6d06e-6e0f-4c22-a2a1-160f25190916" />
 
-Step 5: Now we have to set autotrace. This is used to show how a query is run, or simply explain the query process. But there are steps for setting autotrace on.
+Step 5: Now we have to set autotrace for HR user. Since we are doing this from HR user. This is used to show how a query is run, or simply explain the query process. But there are steps for setting autotrace on.
 
 So we run the sql file called plustrce.sql. Remember to login to sysdba user first.
 
