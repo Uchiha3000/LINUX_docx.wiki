@@ -19,4 +19,101 @@ _**Index is set on specific column of a table.**_
 
 ##  How to create a index?
 
-Step 1:
+Step 1: Open the database.
+
+<img width="671" height="438" alt="image" src="https://github.com/user-attachments/assets/232280ee-83b8-43a0-acb7-a9d435e915d6" />
+
+Step 2: Login to HR user and create a table and insert values into the table.
+
+code:
+```
+create table t1 
+    (
+    id number(3),
+    name varchar2(20),
+    sal number(6)
+    );
+```
+
+code:
+```
+insert into t1(id,name,sal) values(&id,'&name',&sal);
+```
+<img width="935" height="900" alt="image" src="https://github.com/user-attachments/assets/f131fb70-a241-42d6-aff8-a97fed869011" />
+
+Step 3: Now we create a index.
+
+code:
+```
+create index ind_t1_id on t1(id);
+```
+
+<img width="430" height="172" alt="image" src="https://github.com/user-attachments/assets/0c59de6a-79a9-45ba-b526-f832fc99a7d6" />
+
+Step 4: Now we open a second terminal and make time turned on beside SQL prompt.
+
+code:
+```
+set time on
+```
+
+<img width="458" height="172" alt="image" src="https://github.com/user-attachments/assets/03b6d06e-6e0f-4c22-a2a1-160f25190916" />
+
+Step 5: Now we have to set autotrace. This is used to show how a query is run, or simply explain the query process. But there are steps for setting autotrace on.
+
+So we run the sql file called plustrce.sql. Remember to login to sysdba user first.
+
+code:
+```
+ @?/sqlplus/admin/plustrce.sql
+```
+
+<img width="776" height="667" alt="image" src="https://github.com/user-attachments/assets/5a672aae-dfff-47ff-a50e-56cbdf35cb08" />
+
+As soon as we run this command this sql file, other commands are executed by reading the plustrce.sql file. This commands are creation of a role called plustrace and some object privilege are granted to this role. 
+
+Step 6: Now we grant this plustrace role to hr user.
+
+code:
+```
+grant plustrace to HR;
+```
+
+<img width="522" height="152" alt="image" src="https://github.com/user-attachments/assets/4d8611a4-1054-49fa-963a-7d0e1232a06c" />
+
+Step 6: Connect to Hr user again and set autotrace on.
+
+code: ``conn hr/oracle``
+
+code:
+```
+set autotrace on;
+```
+
+Step 7: Now with using autotrace we can check how much time and resource is used when running a simple select query.
+
+code:
+```
+select * from t1 where id=2;
+```
+<img width="1006" height="760" alt="image" src="https://github.com/user-attachments/assets/d5aea8f7-d550-470e-878e-e1dc167b42bc" />
+<img width="618" height="307" alt="image" src="https://github.com/user-attachments/assets/9e686015-ccc9-4aa3-a69e-5b6c270d233f" />
+
+
+Step 8: Now lets search using index.
+
+code:
+```
+select * from t1 where id=2;
+```
+
+<img width="1082" height="821" alt="image" src="https://github.com/user-attachments/assets/4a54c85e-bce4-4763-9479-acb9178a3aeb" />
+
+## How to check which index is created for which column?
+
+Code:
+```
+select INDEX_OWNER,INDEX_NAME,TABLE_OWNER,TABLE_NAME,COLUMN_NAME from dba_ind_columns where TABLE_NAME='T1';
+```
+
+<img width="1130" height="560" alt="image" src="https://github.com/user-attachments/assets/35ee90b1-5edb-4bc3-9e01-b09aee611820" />
