@@ -116,4 +116,4 @@ Code:
 select INDEX_OWNER,INDEX_NAME,TABLE_OWNER,TABLE_NAME,COLUMN_NAME from dba_ind_columns where TABLE_NAME='T1';
 ```
 
-<img width="1130" height="560" alt="image" src="https://github.com/user-attachments/assets/35ee90b1-5edb-4bc3-9e01-b09aee611820" />
+<img width="1175" height="723" alt="image" src="https://github.com/user-attachments/assets/6f898df1-bda9-44d1-99f1-614578548400" />
