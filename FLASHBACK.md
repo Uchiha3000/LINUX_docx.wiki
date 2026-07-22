@@ -44,7 +44,7 @@ select flashback_on from v$database;
 
 <img width="877" height="1041" alt="image" src="https://github.com/user-attachments/assets/e15b292c-c6e2-407d-810f-94486dd06721" />
 
-## Show table level flasback
+## Show table-level flashback
 
 Step 1: Create a user scott and give it the required permissions. Since if we drop a table as sys user it gets deleted permanently and there is no chance to flashback it back from recyclebin.
 
@@ -137,6 +137,17 @@ code:
 select * from emp_c;
 ```
 
+code:
+```
+select * from tab;
+```
+
 <img width="885" height="684" alt="image" src="https://github.com/user-attachments/assets/4c5626b4-3644-4089-8fa2-8a046feb5a68" />
 
-See after flashback the table emp_c has come back.
+<img width="472" height="168" alt="image" src="https://github.com/user-attachments/assets/1b33c68e-aa0d-46be-8392-7fc94d501527" />
+
+
+See, after the flashback, the table emp_c has come back.
+
+## Show Database level flashback
+
