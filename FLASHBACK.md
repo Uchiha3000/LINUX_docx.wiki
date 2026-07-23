@@ -244,3 +244,72 @@ select count(*) from dba_users;
 <img width="352" height="103" alt="image" src="https://github.com/user-attachments/assets/ecbf5dcb-a100-46ef-8258-4a778ba7d0b8" />
 
 See the number of users have come down to 45 again.
+
+## Show transactional-level flashback
+
+Step 1: We will create and check the emp table.
+
+code:
+```
+select * from emp;
+```
+
+<img width="602" height="310" alt="image" src="https://github.com/user-attachments/assets/d4b3f6de-1f5e-4bad-b00a-8f1aaeb9d71e" />
+
+Step 2: Now we will check  our sysdate and time from dual. But first set the columns.
+
+code:
+```
+col CURRENT_TIMESTAMP for a40
+```
+
+code:
+```
+select sysdate, current_timestamp from dual;
+```
+
+<img width="485" height="145" alt="image" src="https://github.com/user-attachments/assets/e34765a0-c249-430c-8022-728692bce93e" />
+
+Step 3: Now let's update and commit the emp tables salary to 2000 and check the emp table now.
+
+code:
+```
+update emp set sal=20000;
+```
+
+code:
+```
+commit;
+```
+
+code:
+```
+select * from emp
+```
+
+<img width="448" height="130" alt="image" src="https://github.com/user-attachments/assets/0ac34edd-0e06-427b-a11e-f30c7dd52a42" />
+
+<img width="492" height="302" alt="image" src="https://github.com/user-attachments/assets/07d584e4-fc56-45de-ab9d-420fad16cbc0" />
+
+Step 4: Now let's check how the emp table looked like on **"23-JUL-26 12.07.52"**.
+
+code:
+```
+select * from emp as of timestamp to_timestamp('23-JUL-26 12.07.52','DD-MON-YY HH24:MI:SS');
+```
+
+<img width="887" height="315" alt="image" src="https://github.com/user-attachments/assets/febbf3b3-09f5-4c9b-a1aa-aede1733bf54" />
+
+Step 5: Now let's create a table called emp_v using the emp table from **"23-JUL-26 12.07.52"**.
+
+code:
+```
+create table emp_v as select * from emp as of timestamp to_timestamp('23-JUL-26 12.07.52','DD-MON-YY HH24:MI:SS');
+```
+
+code:
+```
+select * from emp_v;
+```
+
+<img width="1111" height="380" alt="image" src="https://github.com/user-attachments/assets/4453c80c-8637-4c2d-a86f-ddf6b94c479d" />
