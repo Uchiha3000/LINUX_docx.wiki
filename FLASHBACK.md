@@ -151,4 +151,95 @@ See, after the flashback, the table emp_c has come back.
 
 ## Show Database level flashback
 
-Step 1: 
+To show database level flashback we are gonna create a restore point and create a user after that and then we are gonna take the database to the restore point and check that the user is gone now.
+
+Step 1: Check the number of users in the prod database.
+
+code:
+```
+select count(*) from dba_users;
+```
+
+<img width="395" height="105" alt="image" src="https://github.com/user-attachments/assets/0a8c0ec9-a91b-4e99-b5a5-c8a72eb61284" />
+
+Step 2: Now let's create a restore point named Thur07_26.
+
+code:
+```
+create restore point Thur07_26;
+```
+
+<img width="372" height="77" alt="image" src="https://github.com/user-attachments/assets/70623efe-a21b-4e8e-8d00-547d50a96318" />
+
+Step 3: Now lets create a user and check the number of users again.
+
+code:
+```
+create user Aman identified by oracle;
+```
+
+code:
+```
+select count(*) from dba_users;
+```
+
+<img width="393" height="75" alt="image" src="https://github.com/user-attachments/assets/73d14537-0e70-4967-ae46-085bc05e21f9" />
+
+<img width="395" height="108" alt="image" src="https://github.com/user-attachments/assets/71abbd0b-e9ea-4537-b2c3-a3f65d0942fd" />
+
+Step 4: Shutdown and restart the database in mount state again.
+
+code:
+```
+shu immediate
+```
+
+code:
+```
+startup mount
+```
+
+<img width="497" height="268" alt="image" src="https://github.com/user-attachments/assets/323cef33-a59a-4fff-9022-ffe50004c262" />
+
+Step 5: Let's check our restore point.
+
+code:
+```
+desc v$restore_point;
+```
+
+<img width="755" height="298" alt="image" src="https://github.com/user-attachments/assets/18b2a8a1-7d87-448a-a9ba-c876cb194845" />
+
+code:
+```
+select NAME, SCN, TIME from v$restore_point;
+```
+
+<img width="657" height="220" alt="image" src="https://github.com/user-attachments/assets/1610fa2e-129a-47bf-bfd9-ce28537bfe96" />
+
+Step 6: Now we use flashback to restore the database to the restore point.
+
+code:
+```
+flashback database to restore point THUR07_26;
+```
+
+<img width="533" height="75" alt="image" src="https://github.com/user-attachments/assets/bfb6e6d1-1a28-4602-be30-5c01c421abba" />
+
+Step 8: Now we open the database with resetlogs.
+
+code:
+```
+alter database open resetlogs;
+```
+
+<img width="391" height="75" alt="image" src="https://github.com/user-attachments/assets/e03ab383-c695-44ca-9917-f4c95de5add0" />
+
+Step 9: Let's check the number of users.
+
+code:
+```
+select count(*) from dba_users;
+```
+<img width="352" height="103" alt="image" src="https://github.com/user-attachments/assets/ecbf5dcb-a100-46ef-8258-4a778ba7d0b8" />
+
