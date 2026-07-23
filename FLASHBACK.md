@@ -224,7 +224,7 @@ code:
 flashback database to restore point THUR07_26;
 ```
 
-<img width="533" height="75" alt="image" src="https://github.com/user-attachments/assets/bfb6e6d1-1a28-4602-be30-5c01c421abba" />
+<img width="615" height="70" alt="image" src="https://github.com/user-attachments/assets/60ebf090-b23a-498c-9cdc-dd8513cec25d" />
 
 Step 8: Now we open the database with resetlogs.
 
@@ -243,3 +243,4 @@ select count(*) from dba_users;
 ```
 <img width="352" height="103" alt="image" src="https://github.com/user-attachments/assets/ecbf5dcb-a100-46ef-8258-4a778ba7d0b8" />
 
+See the number of users have come down to 45 again.
