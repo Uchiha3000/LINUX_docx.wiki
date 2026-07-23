@@ -247,6 +247,8 @@ See the number of users have come down to 45 again.
 
 ## Show transactional-level flashback
 
+At this level of flashback, we can only view or create tables; we can't take the database or table back to the restore point.
+
 Step 1: We will create and check the emp table.
 
 code:
