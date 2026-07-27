@@ -63,3 +63,38 @@ select * from emp_v;
 ```
 
 <img width="452" height="475" alt="image" src="https://github.com/user-attachments/assets/3fc12dab-832d-492e-91ba-0cb90df02ec3" />
+
+
+## Make changes in the normal view and see if the changes are reflected on the table it was created from i.e. emp table.
+
+Step 1: Make changes in the emp_v normal view.
+
+code:
+```
+select * from emp;
+```
+
+<img width="827" height="440" alt="image" src="https://github.com/user-attachments/assets/6ccb8e9d-9701-474d-bdfb-8023ffb3801c" />
+
+code:
+```
+update emp_v set ename='SMITH1' where EMPNO=7369;
+```
+
+<img width="542" height="96" alt="image" src="https://github.com/user-attachments/assets/230aee10-2668-4884-8d58-a794b3488baf" />
+
+Step 2: Now check the emp table and emp_v view.
+
+code:
+```
+select * from emp;
+```
+
+code:
+```
+select * from emp_v;
+```
+
+<img width="553" height="468" alt="Screenshot 2026-07-27 235514" src="https://github.com/user-attachments/assets/bb0fb0dd-6e1e-4f84-90dd-b99fcfe47580" />
+
+<img width="912" height="452" alt="image" src="https://github.com/user-attachments/assets/953ead85-6d8f-4aab-8465-a9706bd87544" />
