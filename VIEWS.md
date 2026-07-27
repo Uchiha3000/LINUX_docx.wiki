@@ -2,18 +2,26 @@
 
 ## What is a View?
 
-**Ans:** A view is a virtual table that stores our output, which logically depends on our requirements. It is logical.
+**Ans:** A view is a virtual table that stores our output, which logically depends on our requirements. 
  
 For example, we have a table named emp, which has fields or columns named empno, ename, job, mgr, hiredate, salary, comm, and deptno. We can make a view called emp_v which takes the empno, ename, and job columns from the emp table. We are taking the output of the emp table and using it to make a view. 
 
 ## What is the purpose of using views?
 
-**Ans:** Suppose I am a DBA, 
+**Ans:** Suppose I am a DBA, I need to work on the whole table. But a person from the accounts department, he/she doesn't need the whole table. He will be content with the columns ename, empno, job, salary and commission. So as a DBA we create a view with these columns. 
 
 ## How many types of view are there?
 
 **Ans:** There are two types of views:-
 
-1. Normal view- If a person makes changes in the base table, then the changes will be visible in the view. Plus, if changes are made in the view then the changes will be shown in the base table too.
+1. Normal view- If a person makes changes in the base table, then the changes will be visible in the view. Plus, if changes are made in the view then the changes will be shown in the base table too. It is logical. All load falls on the table not on the view.
 
-1. Materialized view- If a person makes changes in the base table then the changes will be shown in the materialized view. But no changes can be made in the materialized view.
+1. Materialized view- If a person makes changes in the base table, then the changes will be shown in the materialized view. But no changes can be made in the materialized view. No DDL, and DML are allowed; only DQL statements are allowed (only select queries are allowed). It has a physical structure like a table, where data or output from the table is stored. It is like an independent table; that is why no updates or changes are allowed here.
+
+## What are the ways of creating a materialized view?
+
+**Ans:** 
+
+**Refresh:** In this way, the changes that are made in the table are not immediately updated in the materialized view. To make the changes in the base table visible in the view, we have to run a refresh script; this will update the changes made in the table at that moment. The changes made in the base table after this script is fired will not be visible in the view, but the changes made in the table before the script will be present in the view after the script is fired.
+
+**Instant Refresh:** The changes made in the base table will be immedaitely visible in the view.
