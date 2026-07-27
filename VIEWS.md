@@ -81,7 +81,14 @@ code:
 update emp_v set ename='SMITH1' where EMPNO=7369;
 ```
 
+code:
+```
+commit;
+```
+
 <img width="542" height="96" alt="image" src="https://github.com/user-attachments/assets/230aee10-2668-4884-8d58-a794b3488baf" />
+
+<img width="238" height="100" alt="image" src="https://github.com/user-attachments/assets/413dab28-d172-41d0-9913-f2225fe2f097" />
 
 Step 2: Now check the emp table and emp_v view.
 
