@@ -38,3 +38,28 @@ code:
 ```
 grant create view to scott;
 ```
+
+<img width="330" height="100" alt="image" src="https://github.com/user-attachments/assets/0a0269a6-8e38-4653-9654-2d02b2fa9a53" />
+
+Step 2: Now let's login as scott user and make a view from emp table.
+
+code:
+```
+conn scott/oracle
+```
+
+code:
+```
+create view emp_v as select empno, ename, sal from emp;
+```
+
+<img width="718" height="142" alt="image" src="https://github.com/user-attachments/assets/098f98b1-6b5e-4d25-826c-eb5804dc82d4" />
+
+Step 3: Now let's check out if the view has been created or not.
+
+code:
+```
+select * from emp_v;
+```
+
+<img width="452" height="475" alt="image" src="https://github.com/user-attachments/assets/3fc12dab-832d-492e-91ba-0cb90df02ec3" />
