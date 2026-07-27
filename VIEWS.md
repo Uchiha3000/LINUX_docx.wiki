@@ -27,3 +27,14 @@ For example, we have a table named emp, which has fields or columns named empno,
 **Instant Refresh:** The changes made in the base table will be immediately visible in the view.
 
 If we create a materialized view without immediate refresh, then we can use this view for reporting purposes. For example, a report card contains our marks; these marks cannot be changed. Like this, if our manager wants to check the status of a table. But we cannot generate a report of the table because in a DB many users are making changes to the table every moment. So we create a materialized view of the table, without instant refresh, so when we refresh the view at 8 am in the morning, the changes that are made in the table before 8 am will be updated in the view. So now we can give a report of the materialized view to our manager.
+
+## How to make a normal view?
+
+**Ans:** 
+
+Step 1: We will make a view using a user we created. So lets create a user named scott and give it create view privilege.
+
+code:
+```
+grant create view to scott;
+```
