@@ -24,4 +24,6 @@ For example, we have a table named emp, which has fields or columns named empno,
 
 **Refresh:** In this way, the changes that are made in the table are not immediately updated in the materialized view. To make the changes in the base table visible in the view, we have to run a refresh script; this will update the changes made in the table at that moment. The changes made in the base table after this script is fired will not be visible in the view, but the changes made in the table before the script will be present in the view after the script is fired.
 
-**Instant Refresh:** The changes made in the base table will be immedaitely visible in the view.
+**Instant Refresh:** The changes made in the base table will be immediately visible in the view.
+
+If we create a materialized view without immediate refresh, then we can use this view for reporting purposes. For example, a report card contains our marks; these marks cannot be changed. Like this, if our manager wants to check the status of a table. But we cannot generate a report of the table because in a DB many users are making changes to the table every moment. So we create a materialized view of the table, without instant refresh, so when we refresh the view at 8 am in the morning, the changes that are made in the table before 8 am will be updated in the view. So now we can give a report of the materialized view to our manager.
