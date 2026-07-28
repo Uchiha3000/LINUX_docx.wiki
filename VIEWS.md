@@ -193,3 +193,8 @@ select owner, object_name, status from dba_objects where object_name='EMP_V';
 ```
 
 <img width="853" height="167" alt="image" src="https://github.com/user-attachments/assets/60bac20a-65d9-4ac7-b1b5-80f836ee82bd" />
+
+## How to create a materialized view?
+
+**Step 1:**
+
