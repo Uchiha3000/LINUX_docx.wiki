@@ -355,6 +355,8 @@ code:
 CREATE MATERIALIZED VIEW emp_m1 BUILD IMMEDIATE REFRESH FORCE ON COMMIT ENABLE QUERY REWRITE  AS SELECT * FROM EMP;
 ```
 
+<img width="1146" height="113" alt="image" src="https://github.com/user-attachments/assets/52bc96f4-4706-412b-92a3-dbf9e8c472e1" />
+
 Step 2: Now let's update a column in the base table emp and commit it.
 
 code:
@@ -366,6 +368,10 @@ code:
 ```
 commit;
 ```
+
+<img width="522" height="125" alt="image" src="https://github.com/user-attachments/assets/1e1ea1ea-62c0-4d8a-bb96-c9fcc90ca36a" />
+
+<img width="212" height="100" alt="image" src="https://github.com/user-attachments/assets/65516e7f-e5ff-46d5-9272-56240f8df0be" />
 
 Step 3: Now check if the table and view has been updated or not.
 
