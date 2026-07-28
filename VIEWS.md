@@ -169,5 +169,27 @@ Now let's check the view status.
 
 code:
 ```
-
+select owner, object_name, status from dba_objects where status like 'INVALID';
 ```
+
+<img width="806" height="142" alt="image" src="https://github.com/user-attachments/assets/94a13111-67f4-44e2-afd5-e14b4ac290c1" />
+
+Step 3: Now run the utlrp script to turn the invalid to valid.
+
+code:
+```
+@?/rdbms/admin/utlrp.sql
+```
+
+<img width="925" height="807" alt="image" src="https://github.com/user-attachments/assets/cb6c7a92-0512-43f2-8345-a4d65fa736d9" />
+
+<img width="802" height="792" alt="image" src="https://github.com/user-attachments/assets/6e14e5b2-9916-4d42-a2ee-9ea61739e68c" />
+
+Step 4: Now check it.
+
+code:
+```
+select owner, object_name, status from dba_objects where object_name='EMP_V';
+```
+
+<img width="853" height="167" alt="image" src="https://github.com/user-attachments/assets/60bac20a-65d9-4ac7-b1b5-80f836ee82bd" />
