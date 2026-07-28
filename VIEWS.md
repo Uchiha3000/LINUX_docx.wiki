@@ -18,6 +18,10 @@ For example, we have a table named emp, which has fields or columns named empno,
 
 1. Materialized view- If a person makes changes in the base table, then the changes will be shown in the materialized view. But no changes can be made in the materialized view. No DDL, and DML are allowed; only DQL statements are allowed (only select queries are allowed). It has a physical structure like a table, where data or output from the table is stored. It is like an independent table; that is why no updates or changes are allowed here.
 
+## Why is the materialized view not updated automatically when the base table is updated?
+
+**Ans:** It is because the materialized view creates a structure of its own, like a table, unlike a normal view, which is logical. In this structure, the data is stored, so this structure has no connection to the structure of the table; hence, no load of the table is affecting the view. The only load affecting the materialized view is its own load. 
+
 ## What are the ways of creating a materialized view?
 
 **Ans:** 
@@ -135,3 +139,35 @@ select owner, view_name, text from dba_views where view_name like 'EMP_V';
 <img width="237" height="55" alt="image" src="https://github.com/user-attachments/assets/f470d27e-8a7f-454a-a42b-e291f41c5bf9" />
 
 <img width="735" height="145" alt="image" src="https://github.com/user-attachments/assets/44f01223-6b70-47b4-abd7-6b615cf4c93b" />
+
+## How to update a normal view after some changes are made in the base table?
+
+**Ans:**
+
+Step 1: Lets update the ename column of the emp base table.
+
+code:
+```
+desc emp;
+```
+
+code:
+```
+alter table emp modify ename varchar(20);
+```
+
+<img width="1637" height="627" alt="image" src="https://github.com/user-attachments/assets/49c05a40-7460-4b01-bf60-69a804625eaf" />
+
+Step 2: Since we updated the base table, our normal view has become invalid. So lets check it from sysdba.
+
+code:
+```
+conn / as sysdba
+```
+
+Now let's check the view status.
+
+code:
+```
+
+```
