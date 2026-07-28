@@ -196,5 +196,189 @@ select owner, object_name, status from dba_objects where object_name='EMP_V';
 
 ## How to create a materialized view?
 
-**Step 1:**
+**Step 1:**  We will create a materialized view called v_student from a user called poco. So create the user and give it appropriate privilege.
 
+code:
+```
+create user poco identified by oracle quota unlimited on users;
+```
+
+<img width="647" height="112" alt="image" src="https://github.com/user-attachments/assets/7ca945f2-02b6-4f39-a450-d09ab7014256" />
+
+code:
+```
+grant create session to poco;
+grant create table to poco;
+grant create materialized view to poco;
+```
+
+<img width="465" height="162" alt="image" src="https://github.com/user-attachments/assets/ff27f069-f194-42d8-848c-2858a3c10da9" />
+
+<img width="372" height="117" alt="image" src="https://github.com/user-attachments/assets/a942ea00-40e6-4e5c-b838-b78b3bb4dd37" />
+
+**Step 2:** Now login as poco create a table called student and a view called v_student.
+
+code:
+```
+conn poco/oracle
+```
+
+<img width="226" height="97" alt="image" src="https://github.com/user-attachments/assets/4195b70d-b324-4c52-b9af-bc26673ba8f8" />
+
+code:
+```
+CREATE TABLE STUDENT (
+    ROLL NUMBER(2) PRIMARY KEY,
+    NAME VARCHAR2(20),
+    LOC  VARCHAR2(20)
+);
+```
+
+<img width="322" height="197" alt="image" src="https://github.com/user-attachments/assets/0f2bcd95-9e46-430e-8ee1-51967a5a0e23" />
+
+code:
+```
+INSERT INTO STUDENT VALUES (1,'A','KOL');
+INSERT INTO STUDENT VALUES (2,'B','KOL');
+INSERT INTO STUDENT VALUES (3,'C','KOL');
+INSERT INTO STUDENT VALUES (4,'D','KOL');
+INSERT INTO STUDENT VALUES (5,'E','KOL');
+INSERT INTO STUDENT VALUES (6,'F','KOL');
+INSERT INTO STUDENT VALUES (7,'G','KOL');
+INSERT INTO STUDENT VALUES (8,'H','KOL');
+INSERT INTO STUDENT VALUES (9,'I','KOL');
+INSERT INTO STUDENT VALUES (10,'J','KOL');
+INSERT INTO STUDENT VALUES (11,'K','KOL');
+INSERT INTO STUDENT VALUES (12,'L','KOL');
+INSERT INTO STUDENT VALUES (13,'M','KOL');
+INSERT INTO STUDENT VALUES (14,'N','KOL');
+INSERT INTO STUDENT VALUES (15,'O','KOL');
+INSERT INTO STUDENT VALUES (16,'P','KOL');
+INSERT INTO STUDENT VALUES (17,'Q','KOL');
+INSERT INTO STUDENT VALUES (18,'R','KOL');
+INSERT INTO STUDENT VALUES (19,'S','KOL');
+INSERT INTO STUDENT VALUES (20,'T','KOL');
+```
+
+<img width="575" height="407" alt="image" src="https://github.com/user-attachments/assets/64a4f09a-b81f-4e1b-8978-12d73ecb2466" />
+
+code:
+```
+create materialized view v_student as select * from student;
+```
+
+<img width="593" height="142" alt="image" src="https://github.com/user-attachments/assets/3cde1a8b-9455-4555-a475-a41cf35a3107" />
+
+Step 3: Now check if the view has been created or not.
+
+code:
+```
+select * from tab;
+```
+
+code:
+```
+select * from v_student;
+```
+
+code:
+```
+select * from student;
+```
+
+<img width="453" height="172" alt="image" src="https://github.com/user-attachments/assets/1d701606-2d8f-4593-bcd7-b70b6c3858ba" />
+
+<img width="543" height="547" alt="image" src="https://github.com/user-attachments/assets/7f400476-186f-43f1-8fe0-a283df19f377" />
+
+<img width="645" height="568" alt="image" src="https://github.com/user-attachments/assets/34c0aa4a-0c85-4368-aea5-695e4126a2b0" />
+
+Step 3: Now lets update the student table.
+
+code:
+```
+update student set LOC='CHA' where roll=3;
+```
+
+code:
+```
+commit
+```
+
+<img width="437" height="91" alt="image" src="https://github.com/user-attachments/assets/4456e30f-142e-41eb-b636-8f6b59a5356d" />
+
+<img width="302" height="90" alt="image" src="https://github.com/user-attachments/assets/26b46f08-e404-42ec-a13f-73b8cf47a0ce" />
+
+Step 4: Now lets check if the view has been updated or not.
+
+code:
+```
+select * from student where roll =3;
+```
+
+code:
+```
+select * from v_student where roll =3;
+```
+
+<img width="503" height="220" alt="image" src="https://github.com/user-attachments/assets/5593db29-1665-4f6f-bf20-ed85ed195484" />
+
+
+Now as you can see that the view has not been updated where as table has been updated.
+
+Step 5: Now let's use the refresh command.
+
+code:
+```
+exec dbms_mview.refresh('v_student');
+```
+
+<img width="407" height="83" alt="image" src="https://github.com/user-attachments/assets/170c3bbe-ce55-4ebc-aef6-02a4dc0065cd" />
+
+Step 6: Now let's check if the view has been updated or not.
+
+code:
+```
+select * from v_student where roll=3;
+``` 
+
+<img width="522" height="146" alt="image" src="https://github.com/user-attachments/assets/de33b255-8c38-4350-972f-181bda617dfb" />
+
+
+## How to create a materialized view with immediate refresh?
+
+**Ans:** 
+
+Step 1: Create a materialized view named emp_m1, with immediate refresh, so that when a user fires commit on the table the view is updated.
+
+code:
+```
+CREATE MATERIALIZED VIEW emp_m1 BUILD IMMEDIATE REFRESH FORCE ON COMMIT ENABLE QUERY REWRITE  AS SELECT * FROM EMP;
+```
+
+Step 2: Now let's update a column in the base table emp and commit it.
+
+code:
+```
+update emp set sal=1500 where empno=7369;
+```
+
+code:
+```
+commit;
+```
+
+Step 3: Now check if the table and view has been updated or not.
+
+code:
+```
+select * from emp;
+```
+
+code:
+```
+select * from emp_m1;
+```
+
+<img width="933" height="437" alt="image" src="https://github.com/user-attachments/assets/1e727524-850b-4aff-933e-c9df9f34d07c" />
+
+<img width="963" height="460" alt="image" src="https://github.com/user-attachments/assets/e6976158-b75b-4567-b66e-726ab72f12b1" />
