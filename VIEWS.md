@@ -115,7 +115,7 @@ code:
 desc dba_views
 ```
 
-Step 2: Now let's set the columsn and check.
+Step 2: Now let's set the columns and check.
 
 code:
 ```
