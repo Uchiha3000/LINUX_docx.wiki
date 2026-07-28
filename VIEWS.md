@@ -105,3 +105,33 @@ select * from emp_v;
 <img width="553" height="468" alt="Screenshot 2026-07-27 235514" src="https://github.com/user-attachments/assets/bb0fb0dd-6e1e-4f84-90dd-b99fcfe47580" />
 
 <img width="912" height="452" alt="image" src="https://github.com/user-attachments/assets/953ead85-6d8f-4aab-8465-a9706bd87544" />
+
+## How to check which query output was used to create emp_v view?
+
+Step 1: We can check it using the view dba_views. So lets check it's description.
+
+code:
+```
+desc dba_views
+```
+
+Step 2: Now let's set the columsn and check.
+
+code:
+```
+col owner for a20
+col view_name for a20
+col text for a50
+set line 200
+```
+
+code:
+```
+select owner, view_name, text from dba_views where view_name like 'EMP_V';
+```
+
+<img width="335" height="57" alt="image" src="https://github.com/user-attachments/assets/7f74e1d9-2cbf-427b-9f4e-8c38adb8b62b" />
+
+<img width="237" height="55" alt="image" src="https://github.com/user-attachments/assets/f470d27e-8a7f-454a-a42b-e291f41c5bf9" />
+
+<img width="735" height="145" alt="image" src="https://github.com/user-attachments/assets/44f01223-6b70-47b4-abd7-6b615cf4c93b" />
