@@ -63,3 +63,15 @@ ll
 ```
 
 <img width="801" height="273" alt="image" src="https://github.com/user-attachments/assets/d7216fa9-0273-4ac6-8ef3-c1ed0d7b42bb" />
+
+Step 5: Check the backup in rman.
+
+code:`rman target /`
+
+code:
+```
+list backup;
+```
+<img width="1108" height="637" alt="image" src="https://github.com/user-attachments/assets/9eb8831a-dc52-4d45-8bfb-8e373abff820" />
+
+<img width="1360" height="910" alt="image" src="https://github.com/user-attachments/assets/d58976c1-475a-4f26-af6d-115bfe7d7686" />
