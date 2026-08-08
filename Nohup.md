@@ -77,5 +77,5 @@ list backup;
 <img width="1360" height="910" alt="image" src="https://github.com/user-attachments/assets/d58976c1-475a-4f26-af6d-115bfe7d7686" />
 
 
-# EXPDP Hohup
+# EXPDP Nohup
 
