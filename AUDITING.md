@@ -8,4 +8,9 @@
 
 **Step 1:** Set the environment, and startup the database.
 
-Step 2: 
+Step 2: Check the audit trail using the command below.
+
+code:
+```
+show parameter audit
+```
