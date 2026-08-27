@@ -115,3 +115,6 @@ select INDEX_OWNER,INDEX_NAME,TABLE_OWNER,TABLE_NAME,COLUMN_NAME from dba_ind_co
 ```
 
 <img width="1175" height="723" alt="image" src="https://github.com/user-attachments/assets/6f898df1-bda9-44d1-99f1-614578548400" />
+
+
+## Uses of View:-
