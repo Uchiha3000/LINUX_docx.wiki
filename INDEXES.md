@@ -117,4 +117,30 @@ select INDEX_OWNER,INDEX_NAME,TABLE_OWNER,TABLE_NAME,COLUMN_NAME from dba_ind_co
 <img width="1175" height="723" alt="image" src="https://github.com/user-attachments/assets/6f898df1-bda9-44d1-99f1-614578548400" />
 
 
-## Uses of View:-
+## Uses of Index:-
+
+code:
+```
+select index_name, blevel, leaf_blocks, distinct_keys, num_rows, clustering_factor, status from user_indexes where index_name = 'IND_T1_ID';
+```
+
+<img width="1532" height="160" alt="image" src="https://github.com/user-attachments/assets/35f76dc9-5002-4579-8eab-f9f3d1b8ec9d" />
+
+Blevel indicates btree level. 
+
+Distinct_keys indicates how many values are up to date. 
+
+NUM_ROWS indicates the total number of rows in the table at the time the index statistics were gathered.
+
+CLUSTERING_FACTOR indicates how closely the physical order of table rows corresponds to the order of the index keys.
+
+STATUS valid indicates the index is being used. If the index is not being used then it will show invalid. If this happens, we have to validate the index or else the system will perform very poorly. 
+
+### How to validate index if it is invalid?
+
+code:
+```
+ANALYZE INDEX IND_T1_ID VALIDATE STRUCTURE;
+```
+
+<img width="602" height="128" alt="image" src="https://github.com/user-attachments/assets/8b3708a5-ebc3-4fcc-85c6-60c71d3d07f7" />
