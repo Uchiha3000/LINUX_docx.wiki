@@ -144,3 +144,53 @@ ANALYZE INDEX IND_T1_ID VALIDATE STRUCTURE;
 ```
 
 <img width="602" height="128" alt="image" src="https://github.com/user-attachments/assets/8b3708a5-ebc3-4fcc-85c6-60c71d3d07f7" />
+
+### How to rebuild a index?
+
+code:
+```
+ALTER INDEX IND_T1_ID REBUILD;
+```
+We do the command below to rebuild the index in the production database where there is nonstop transaction.
+
+code:
+```
+ALTER INDEX IND_T1_ID REBUILD ONLINE;
+```
+
+### How to gather index statistics?
+
+code:
+```
+BEGIN
+DBMS_STATS.GATHER_INDEX_STATS(
+ownname => HR
+indname => 'IND_T1_ID'
+);
+END;
+```
+
+### How to monitor the usage of index?
+
+code:
+```
+ALTER INDEX ind_t1_id MONITORING USAGE;
+```
+
+Now a monitoring alert has been set to the index, now any usage of index will be tracked. We can do the monitoring using this query.
+
+code:
+```
+SELECT index_name, used FROM v$object_usage WHERE index_name = 'IND_T1_ID';
+```
+
+<img width="946" height="272" alt="image" src="https://github.com/user-attachments/assets/95a02a57-7d25-45f1-a645-8c6f5430968d" />
+
+### How to turn off monitoring of an index?
+
+code:
+```
+ALTER INDEX ind_t1_id NOMONITORING USAGE;
+```
+
+<img width="552" height="125" alt="image" src="https://github.com/user-attachments/assets/5d6349b7-6f2c-4265-b9f9-a36d2cf3aecd" />
