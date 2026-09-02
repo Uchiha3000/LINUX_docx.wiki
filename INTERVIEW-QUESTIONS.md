@@ -537,3 +537,26 @@ The ways to resolve a deadlock are:-
 3. Rolling back removes the uncommitted changes and releases the locks.
 
 4. Access tables and rows in the same order in all transactions to avoid deadlocks.
+
+# Interview Day 5
+
+## How to check in which instance I am now logged in?
+
+code:
+```
+select instance_ name, host_name, status from v$instance;
+```
+
+## What is the difference between restore and recovery?
+
+**Ans:** 
+
+## What is an RMAN retention policy?
+## What is undo read consistency?
+## How to generate the AWR report?
+## How to generate the sql tuning advisory report?
+## What is snapshot too old error?
+## How to change undo retention policy?
+## How to check temp tablespace by default?
+## How to set a newly created temp tablespace and set it to default?
+## How to set a newly created undo tablespace and set it to default?
