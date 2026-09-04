@@ -552,6 +552,9 @@ select instance_ name, host_name, status from v$instance;
 **Ans:** 
 
 ## What is an RMAN retention policy?
+
+**Ans:** 
+
 ## What is undo read consistency?
 ## How to generate the AWR report?
 ## How to generate the sql tuning advisory report?
