@@ -558,12 +558,48 @@ Now, from 8 am to 10 am all the transactions are still missing so we recover the
 
 ## What is an RMAN retention policy?
 
-**Ans:** 
+**Ans:** RMAN retention policy tells RMAN how long backups should be considered necessary for recovery.
 
 ## What is undo read consistency?
+
+**Ans:** If the default salary of employee 101 is 5000, then a user puts a query **"Update employees set salary=25000 where employee_id= 101;"** but doesn't commit it. Now the salary for employee 101 will still show 5000 instead of 25000. This process is known as undo read consistency.
+
+Undo Read Consistency is an Oracle mechanism that allows users to see only committed data even when another user is modifying the same data. Oracle uses Undo data stored in the Undo Tablespace (undo01.dbf) to provide the previous committed version of the data until the transaction is committed.
+
 ## How to generate the AWR report?
+
+Go to the admin directory. 
+
+code:
+```
+cd $ORACLE_HOME/rdbms/admin/
+```
+Next enter SQL prompt then and run awrrpt.sql
+
+code:
+```
+@awrrpt.sql
+```
+
 ## How to generate the sql tuning advisory report?
+
+Go to the admin directory. 
+
+code:
+```
+cd $ORACLE_HOME/rdbms/admin/
+```
+Next enter SQL prompt then and run sqltrpt.sql
+
+code:
+```
+@sqltrpt.sql
+```
+
 ## What is snapshot too old error?
+
+**Ans:**
+
 ## How to change undo retention policy?
 ## How to check temp tablespace by default?
 ## How to set a newly created temp tablespace and set it to default?
