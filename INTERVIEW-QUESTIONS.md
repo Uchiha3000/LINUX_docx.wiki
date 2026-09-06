@@ -596,11 +596,43 @@ code:
 @sqltrpt.sql
 ```
 
-## What is snapshot too old error?
+## What is **ORA-01555: snapshot too old error**?
 
-**Ans:**
+**Ans:** Suppose User A is performing a long-running SELECT query. Now User B updates the rows that are being accessed by User A's query and commits the changes before User A's query finishes. User A's query still needs the old versions of those rows for read consistency. These old versions are maintained in UNDO. If the required UNDO information is overwritten or reused before User A needs it, Oracle cannot find the old version and raises ORA-01555: snapshot too old.
 
-## How to change undo retention policy?
+```
+User A
+  │
+  └── Long-running SELECT
+          │
+          ▼
+User B ── UPDATE + COMMIT
+          │
+          ▼
+Old row version → UNDO
+          │
+          ▼
+UNDO overwritten/reused
+          │
+          ▼
+User A needs old version
+          │
+          ▼
+Old version unavailable
+          │
+          ▼
+ORA-01555: SNAPSHOT TOO OLD
+```
+
 ## How to check temp tablespace by default?
+
+**code:** 
+
+```
+SELECT property_name, property_value
+FROM database_properties
+WHERE property_name = 'DEFAULT_TEMP_TABLESPACE';
+```
+
 ## How to set a newly created temp tablespace and set it to default?
 ## How to set a newly created undo tablespace and set it to default?
