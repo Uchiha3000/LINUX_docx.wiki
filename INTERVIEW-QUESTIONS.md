@@ -635,4 +635,46 @@ WHERE property_name = 'DEFAULT_TEMP_TABLESPACE';
 ```
 
 ## How to set a newly created temp tablespace and set it to default?
+
+Create a new temp tablespace and file.
+
+code:
+```
+create temporary tablespace temp02 tempfile '/u01/app/oracle/oradata/PROD/temp02.dbf' size 200M autoextend on;
+```
+
+Now make it the default.
+
+code:
+```
+alter database default temporary tablespace temp02;
+```
+
+
+<img width="1140" height="417" alt="image" src="https://github.com/user-attachments/assets/1c3c46e6-ced6-4501-b87e-11e83d9c87f3" />
+
 ## How to set a newly created undo tablespace and set it to default?
+
+Create a new undo tablespace and file.
+
+code:
+```
+create undo tablespace undotbs2 datafile '/u01/app/oracle/oradata/PROD/undotbs02.dbf' size 300M autoextend on next 10M;
+```
+
+Now make it the default.
+
+code:
+```
+alter system set undo_tablespace=undotbs2 scope=both;
+```
+
+Now to check which undo tbale the system is using.
+
+code:
+```
+SHOW PARAMETER undo_tablespace;
+```
+
+
+<img width="1296" height="500" alt="image" src="https://github.com/user-attachments/assets/05d435f5-f827-4579-b255-d47400939e88" />
