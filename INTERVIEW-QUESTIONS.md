@@ -702,6 +702,58 @@ An account becomes LOCKED when Oracle prevents the user from logging in after th
  
 An account becomes EXPIRED when the user's password has exceeded the password lifetime defined by the profile.
 
-## What is profile?
-## What is grace time?
-## Where will the users name and password will get stored in which tablespace? And Why?
+## Where will the users name and password be stored in which tablespace? And Why?
+
+**Ans:** System tablespace because it contains data dictonary, which contains metadata about all database objects, privileges, and security accounts.
+
+## Suppose your tablespace is 90% full what will you do?
+
+**Ans:**
+
+* First, check the tablespace and data file size.
+
+* Then resize the datafile or add a new data file.
+
+## What is the command to add a datafile?
+
+code:
+```
+ALTER TABLESPACE tablespace_name ADD DATAFILE '/u01/app/oracle/oradata/PROD/datafile02.dbf' SIZE 500M AUTOEXTEND ON NEXT 50M MAXSIZE 10G;
+```
+## What is the command to resize a datafile?
+
+code:
+```
+ALTER DATABASE DATAFILE '/u01/app/oracle/oradata/PROD/datafile01.dbf' RESIZE 2G;
+```
+## How to check the size of the datafile?
+
+code:
+```
+SELECT file_name, tablespace_name, bytes/1024/1024 AS size_mb, autoextensible 
+FROM dba_data_files;
+```
+
+## What is the difference between a datafile and a tablespace?
+
+Tablespace (Logical Layer): A logical container used inside Oracle to group database objects (like tables and indexes).
+
+Datafile (Physical Layer): An actual file on the host operating system disk (e.g., .dbf) that stores the physical data for a tablespace. One tablespace can consist of one or more physical datafiles.
+
+## How many data files can we add in our database? How to check?
+
+Oracle supports up to 65,534 datafiles theoretically, but the maximum allowed for your running database is capped by the DB_FILES parameter.
+
+code:
+```
+SHOW PARAMETER db_files;
+```
+## What is the difference between drop, delete and truncate?
+
+| Feature | DELETE | TRUNCATE | DROP |
+| :--- | :--- | :--- | :--- |
+| **Command Category** | DML (Data Manipulation Language) | DDL (Data Definition Language) | DDL (Data Definition Language) |
+| **Operation** | Removes specific rows based on a `WHERE` clause. | Removes **all** rows from a table instantly. | Removes the entire table structure, data, and metadata. |
+| **Rollback / Undo** | Can be rolled back (`ROLLBACK`). Generates undo data. | Cannot be rolled back (implicit `COMMIT`). Minimal undo. | Cannot be rolled back (implicit `COMMIT`). |
+| **High Water Mark (HWM)** | Keeps the High Water Mark intact (does not free space). | Resets the High Water Mark and frees allocated space. | Releases all allocated disk space back to the tablespace. |
+| **Triggers** | Fires row-level and statement-level triggers. | Does not fire table triggers. | Does not fire table triggers. |
