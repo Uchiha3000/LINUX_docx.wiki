@@ -676,5 +676,32 @@ code:
 SHOW PARAMETER undo_tablespace;
 ```
 
-
 <img width="1296" height="500" alt="image" src="https://github.com/user-attachments/assets/05d435f5-f827-4579-b255-d47400939e88" />
+
+## How to check how many users I have in my DB?
+
+code:
+```
+SELECT COUNT(*) FROM dba_users;
+```
+
+## How to check if any user account is locked or not?
+
+code:
+```
+SELECT username, account_status, lock_date, expiry_date 
+FROM dba_users 
+WHERE account_status LIKE '%LOCKED%';
+```
+
+## What is the difference between an account getting locked and expired? What is the solution?
+
+**Ans:** 
+
+An account becomes LOCKED when Oracle prevents the user from logging in after the user has failed to provide the correct password a number of times. FAILED_LOGIN_ATTEMPTS gets to decide after how many times will the account of user get locked.
+ 
+An account becomes EXPIRED when the user's password has exceeded the password lifetime defined by the profile.
+
+## What is profile?
+## What is grace time?
+## Where will the users name and password will get stored in which tablespace? And Why?
