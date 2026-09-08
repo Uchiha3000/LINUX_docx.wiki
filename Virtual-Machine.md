@@ -274,6 +274,17 @@ Over here change SELINUX=enforcing to SELINUX=permissive
 
 Now restart the system by code: init 6
 
+Step 9.2: Step 9: Now we unzip the file "LINUX.X64_193000_db_home.zip".
+
+code: unzip /media/sf_software/LINUX.X64_193000_db_home.zip
+
+<img width="920" height="60" alt="image" src="https://github.com/user-attachments/assets/7a8f4cf9-2637-4b3c-b2c4-beadc18832c3" />
+
+Once the process completes something like this will show.
+
+<img width="857" height="260" alt="image" src="https://github.com/user-attachments/assets/ad02ea41-8c74-4a30-8e22-b29367ac5c3e" />
+
+
 Step 10: Now we have oracle user.
 
 <img width="1160" height="551" alt="image" src="https://github.com/user-attachments/assets/aa9b0e35-c05d-460b-9099-d8a95a180dbf" />
