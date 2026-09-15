@@ -822,4 +822,9 @@ SELECT index_name, table_name, column_name, column_position FROM dba_ind_columns
 
  11. Finally our DB creation is complete. 
 
-## What is the use of catlog.sql and catproc.sql file?
+## What is the use of the catlog.sql and catproc.sql file?
+
+**Ans:** After creating the database manually, we run catalog.sql and catproc.sql. catalog.sql creates the required Oracle data dictionary and catalog objects, while catproc.sql installs the required PL/SQL components and packages.
+
+## When is control file created during manual Database creation?
+
