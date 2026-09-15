@@ -785,25 +785,41 @@ SELECT index_name, table_name, column_name, column_position FROM dba_ind_columns
 
 **Ans:**
 
-First, connect to the Oracle Linux server and check the existing databases using /etc/oratab.
+1. First, connect to the Oracle Linux server and check the existing databases using /etc/oratab.
 
-Add an new sid for the new database in /etc/oratab with the appropriate ORACLE_HOME, for example we are adding "amazon:/u01/app/oracle/product/19.0.0/dbhome_1:N".
+1. Add an new sid for the new database in /etc/oratab with the appropriate ORACLE_HOME, for example we are adding "amazon:/u01/app/oracle/product/19.0.0/dbhome_1:N".
 
-Now go to the dbs directory and copy and rename the previous pfile location from initprod.ora to initamazon.ora.
+1. Now go to the dbs directory and copy and rename the previous pfile location from initprod.ora to initamazon.ora.
 
-Now we edit inside the pfile making changing every "prod" and "PROD" to "amazon" and "AMAZON"
+1. Now we edit inside the pfile making changing every "prod" and "PROD" to "amazon" and "AMAZON"
 
-After this, open another prompt and create the control file and audit file destination location from the pfile.
+1. After this, open another prompt and create the control file and audit file destination location from the pfile.
 
-Next we save and close the pfile and set the environment and create a password file. 
+1. Next we save and close the pfile and set the environment and create a password file. 
 
-code:
-```
-orapwd file=$ORACLE_HOME/dbs/orapwamazon password=Welcome#123 entries=5 force=y
-```
+ code:
+ ```
+ orapwd file=$ORACLE_HOME/dbs/orapwamazon password=Welcome#123 entries=5 force=y
+ ```
 
-After checking if the password file is created or not we enter into SQL prompt using the password from the password file.
+7. After checking if the password file is created or not we enter into SQL prompt using the password from the password file.
 
-Now we start the DB into nomount state.
+8. Now we start the DB into nomount state.
 
+9. Then we create and run a sql script file.
 
+10. After that script file we will  run catloc.sql and catproc.sql file.
+
+ code:
+ ```
+ @$ORACLE_HOME/rdbms/admin/catalog.sql
+ ```
+
+ code:
+ ```
+ @?/rdbms/admin/catproc.sql
+ ```
+
+ 11. Finally our DB creation is complete. 
+
+## What is the use of catlog.sql and catproc.sql file?
