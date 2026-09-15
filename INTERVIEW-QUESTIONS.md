@@ -757,3 +757,53 @@ SHOW PARAMETER db_files;
 | **Rollback / Undo** | Can be rolled back (`ROLLBACK`). Generates undo data. | Cannot be rolled back (implicit `COMMIT`). Minimal undo. | Cannot be rolled back (implicit `COMMIT`). |
 | **High Water Mark (HWM)** | Keeps the High Water Mark intact (does not free space). | Resets the High Water Mark and frees allocated space. | Releases all allocated disk space back to the tablespace. |
 | **Triggers** | Fires row-level and statement-level triggers. | Does not fire table triggers. | Does not fire table triggers. |
+
+
+# Interview day 8
+
+## What is the difference between listener.ora and tnsnames.ora file?
+
+## What is index?
+
+**Ans:** Index basically helps improve query performance, making it faster. Instead of scanning the full table, it scans the particular indexes that is why the query retrieval gets faster. 
+
+## How to check the type of index?
+
+code:
+```
+select index_name, index_type from dba_indexes;
+```
+
+## How to check which index is set in which column?
+
+code:
+```
+SELECT index_name, table_name, column_name, column_position FROM dba_ind_columns;
+```
+
+## Explain the steps of manual DB creation?
+
+**Ans:**
+
+First, connect to the Oracle Linux server and check the existing databases using /etc/oratab.
+
+Add an new sid for the new database in /etc/oratab with the appropriate ORACLE_HOME, for example we are adding "amazon:/u01/app/oracle/product/19.0.0/dbhome_1:N".
+
+Now go to the dbs directory and copy and rename the previous pfile location from initprod.ora to initamazon.ora.
+
+Now we edit inside the pfile making changing every "prod" and "PROD" to "amazon" and "AMAZON"
+
+After this, open another prompt and create the control file and audit file destination location from the pfile.
+
+Next we save and close the pfile and set the environment and create a password file. 
+
+code:
+```
+orapwd file=$ORACLE_HOME/dbs/orapwamazon password=Welcome#123 entries=5 force=y
+```
+
+After checking if the password file is created or not we enter into SQL prompt using the password from the password file.
+
+Now we start the DB into nomount state.
+
+
