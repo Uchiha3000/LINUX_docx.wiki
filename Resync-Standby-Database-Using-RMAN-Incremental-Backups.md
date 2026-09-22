@@ -212,3 +212,45 @@ SELECT MAX(SEQUENCE#) FROM V$ARCHIVED_LOG;
 ```
 
 <img width="1917" height="160" alt="image" src="https://github.com/user-attachments/assets/4e357da2-c3a9-4bf1-aec6-b0c66366f642" />
+
+
+## Simplified Standby Resynchronization (Oracle 12c / 18c / 19c+)
+
+Starting from Oracle 12c (and refined in 18c/19c), you can skip traditional manual recovery workflows—such as creating standby control files on the primary, taking manual incremental RMAN backups, and transferring files via `scp`. 
+
+RMAN streams missing datafile blocks and updates standby metadata automatically over the network using a single command.
+
+---
+
+### Prerequisites
+1. **TNS Alias:** The standby server `tnsnames.ora` file must have a service alias pointing directly to the primary database.
+2. **Database State:** The standby database must be in **`MOUNT`** mode.
+3. **MRP Disabled:** Managed Recovery must be canceled first (`ALTER DATABASE RECOVER MANAGED STANDBY DATABASE CANCEL;`) to prevent `RMAN-05150` errors.
+
+---
+
+### Command Syntax
+
+Connect to RMAN locally on the Standby database:
+
+```bash
+rman target /
+```
+
+Run direct network recovery:
+
+```
+RECOVER STANDBY DATABASE FROM SERVICE primary_tns;
+```
+
+Important Notes & Syntax RulesCompression Syntax: If appending network compression to save bandwidth, use the keyword BACKUPSET:   
+
+* Compression Syntax: If appending network compression to save bandwidth, use the keyword BACKUPSET:   
+
+```
+RECOVER STANDBY DATABASE FROM SERVICE primary_tns USING COMPRESSED BACKUPSET;
+```
+
+* Avoid BACKUP Typo: Using USING COMPRESSED BACKUP causes a syntax error (RMAN-01007: syntax error: found "backup": expecting one of: "backupset").   
+
+* Licensing Requirement: The USING COMPRESSED BACKUPSET clause requires the Oracle Advanced Compression Option. If this option is not licensed, run the command without it to avoid RMAN-05145: incompatible option [cite: 6].
