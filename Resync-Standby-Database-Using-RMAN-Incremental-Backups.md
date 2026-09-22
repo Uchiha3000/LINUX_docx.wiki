@@ -40,7 +40,7 @@ code:
 shu immediate
 ```
 
-Step 4: Now we go to the primary and take an incremental backup using the scn number **""** we previously checked in step 1. First we enter into RMAN.
+Step 4: Now we go to the primary and take an incremental backup using the scn number **"2791087"** we previously checked in step 1. First we enter into RMAN.
 
 code:
 ```
