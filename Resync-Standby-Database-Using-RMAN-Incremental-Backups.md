@@ -104,7 +104,12 @@ Then send the backup generated in primary to the newly created backup directory 
 
 code:
 ```
+scp /home/oracle/backup/rman_bkup0q52va4d_1_1.rmb oracle@192.168.56.18:/home/oracle/backup/
+```
 
+code:
+```
+scp /home/oracle/backup/rman_bkup0r52va4k_1_1.rmb oracle@192.168.56.18:/home/oracle/backup/
 ```
 
 <img width="1905" height="127" alt="image" src="https://github.com/user-attachments/assets/0d91c642-44d2-4355-8170-63d9644a528c" />
@@ -116,6 +121,8 @@ code:
 startup nomount;
 ```
 
+<img width="473" height="217" alt="image" src="https://github.com/user-attachments/assets/031c1389-9075-4938-8985-1f2b3f5d6c3e" />
+
 Step 8: Now check the control file location of standby database by checking the parameter. Use this command below in SQL prompt.
 
 code:
@@ -123,8 +130,24 @@ code:
 show parameter control_files
 ```
 
+<img width="761" height="176" alt="image" src="https://github.com/user-attachments/assets/dcb288db-bc70-4917-b4a6-6362b81126c6" />
+
+
 Step 9: Now first rename the control file that were previously present in the standby and then replace them with the new control file we got from primary.
 
+<img width="807" height="572" alt="image" src="https://github.com/user-attachments/assets/40ba9843-e925-4849-8376-e6784d5521d5" />
+
+code:
+```
+cp control01.ctl /u01/app/oracle/oradata/PROD/control01.ctl
+```
+
+code:
+```
+cp control01.ctl /u01/app/oracle/fast_recovery_area/PROD/control02.ctl
+```
+
+<img width="892" height="492" alt="image" src="https://github.com/user-attachments/assets/ce755212-61fb-445a-a672-a70cc38238b0" />
 
 Step 10: Now take the standby database to mount state.
 
@@ -133,17 +156,28 @@ code:
 alter database mount standby database;
 ```
 
-Step 11: Now, in standby we enter RMAN first, and then we implement the backup we got from primary.
+<img width="552" height="127" alt="image" src="https://github.com/user-attachments/assets/eaa28cbe-9384-427c-aa9e-2d72c9f988a8" />
+
+
+Step 11: Now, in standby, we enter RMAN first, and then we implement the backup we got from primary.
 
 code:
 ```
 rman target /
 ```
 
+<img width="785" height="198" alt="image" src="https://github.com/user-attachments/assets/a2f39123-b055-40a2-86af-4cb8225f2b85" />
+
+
 code:
 ```
 catalog start with '/home/oracle/backup';
 ```
+
+<img width="641" height="316" alt="image" src="https://github.com/user-attachments/assets/babf8d65-9a60-4fb3-843c-5ff4db1eeb10" />
+
+<img width="1015" height="678" alt="image" src="https://github.com/user-attachments/assets/cb66acab-2152-4cf4-a196-bf59000856ad" />
+
 
 Step 12: Now we stop the MRP process if not stopped already.
 
@@ -152,12 +186,14 @@ code:
 alter database recover managed standby database cancel;
 ```
 
-Then we recover database.
+Then we recover database. Remember to enter RMAN prompt again.
 
 code:
 ```
 recover database;
 ```
+
+<img width="982" height="430" alt="image" src="https://github.com/user-attachments/assets/0520cc19-ec61-4931-82cc-9e2ee8c56f39" />
 
 Step 13: Start the MRP process in standby again.
 
@@ -166,9 +202,13 @@ code:
 alter database recover managed standby database disconnect from session;
 ```
 
+<img width="817" height="78" alt="image" src="https://github.com/user-attachments/assets/b82b638f-f85c-46e9-9264-b5013f426e0e" />
+
 Step 14: Now we check the max sequence number of both primary and standby.
 
 code: 
 ```
 SELECT MAX(SEQUENCE#) FROM V$ARCHIVED_LOG;
 ```
+
+<img width="1917" height="160" alt="image" src="https://github.com/user-attachments/assets/4e357da2-c3a9-4bf1-aec6-b0c66366f642" />
