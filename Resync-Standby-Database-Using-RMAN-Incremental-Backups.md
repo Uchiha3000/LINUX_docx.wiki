@@ -129,6 +129,7 @@ alter database recover managed standby database disconnect from session;
 ```
 
 Step 14: Now we check the max sequence number of both primary and standby.
+
 code: 
 ```
 SELECT MAX(SEQUENCE#) FROM V$ARCHIVED_LOG;
