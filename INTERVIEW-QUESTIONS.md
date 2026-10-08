@@ -934,4 +934,31 @@ ALTER DATABASE OPEN RESETLOGS;
 **Ans:** During SHUTDOWN IMMEDIATE, Oracle executes a clean checkpoint. The CKPT background process must update the current System Change Number (SCN) and checkpoint progress across every single control file listed in the control_files parameter. But since our control file is missing, we will encounter an error, and that is why we must use SHUTDOWN ABORT here. 
 
 ## How to create a profile and how to check the profile resources?
+
+**Ans:** To check all profile resources, we use the following code.
+
+code:
+```
+select PROFILE, RESOURCE_NAME, RESOURCE_TYPE, LIMIT from dba_profiles where profile like 'DEFAULT';
+```
+
+<img width="1037" height="647" alt="image" src="https://github.com/user-attachments/assets/58facaa4-ea3d-4917-88e2-2554de76478b" />
+
+To create a profile.
+
+code:
+```
+create profile sales limit
+SESSIONS_PER_USER 1
+IDLE_TIME 3000
+FAILED_LOGIN_ATTEMPTS 2
+PASSWORD_LIFE_TIME 90;
+```
+
+<img width="351" height="191" alt="image" src="https://github.com/user-attachments/assets/738c7df6-578c-4732-a56b-16a4b172690e" />
+
 ## How to create a database clone?
+
+Ans: It is too long of a process so read it in this wiki page.
+
+[https://github.com/Uchiha3000/LINUX_docx/wiki/37.-Architecture-Part-21%E2%80%90-Backup-Part-5%E2%80%90-Database-Clone(1)#database-clone]
