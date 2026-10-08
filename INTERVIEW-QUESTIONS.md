@@ -930,5 +930,8 @@ ALTER DATABASE OPEN RESETLOGS;
 <img width="459" height="360" alt="image" src="https://github.com/user-attachments/assets/90b67b12-c555-46c9-a7a0-1fedc826671d" />
 
 ## In the above situation why do we use SHUTDOWN ABORT and not SHUTDOWN IMMEDIATE?
+
+**Ans:** During SHUTDOWN IMMEDIATE, Oracle executes a clean checkpoint. The CKPT background process must update the current System Change Number (SCN) and checkpoint progress across every single control file listed in the control_files parameter. But since our control file is missing, we will encounter an error, and that is why we must use SHUTDOWN ABORT here. 
+
 ## How to create a profile and how to check the profile resources?
 ## How to create a database clone?
