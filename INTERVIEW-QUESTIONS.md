@@ -851,34 +851,83 @@ SELECT index_name, table_name, column_name, column_position FROM dba_ind_columns
 
 ## If one of our control file is missing, what steps will we take to restore it in the running database state?
 
-Shutdown the database using shutdown abort and start the instance in NOMOUNT mode since the control file is missing.
+**Step 1:** We must find out our DBID, it will be later used.
+
+SQL
+```
+SELECT dbid FROM v$database;
+```
+
+<img width="378" height="102" alt="image" src="https://github.com/user-attachments/assets/245fa559-56b6-4fd1-911a-3b2c686ed389" />
+
+**Step 2:** Shut down the database using shutdown abort and start the instance in NOMOUNT mode since the control file is missing.
+
+SQL
+```
+shu abort
+```
 
 SQL
 ```
 STARTUP NOMOUNT;
 ```
 
-Set DBID & Restore Control File in RMAN:
-Connect to RMAN, set the database ID (if not using a recovery catalog), and restore from autobackup or a specific backup piece.
+<img width="425" height="277" alt="image" src="https://github.com/user-attachments/assets/a4da61de-057e-4b5e-a351-cbae6a0a5822" />
 
-Plaintext
-RMAN> SET DBID <database_id>;
-RMAN> RESTORE CONTROLFILE FROM AUTOBACKUP;
-Mount the Database:
-Mount the database using the newly restored control file.
+**Step 3:** Now we set DBID and restore the control file using autobackup in RMAN. 
 
-Plaintext
-RMAN> ALTER DATABASE MOUNT;
-Recover the Database:
-Apply archivelogs and redo logs to align the SCN of the restored control file with the datafiles.
+SQL
+```
+!rman target /
+```
 
-Plaintext
-RMAN> RECOVER DATABASE;
-Open Database with RESETLOGS:
-Open the database with RESETLOGS (mandatory whenever a backup control file is used).
+RMAN
+```
+set dbid 650611688;
+```
 
-Plaintext
-RMAN> ALTER DATABASE OPEN RESETLOGS;
+RMAN
+```
+RESTORE CONTROLFILE FROM '/u01/app/oracle/fast_recovery_area/PROD/autobackup/2026_10_08/o1_mf_s_1246106495_odgjk7vf_.bkp';
+```
+_**OR**_ 
+
+RMAN 
+```
+RESTORE CONTROLFILE FROM AUTOBACKUP;
+```
+
+<img width="1215" height="304" alt="image" src="https://github.com/user-attachments/assets/0144fa19-a536-4ac9-9ca8-e214ae2290db" />
+
+**Step 4:** Now we take the database to mount state.
+
+RMAN
+```
+alter database mount;
+```
+<img width="297" height="92" alt="image" src="https://github.com/user-attachments/assets/182bc867-37c8-4174-9f0d-a52f616ebab4" />
+
+**Step 5:** Now we recover the database.
+
+RMAN 
+```
+RECOVER DATABASE;
+```
+
+<img width="941" height="577" alt="image" src="https://github.com/user-attachments/assets/72c2641c-f039-42bf-a665-d2df5a903da8" />
+
+**Step 6:** Now we open the database with reset logs;
+
+RMAN
+```
+ALTER DATABASE OPEN RESETLOGS;
+```
+
+<img width="373" height="103" alt="image" src="https://github.com/user-attachments/assets/25b04e52-6411-469c-b077-cd148bbb01aa" />
+
+**Step 7:** Now we shutdown and startup the database to check if there is any problems. If there is no problems then we can guess that control file was successfully recovered from backup.
+
+<img width="459" height="360" alt="image" src="https://github.com/user-attachments/assets/90b67b12-c555-46c9-a7a0-1fedc826671d" />
 
 ## In the above situation why do we use SHUTDOWN ABORT and not SHUTDOWN IMMEDIATE?
 ## How to create a profile and how to check the profile resources?
