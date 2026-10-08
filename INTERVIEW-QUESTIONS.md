@@ -828,3 +828,23 @@ SELECT index_name, table_name, column_name, column_position FROM dba_ind_columns
 
 ## When is control file created during manual Database creation?
 
+
+# Interview day 9
+
+## Which background process works during EXPDP and IMPDP?
+
+**Ans:** The two background process that wokrs during EXPDP and IMPDP are Data Pump Worker and Data Pump Master.
+
+## What metadata is stored in system data file?
+
+**Ans:** They are Username, password, and database object type.
+ 
+## In which modes will v$ and dba views works?
+
+**Ans:** V$ views work in the mounted and open state of the database, while DBA views work only in open state of the database. 
+
+## When the database got started what are the process that get started, Or how does a database start?
+## If one of our control file is missing, what steps will we take to restore it in the running database state?
+## In the above situation why do we use SHUTDOWN ABORT and not SHUTDOWN IMMEDIATE?
+## How to create a profile and how to check the profile resources?
+## How to create a database clone?
