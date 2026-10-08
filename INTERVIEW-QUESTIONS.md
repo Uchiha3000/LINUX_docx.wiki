@@ -841,10 +841,45 @@ SELECT index_name, table_name, column_name, column_position FROM dba_ind_columns
  
 ## In which modes will v$ and dba views works?
 
-**Ans:** V$ views work in the mounted and open state of the database, while DBA views work only in open state of the database. 
+**Ans:** V$ views work in the mounted and open state of the database, while DBA views work only in open state of the database. This happens because they draw data from different sources. V$ or dynamic views are made up of the memory or SGA and control file, while  dba or static view, draws  data from Data file, which is only accessible when the Database is in open mode. 
 
-## When the database got started what are the process that get started, Or how does a database start?
+## When the database starts, what processes start, or how does a database start?
+
+**Ans:** An Oracle database starts sequentially across three phases: NOMOUNT, MOUNT, and OPEN. In NOMOUNT, Oracle reads the parameter file (spfile), allocates the System Global Area (SGA) in memory, and spawns core background processes like PMON, SMON, DBWn, LGWR, and CKPT. In MOUNT, the instance locates and opens the control files to read the physical structure of datafiles and redo logs, spawning ARCn if running in ARCHIVELOG mode. Finally, in OPEN, Oracle opens all datafiles and online redo logs, uses SMON to perform instance recovery if Checkpoint SCNs mismatch, starts background job execution processes like CJQ0, and accepts user connections.
+
+<img width="892" height="241" alt="image" src="https://github.com/user-attachments/assets/f34edb78-bf77-45e0-abfe-b12a845da8c7" />
+
 ## If one of our control file is missing, what steps will we take to restore it in the running database state?
+
+Shutdown the database using shutdown abort and start the instance in NOMOUNT mode since the control file is missing.
+
+SQL
+```
+STARTUP NOMOUNT;
+```
+
+Set DBID & Restore Control File in RMAN:
+Connect to RMAN, set the database ID (if not using a recovery catalog), and restore from autobackup or a specific backup piece.
+
+Plaintext
+RMAN> SET DBID <database_id>;
+RMAN> RESTORE CONTROLFILE FROM AUTOBACKUP;
+Mount the Database:
+Mount the database using the newly restored control file.
+
+Plaintext
+RMAN> ALTER DATABASE MOUNT;
+Recover the Database:
+Apply archivelogs and redo logs to align the SCN of the restored control file with the datafiles.
+
+Plaintext
+RMAN> RECOVER DATABASE;
+Open Database with RESETLOGS:
+Open the database with RESETLOGS (mandatory whenever a backup control file is used).
+
+Plaintext
+RMAN> ALTER DATABASE OPEN RESETLOGS;
+
 ## In the above situation why do we use SHUTDOWN ABORT and not SHUTDOWN IMMEDIATE?
 ## How to create a profile and how to check the profile resources?
 ## How to create a database clone?
