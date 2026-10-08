@@ -961,4 +961,4 @@ PASSWORD_LIFE_TIME 90;
 
 Ans: It is too long of a process so read it in this wiki page.
 
-[https://github.com/Uchiha3000/LINUX_docx/wiki/37.-Architecture-Part-21%E2%80%90-Backup-Part-5%E2%80%90-Database-Clone(1)#database-clone]
+[[CLICK HERE.| https://github.com/Uchiha3000/LINUX_docx/wiki/37.-Architecture-Part-21%E2%80%90-Backup-Part-5%E2%80%90-Database-Clone(1)#database-clone]]
