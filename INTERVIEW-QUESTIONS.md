@@ -114,9 +114,19 @@ Maximum number of datafile depends on control file. Check the maximum number of 
 show parameter db_files;
 ```
 
-## 8. What is the default maximum number of data files in a tablespace?
+<img width="974" height="95" alt="WhatsApp Image 2026-10-09 at 1 46 19 PM" src="https://github.com/user-attachments/assets/c5d49206-0875-4bbf-9ff6-d0f1696a84b8" />
 
-Ans: By default a smallfile tablespace can have up to 1022 datafiles. Oracle uses smallfile tablespaces by default.
+## 8. What is the default maximum number of data files that can be created in a tablespace?
+
+Ans: By default a smallfile tablespace can have up to 200 datafiles. Oracle uses smallfile tablespaces by default.
+
+### How to check the default maximum number of data files that can be created in a tablespace?
+
+code:
+```
+show parameter db_files;
+```
+
 
 ## 9. What is log writer (LGWR)?
 
