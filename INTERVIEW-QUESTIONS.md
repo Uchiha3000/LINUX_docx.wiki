@@ -308,6 +308,11 @@ Ans: It is a background process named Managability Monitor. It takes snapshot of
 Ans: UGA stands for User Global Area. It is also a part of PGA. It is a memory area that stores session-specific information such as login information, session variables, and cursor state for a user session. In a dedicated server environment, UGA resides inside the PGA, while in a shared server environment, it resides in the SGA.
 
 ## What is the difference between UGA and PGA?
+
+**Ans:** UGA is a part of PGA when the server process is dedicated, and when the server process is shared, UGA is created inside the SGA in the large pool. It contains user state, session IDs, and cursor information.  
+
+PGA (Private Global Area or a Program Global Area) that consists of session memory, run area, SQL work area. Sorting area, hash area, and bitmap area.
+
 ## Why do we call Database Writer as DBWn, where does this n comes from?
 
 Ans: The "n" in DBWn means n number of process, like DBW1, DBW2, DBW3,......,DBWn.
