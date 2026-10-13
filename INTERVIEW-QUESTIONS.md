@@ -1133,6 +1133,29 @@ Short answer: A normal restore point is just a named alias for an SCN or timesta
 * Does not require Flashback Database to be enabled (Oracle still generates the flashback logs it needs). It does require archivelog mode (unless it’s the first GRP being created in a mounted state with Flashback off, in which case there are specific rules), and a Fast Recovery Area (FRA) configured.
 * Can fill the FRA if left too long, since logs are never reclaimed. This can cause the database to hang when the FRA is full.
 
+## What will happen if in expdp you don’t mention the directory name and where will it be stored?
+
+If we don't mention the directory name it will then store the dump file and log file in a default directory for expdp named "dpdump".
+
+<img width="1106" height="197" alt="image" src="https://github.com/user-attachments/assets/80bcfa6e-715d-4f06-a735-1aaa33e24d47" />
+
+<img width="1025" height="165" alt="image" src="https://github.com/user-attachments/assets/b2d2ce87-285e-4f22-b731-c25a70815627" />
+
+## What will happen if in expdp you don’t mention the dump file and log file name?
+
+Ans: It will genereate a default dumpfile and log file name.
+
+See in here we were taking the tom schema backup and didn't mention the dump and control file name so it genearated those name on it's own.
+
+<img width="1042" height="621" alt="image" src="https://github.com/user-attachments/assets/15e91528-560e-4c15-b9f7-27558038cc64" />
+ 
+## What will happen if in expdp you don’t give read and write permission to the directory?
+
+Ans: It will then give an error.
+
+<img width="1044" height="292" alt="image" src="https://github.com/user-attachments/assets/5bf2107c-c40d-404f-8027-b4707c983373" />
+
+
 ## How to perform switch over activity?
 
 Ans: 
