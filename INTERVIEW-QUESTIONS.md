@@ -978,3 +978,83 @@ PASSWORD_LIFE_TIME 90;
 Ans: It is too long of a process so read it in this wiki page.
 
 [[CLICK HERE.| https://github.com/Uchiha3000/LINUX_docx/wiki/37.-Architecture-Part-21%E2%80%90-Backup-Part-5%E2%80%90-Database-Clone(1)#database-clone]]
+
+# Interview day 11
+
+## Is it necessary to take a full backup during the patching activity day?
+
+**Ans:** It is not necessary, in industry, we take an incremental backup each day of the week except one day, on which we will take a full database backup. So, if this system is maintained, we don't necessarily need to perform a full database backup before the patching activity, because our production databases are so large that it will take a considerable amount of time to perform a full database backup of those. Plus patching activity itself needs a considerable amount of time. So if we perform both of them, it will take a large amount of time and we may not be able to finish the patching activity in the time we are allotted. We only need to perform the full database backup in case our backup system has not been maintained. 
+ 
+## What are the types of patching?
+
+**Ans:** Psu and LRA patch. 
+
+## Explain the type of index?
+
+**Ans:** There are two types of indexes: Bitmap and B-tree.
+
+## What is the difference with example?
+
+**Ans:**
+
+|B-tree|Bitmap|
+|------|------|
+|It is used for high cardinality. Which means it is used for unique values.|It is used for low cardinality. Which means it is used for duplicate values.
+|For exmaple- Mobile number, gmail, empid, addhaar number.| For example-Gender, Name, Location.|
+
+## How to create btree and bitmap index?
+
+Btree index code:
+```
+create index ind_t1_id on t1(id);
+```
+
+Bitmap index code:
+```
+create bitmap index ind_t1_name on t1(name);
+```
+
+## What is autobackup?
+
+**Ans:** Auto backup in Oracle RMAN is a feature that automatically backs up the control file and, when configured, the SPFILE whenever RMAN performs a backup operation or certain database structural changes occur.
+
+## Why do we use auto backup Or why is autobackup necessary?
+
+**Ans:** 
+
+1. Control file protection: It provides a backup of the control file, which stores important database information, including datafile names, redo log information, and checkpoint details.
+
+1. SPFILE protection: It can back up the SPFILE, which stores the database initialization parameters.
+
+1. Disaster recovery: If the control file or SPFILE is lost, the autobackup can help restore the database configuration and recover the database.
+
+1. Simplifies recovery: RMAN can be configured to locate and restore an autobackup even when the database is mounted or the control file is unavailable.
+
+## Where are flash back logs stored? 
+
+**Ans:** It is stored in FRA location **"/u01/app/oracle/fast_recovery_area"**. We use this command to find the FRA location.
+
+code:
+```
+SHOW PARAMETER db_recovery_file_dest;
+```
+
+<img width="733" height="151" alt="image" src="https://github.com/user-attachments/assets/0f3a1ef5-8f38-4997-b46c-82389ac5f2e8" />
+
+## Where are listener logs stored?
+
+It is stored here **"/u01/app/oracle/diag/tnslsnr/localhost/listener/alert/log.xml"**. To check the listerner log storage location we use this command.
+
+code:
+```
+lsnrctl status
+```
+
+<img width="860" height="401" alt="image" src="https://github.com/user-attachments/assets/519ed6c2-c33e-4cca-af4b-5b8801fcaa0e" />
+
+
+## What are the different modes of flashback and explain them?
+
+**Ans:** 
+## Difference between Restore point and guaranteed restore point?
+## How to perform switch over activity?
