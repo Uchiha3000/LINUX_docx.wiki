@@ -111,7 +111,7 @@ select * from t1 where id=2;
 
 code:
 ```
-create bitmap index ind_t1_id on t1(name);
+create bitmap index ind_t1_name on t1(name);
 ```
 
 ## How to check which index is created for which column?
