@@ -17,7 +17,7 @@ _**Index is set on specific column of a table. Also only a index can be set on a
 |It is used for high cardinality. Which means it is used for unique values.|It is used for low cardinality. Which means it is used for duplicate values.
 |For exmaple- Mobile number, gmail, empid, addhaar number.| For example-Gender, Name, Location.|
 
-##  How to create a index?
+##  How to create a index or btree index?
 
 Step 1: Open the database.
 
@@ -106,6 +106,13 @@ select * from t1 where id=2;
 ```
 
 <img width="1082" height="821" alt="image" src="https://github.com/user-attachments/assets/4a54c85e-bce4-4763-9479-acb9178a3aeb" />
+
+##  How to create a bitmap index?
+
+code:
+```
+create index ind_t1_id on t1(name);
+```
 
 ## How to check which index is created for which column?
 
