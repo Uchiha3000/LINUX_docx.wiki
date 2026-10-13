@@ -1055,6 +1055,84 @@ lsnrctl status
 
 ## What are the different modes of flashback and explain them?
 
-**Ans:** 
+**Ans:** There are three types of flashback:-
+
+1. **Transactional level Flashback-**In this flashback we restore a deleted table using timestamp of the table from before it was deleted.
+
+code:
+```
+select * from emp as of timestamp to_timestamp('23-JUL-26 12.07.52','DD-MON-YY HH24:MI:SS');
+```
+
+code:
+```
+create table emp_v as select * from emp as of timestamp to_timestamp('23-JUL-26 12.07.52','DD-MON-YY HH24:MI:SS');
+```
+
+1. **Database level Flashback-** In this flashback we restore or take the database to a previous state using a restore point we created before hand. Thing to remember is that for this flashback to work we need the Database in mount state. And after flashback we open the database using reset logs
+
+code:
+```
+create restore point Thur07_26;
+```
+
+code:
+```
+shu immediate
+```
+
+code:
+```
+startup
+```
+
+code:
+```
+flashback database to restore point THUR07_26;
+``` 
+
+code:
+```
+alter database open resetlogs;
+```
+
+1. **Table level Flashback-** In this level we restore a table which was deleted from recycle bin.
+
+code:
+```
+show recyclebin;
+```
+
+Then we check the deleted table's Recycle Bin name and now we do table level flashback.
+
+code:
+```
+flashback table "BIN$VzSwETv5FeLgYwEAAH+00Q==$0" to before drop;
+```
+
+
 ## Difference between Restore point and guaranteed restore point?
+
+Ans: “A restore point is just a named SCN that can age out; a guaranteed restore point makes Oracle keep all the flashback logs needed to return to that SCN, so it never expires on its own, but you must drop it manually or it can consume the whole FRA.”
+
+Short answer: A normal restore point is just a named alias for an SCN or timestamp, and it can age out. A guaranteed restore point (GRP) forces Oracle to retain whatever is needed to flash the database back to that point, and it never ages out until you drop it.
+
+**Normal restore point**
+
+* A label (name) for an SCN/time, stored in the control file.
+* Makes FLASHBACK DATABASE TO RESTORE POINT before_upgrade; easier than remembering an SCN.
+* Does not guarantee that flashback logs exist. Flashback logs are retained only per DB_FLASHBACK_RETENTION_TARGET and can be deleted if space is needed, so the restore point may become unusable.
+* Is automatically aged out of the control file after enough time (retention governed by CONTROL_FILE_RECORD_KEEP_TIME, as it’s kept like other control file records).
+* Does not require Flashback Database to be enabled just to create it (though you need it enabled to actually flash back to it).
+
+**Guaranteed restore point**
+
+* Same idea, but Oracle guarantees the database can be flashed back to that point.
+* Oracle retains all flashback logs needed from that point forward, regardless of retention target or space pressure.
+* Never ages out. It stays until you explicitly run DROP RESTORE POINT.
+* Does not require Flashback Database to be enabled (Oracle still generates the flashback logs it needs). It does require archivelog mode (unless it’s the first GRP being created in a mounted state with Flashback off, in which case there are specific rules), and a Fast Recovery Area (FRA) configured.
+* Can fill the FRA if left too long, since logs are never reclaimed. This can cause the database to hang when the FRA is full.
+
 ## How to perform switch over activity?
+
+Ans: 
