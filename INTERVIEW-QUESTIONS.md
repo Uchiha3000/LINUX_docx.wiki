@@ -255,7 +255,7 @@ Undo Read Consistency is an Oracle mechanism that allows users to see only commi
 
 Ans: A Control File contains important metadata about the Oracle database. It stores information such as:
 
-* Database name
+* Database name and creation time
 * Datafile names and locations
 * Redo Log File names and locations
 * Checkpoint information
