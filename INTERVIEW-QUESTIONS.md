@@ -164,6 +164,51 @@ Ans:
 * Faster
 * Maintains fast recovery gradually
 
+## Why do we need 3 groups in Redo Logs?
+
+**Ans:** 
+
+## How to check Database size and FRA size? Dba_data_files
+
+**Ans:**
+
+For Database size:
+
+code: 
+```
+SELECT ROUND(SUM(bytes)/1024/1024/1024, 2) AS size_gb FROM dba_data_files;
+```
+
+<img width="745" height="117" alt="image" src="https://github.com/user-attachments/assets/9c502498-f78d-4b23-a027-7badce4df37d" />
+
+For FRA size:
+
+code: 
+```
+select name, space_used/1024/1024/1024 as "Size in GB" from v$recovery_file_dest;
+```
+
+<img width="793" height="151" alt="image" src="https://github.com/user-attachments/assets/b3759414-bbef-42a3-9ff7-21ca0c15ae2d" />
+
+## How to check default temp tablespace?
+
+**Ans:** There are two views to check the temp tablespace:  dba_temp_files & database_properties
+
+code:
+```
+select file_name, tablespace_name, bytes/1024/1024 as "Size in MB" from dba_temp_files;
+```
+
+code:
+```
+SELECT property_name, property_value
+FROM database_properties
+WHERE property_name = 'DEFAULT_TEMP_TABLESPACE';
+```
+
+<img width="877" height="127" alt="image" src="https://github.com/user-attachments/assets/0cb30233-709f-48d8-9d83-206e802f3f77" />
+
+<img width="625" height="197" alt="image" src="https://github.com/user-attachments/assets/5d964641-ee2c-4dfb-9ee4-9aa50fd572cb" />
 
 # Architecture Interview Day 2
 
@@ -258,9 +303,7 @@ Ans: A Control File contains important metadata about the Oracle database. It st
 * Database name and creation time
 * Datafile names and locations
 * Redo Log File names and locations
-* Checkpoint information
-* SCN (System Change Number)
-* Log Sequence Number
+* Checkpoint information: SCN number, Log sequence number, Log switch number, Redo byte address, SCN number, Checkpoint time, and position 
 * Archive log history
 * Backup and recovery information
 * Timestamp information of the database
@@ -1159,3 +1202,5 @@ Ans: It will then give an error.
 ## How to perform switch over activity?
 
 Ans: 
+
+
