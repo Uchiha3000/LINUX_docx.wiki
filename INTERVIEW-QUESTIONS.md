@@ -166,7 +166,7 @@ Ans:
 
 ## Why do we need 3 groups in Redo Logs?
 
-**Ans:** 
+**Ans:** This is very simple: suppose the system has written in group 1 and now it has no space left in it. So the system will write in group 2, making group 1 state active, as now the contents of this group are being archived while group 2 becomes current as the system is writing in group 2. Now suppose before all the contents of group 1 can be archived, group 2 finishes its writing and now needs group 1 to write new query statements from the Redo Log Buffer Cache. So it would erase the old data, making the Archive process incomplete for group 1. That is why we need 3 groups, as after group 2 is written, the system can then log switch to group 3 instead of group 1. Giving group 1 time to finish archiving all its content.  
 
 ## How to check Database size and FRA size? Dba_data_files
 
@@ -1203,4 +1203,26 @@ Ans: It will then give an error.
 
 Ans: 
 
+## Which background process helps in the generation of AWR report?
 
+**Ans:** MMON background process is responsible for generating AWR report.
+
+## Why can't we restore or recover the temp tablespace from Backup?
+
+**Ans:** Because RMAN doesn't take backups of temp tablespace.
+
+## How to check how many temp files are there?
+
+**Ans:** We use the view **dba_temp_files** for that.
+
+```
+select FILE_NAME, TABLESPACE_NAME from dba_temp_files;
+```
+
+<img width="655" height="130" alt="image" src="https://github.com/user-attachments/assets/7810e911-273f-4744-b4cb-357097dfa6de" />
+
+## How to check the default temp tablespace?
+
+**Ans:** We use the view named **database_properties** for this
+
+<img width="1220" height="127" alt="image" src="https://github.com/user-attachments/assets/8d64c94e-8ddb-4297-9f60-c80caf0a0541" />
