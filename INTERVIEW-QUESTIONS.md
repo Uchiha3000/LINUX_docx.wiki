@@ -1283,3 +1283,14 @@ alter tablespace AKASH add datafile '/u01/app/oracle/oradata/sha/akash02.dbf' si
 ## How many types of SQL query are there?
 
 **Ans:** DDL, DML, DQL, DCL, TCL
+
+## How to check dead lock session?
+
+**ANS:** We will use the view v$session.
+
+code:
+```
+select SID, SERIAL#, USERNAME, BLOCKING_SESSION from v$session where BLOCKING_SESSION is not null;
+```
+
+
