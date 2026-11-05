@@ -367,6 +367,10 @@ Ans: UGA stands for User Global Area. It is also a part of PGA. It is a memory a
 
 PGA (Private Global Area or a Program Global Area) that consists of session memory, run area, SQL work area. Sorting area, hash area, and bitmap area.
 
+**_Remember in this difference the thing to focus on is the purpose of UGA & PGA. So instead of focusing on the components of both, we need to focus on their location and use_**
+
+UGA stands for **User Global Area**, and PGA stands for **Private Global Area**. As the name suggests, UGA contains user or session related information such as login information, session variables, and cursor state for a user session. While PGA contains session memory, run area, SQL work area, Hash area, Sorting area and Bitmap area. UGA is a part of PGA when the server process is dedicated, and when the server process is shared, UGA is created inside the SGA in the large pool.
+
 ## Why do we call Database Writer as DBWn, where does this n comes from?
 
 Ans: The "n" in DBWn means n number of process, like DBW1, DBW2, DBW3,......,DBWn.
