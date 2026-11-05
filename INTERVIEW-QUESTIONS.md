@@ -1230,3 +1230,53 @@ select FILE_NAME, TABLESPACE_NAME from dba_temp_files;
 **Ans:** We use the view named **database_properties** for this
 
 <img width="1220" height="127" alt="image" src="https://github.com/user-attachments/assets/8d64c94e-8ddb-4297-9f60-c80caf0a0541" />
+
+## Difference between clean or free block and dirty block?
+
+## When is a free block called dirty block is it before or after commit?
+
+## What is quota?
+
+**Ans:** A quota is the amount of space a user is allowed to use in a specific tablespace.
+
+## How to check a users quota?
+
+code:
+```
+select username, max_bytes/1024/1024 "Size in MB"  from dba_ts_quotas where username like 'AKASH';
+```
+
+<img width="965" height="120" alt="image" src="https://github.com/user-attachments/assets/1f2d822b-faef-456d-b0c2-c09a45133128" />
+
+## How to resize quota?
+
+code: 
+```
+create user Akash identified by oracle quota 10 M on users;
+```
+
+Resizing code:
+```
+alter user Akash identified by oracle quota 50 M on users;
+```
+
+## How to increase a tablespace size?
+
+**Ans:** There are two ways to increase a tablespace size:-
+
+1. Resizing the datafile
+
+```
+alter database datafile '/u01/app/oracle/oradata/sha/akash01.dbf' resize 122M;
+```
+
+1. Adding a datafile
+
+```
+alter tablespace AKASH add datafile '/u01/app/oracle/oradata/sha/akash02.dbf' size 10M;
+```
+
+## When should a datafile be added in a tablespace and when should the datafile be resized?
+
+**Ans:** First, we will check if the datafile is completely 32 GB full, if it is full then we will add another datafile, if not then we can resize the datafile.
+
