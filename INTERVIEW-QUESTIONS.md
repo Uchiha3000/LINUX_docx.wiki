@@ -1235,6 +1235,9 @@ select FILE_NAME, TABLESPACE_NAME from dba_temp_files;
 
 ## When is a free block called dirty block is it before or after commit?
 
+Ans: When changes are made in the data inside the clean block and after a commit statement is run then it turns into a dirty block. When  data is added inside the free block and after a commit statement is run then it turns into a dirty block.
+
+
 ## What is quota?
 
 **Ans:** A quota is the amount of space a user is allowed to use in a specific tablespace.
