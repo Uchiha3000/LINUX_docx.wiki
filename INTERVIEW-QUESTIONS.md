@@ -1280,3 +1280,6 @@ alter tablespace AKASH add datafile '/u01/app/oracle/oradata/sha/akash02.dbf' si
 
 **Ans:** First, we will check if the datafile is completely 32 GB full, if it is full then we will add another datafile, if not then we can resize the datafile.
 
+## How many types of SQL query are there?
+
+**Ans:** DDL, DML, DQL, DCL, TCL
