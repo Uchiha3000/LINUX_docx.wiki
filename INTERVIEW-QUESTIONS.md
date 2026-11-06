@@ -1296,4 +1296,24 @@ code:
 select SID, SERIAL#, USERNAME, BLOCKING_SESSION from v$session where BLOCKING_SESSION is not null;
 ```
 
+## How to offline a tablespace?
+
+code:
+```
+alter tablespace icwr offline;
+```
+
+## Which tablespace can we offline?
+
+**Ans:** We can turn off users tablespace. Technically we can also turn off sysaux tablespace but we are not allowed to do that as a DBA working in production environment.
+
+## How to check archive log is on or not with view?
+
+
+## How many types of auditing are there?
+## What is view?
+## What is synonym?
+## Explain the synonym types?
+## What is index? How to check if a index is being used or not?
+## How to check in which column is a index being created?
 
