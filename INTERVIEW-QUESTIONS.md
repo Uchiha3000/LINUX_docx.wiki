@@ -1309,11 +1309,45 @@ alter tablespace icwr offline;
 
 ## How to check archive log is on or not with view?
 
+code:
+```
+select log_mode from v$database;
+```
 
 ## How many types of auditing are there?
+
+There are three types of auditing:-
+
+1. Fine grained Auditing
+1. Value based Auditing
+1. Standard Auditing
+
 ## What is view?
+
+**Ans:** A view is a virtual table that stores our output, which logically depends on our requirements.
+
 ## What is synonym?
+
+**Ans:** Synonym is an alias name which help us to hide the owner name and object name of a schema object.
+
 ## Explain the synonym types?
-## What is index? How to check if a index is being used or not?
+
+**Ans:** There are two types of synonyms:-  
+
+* Public Synonym 
+* Private Synonym
+
+A public synonym has no owner it belongs to the public, while a private synonym has an owner, which is its creator. Any user with permission can use a public synonym, while to use a private synonym except for its creator, other users need to have privilege to use that synonym, and they have to mention the private synonym owner name. 
+
+## What is index? How to check if an index is being used or not?
+
+**Ans:** An index is an optional object that stores column values with their ROWID. An Index basically helps improve query performance, making it faster. Instead of scanning the full table, system scans the particular indexes that is why the query retrieval gets faster.
+
+We can check if a index is being used or not using, auto trace. To know more go to the wiki - https://github.com/Uchiha3000/LINUX_docx/wiki/INDEXES#how-to-create-a-index-or-btree-index
+
 ## How to check in which column is a index being created?
 
+code:
+```
+select INDEX_OWNER,INDEX_NAME,TABLE_OWNER,TABLE_NAME,COLUMN_NAME from dba_ind_columns where TABLE_NAME='T1';
+```
