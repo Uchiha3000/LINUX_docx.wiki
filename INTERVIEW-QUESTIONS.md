@@ -1351,3 +1351,97 @@ code:
 ```
 select INDEX_OWNER,INDEX_NAME,TABLE_OWNER,TABLE_NAME,COLUMN_NAME from dba_ind_columns where TABLE_NAME='T1';
 ```
+
+# Backup Day 12
+
+## What is backup?
+
+**Ans:** A backup is a copy of database files or database objects that is stored separately and used to restore and recover the database in case of data loss, corruption, or system failure. It helps protect data and maintain business continuity.
+
+## Explain Backup types? 
+
+**Ans:** There are two types of backup- Physical backup and Logical Backup. Now Physical Backup is divided into two types- Cold Backup and Hot Backup.
+
+Cold Backup- When our database is in shutdown mode, and we take backup by copying our files from one location to other. In industry we rarely take cold backup because it is very time consuming and we don't shutdown the database very often. For example taking a cold backup of a 10tb database is going take 12-14 hrs by copying and pasting all the files.
+
+Hot Backup- It is taking our backup when our database is running. This hot backup is done via a use of a tool called RMAN. Full form of RMAN is Recovery Manager.
+
+## Difference between Hot and Cold Backup?
+
+Cold Backup- When our database is in shutdown mode, and we take backup by copying our files from one location to other. In industry we rarely take cold backup because it is very time consuming and we don't shutdown the database very often. For example taking a cold backup of a 10tb database is going take 12-14 hrs by copying and pasting all the files. It only involves restore.
+
+Hot Backup- It is taking our backup when our database is running. This hot backup is done via a use of a tool called RMAN. Full form of RMAN is Recovery Manager. It involves both restore and recover.
+
+## Give an example of cold backup?
+
+**Ans:** A cold backup involves shutting down the database cleanly and copying all physical database files to a secure backup directory.
+
+## What is RMAN?
+
+**Ans:** RMAN or Recovery Manager is a utility tool used to take Hot backup. It also allows us to perform restore and recovery.
+
+## What is RMAN Retention Policy?
+
+**Ans:** RMAN Retention Policy is a rule that determines how many backups or how much backup history should be retained for database recovery. It helps RMAN identify backups that are no longer required and can be deleted.
+
+There are two types of retention policies:-
+
+1. Redundancy-based retention policy: Specifies how many backups of each datafile RMAN should retain.
+
+code:
+```
+CONFIGURE RETENTION POLICY TO REDUNDANCY 2;
+```
+
+<img width="625" height="125" alt="image" src="https://github.com/user-attachments/assets/f8947ce6-4043-4016-a006-e2804afd9da4" />
+
+1. Recovery Window-based retention policy: Specifies the number of days for which the database should remain recoverable.
+
+code:
+```
+CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+```
+
+<img width="627" height="146" alt="image" src="https://github.com/user-attachments/assets/0c13b939-8b7c-4dae-90b5-f741dfce3533" />
+
+## How to check RMAN retention policy?
+
+code:
+```
+show all
+```
+
+<img width="1051" height="392" alt="image" src="https://github.com/user-attachments/assets/f055b535-16ec-4da3-9042-6b91e9ab53b4" />
+
+## Difference between obsolete and expired backup?
+
+**Ans:** 
+
+**Obsolete Backup:** These are backups that are no longer required according to the RMAN retention policy. Which means new backups have taken their place and these obsolete backups are not needed to perform recovery.
+
+**Expired Backup:** These are backups whose records exists in RMAN repository but there are no physical file of these backup.
+
+## How to check obsolete backup?
+
+code:
+```
+report obsolete;
+```
+
+To delete obsolete backup we use this.
+
+```
+delete obsolete;
+```
+
+## How to check expired backups?
+
+code:
+```
+crosscheck backup;
+```
+
+code:
+```
+list expired backup;
+```
