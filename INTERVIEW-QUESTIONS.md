@@ -1445,3 +1445,15 @@ code:
 ```
 list expired backup;
 ```
+
+## What is the difference between restore and recover?
+
+**Ans:** To understand restore and recovery, lets take an example. Suppose we have taken a backup of our database at 7 pm. Now at 7:30 pm our database encountered some problem and crashed. So when we bring back our physical database files from that backup, that is known as restore of our database as it restores our database files to how they were at 7 pm when the backup was taken. Now from 7 to 7:30 pm a lot of transactions took place in the database. To recover those transactions, Oracle reads redo from the archive logs (and online redo logs if needed) and applies changes to the restored datafiles so that all committed changes are brought forward and any uncommitted transactions get rolled back using undo, bringing the database to a consistent target recovery state or current state.
+
+## What are the types of recovery you are aware of?
+
+**Ans:** There are two main types of recovery: complete recovery and incomplete recovery (along with terms like instance/crash recovery and media recovery when talking about how or why recovery happens).
+
+Complete recovery: Suppose our database crashed at 8:00 pm, using complete recovery we apply all available redo up to the point of failure so we do not lose committed data before the crash. Once recovery is done and whatever caused the issue is fixed, we open the database normally (ALTER DATABASE OPEN;), so our database is up and running with all available committed changes, not stuck in a crashed state.
+
+Incomplete recovery: Suppose our database crashed at 8:00 pm (or a bad mistake like a dropped table happened at 7:45 pm), then at 7:30 pm our database state was still good and running. So using an SCN number, date/time, or log sequence, we can recover our database to that earlier point in time, and then open it with ALTER DATABASE OPEN RESETLOGS; because we stopped before the latest redo.
