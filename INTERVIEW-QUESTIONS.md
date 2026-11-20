@@ -1457,3 +1457,5 @@ list expired backup;
 Complete recovery: Suppose our database crashed at 8:00 pm, using complete recovery we apply all available redo up to the point of failure so we do not lose committed data before the crash. Once recovery is done and whatever caused the issue is fixed, we open the database normally (ALTER DATABASE OPEN;), so our database is up and running with all available committed changes, not stuck in a crashed state.
 
 Incomplete recovery: Suppose our database crashed at 8:00 pm (or a bad mistake like a dropped table happened at 7:45 pm), then at 7:30 pm our database state was still good and running. So using an SCN number, date/time, or log sequence, we can recover our database to that earlier point in time, and then open it with ALTER DATABASE OPEN RESETLOGS; because we stopped before the latest redo.
+
+## How to clone a database?
