@@ -1459,3 +1459,22 @@ Complete recovery: Suppose our database crashed at 8:00 pm, using complete recov
 Incomplete recovery: Suppose our database crashed at 8:00 pm (or a bad mistake like a dropped table happened at 7:45 pm), then at 7:30 pm our database state was still good and running. So using an SCN number, date/time, or log sequence, we can recover our database to that earlier point in time, and then open it with ALTER DATABASE OPEN RESETLOGS; because we stopped before the latest redo.
 
 ## How to clone a database?
+Suppose there are two servers S1 and S2. In S1 there is prod database which you want to clone in S2.
+
+Step 1: Take a full database backup of the database in S1.
+
+Step 2: Next, we need the same password for both server's database. So we create same password files on both servers. Or we can create a passowrd file in S1 and send it to S2 via scp command.
+
+code:
+```
+orapwd file=/u01/app/oracle/product/19.0.0/dbhome_1/dbs/orapwprod password=Welcome#321 entries=10 force=y
+```
+
+Step 3:  Now we make network configuration on S1. We need to make listener and tns files (i.e. service files). Then send the tns file to S2.
+
+Step 4: In S2 we add a new sid.
+
+code:
+```
+vi /etc/oratab
+```
