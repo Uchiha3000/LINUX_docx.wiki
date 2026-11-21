@@ -1463,18 +1463,58 @@ Suppose there are two servers S1 and S2. In S1 there is prod database which you 
 
 Step 1: Take a full database backup of the database in S1.
 
-Step 2: Next, we need the same password for both server's database. So we create same password files on both servers. Or we can create a passowrd file in S1 and send it to S2 via scp command.
+Step 2: In S2 we add a new sid.
+
+code:
+```
+vi /etc/oratab
+```
+
+Step 3: Next, we need the same password for both server's database. So we create password files with same password on both server.
 
 code:
 ```
 orapwd file=/u01/app/oracle/product/19.0.0/dbhome_1/dbs/orapwprod password=Welcome#321 entries=10 force=y
 ```
 
-Step 3:  Now we make network configuration on S1. We need to make listener and tns files (i.e. service files). Then send the tns file to S2.
+Step 4:  Now we make network configuration on S1. We need to make listener and tns files (i.e. service files). Then send the tns file to S2. Make sure you check the network configuration.
 
-Step 4: In S2 we add a new sid.
+Step 5: In S2 we create a pfile for the clone database we are creating. Since the cloned database name is ram, the pfile name will be initram.ora.
 
 code:
 ```
-vi /etc/oratab
+vi initram.ora
+```
+
+code:
+```
+*.db_name='ram'
+```
+
+Step 6: Now that our pfile for ram database has been created we will open the ram database in nomount state.
+
+Step 7: Next we will open the pfile of prod database which is in S1 and from this pfile, we will create control file locations and audit file location.
+
+Step 8: Then we will enter RMAN of prod database which is in S1, using auxiliary in S2.
+
+code:
+```
+rman target sys/Welcome#321@prod auxiliary sys/Welcome#321
+```
+
+Step 9: Next we will run this script file.
+
+code:
+```
+run
+ {
+ duplicate database to ram from active database
+ spfile
+ parameter_value_convert=('prod','ram')
+ set db_file_name_convert='/u01/app/oracle/oradata/PROD/','/u01/app/oracle/oradata/RAM/' 
+ set log_file_name_convert='/u01/app/oracle/oradata/PROD/','/u01/app/oracle/oradata/RAM/'
+ set control_files='/u01/app/oracle/oradata/RAM/control01.ctl','/u01/app/oracle/fast_recovery_area/RAM/control02.ctl'
+ set db_name='ram'
+ nofilenamecheck;
+ }
 ```
