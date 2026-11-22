@@ -1518,3 +1518,25 @@ run
  nofilenamecheck;
  }
 ```
+
+## How to restore a datafile using backup?
+
+## How to restore a system datafile using backup?
+
+## How to restore a sysaux datafile using backup?
+
+## How to restore a undo datafile using backup?
+
+## How to restore a temp datafile using backup?
+
+## How to restore a users datafile using backup?
+
+## How to recover a missing control file if our database is running?
+
+## What is the purpose of SQL file in impdp expdp?
+
+## What is the use or purpose of remap schema?
+
+## How to take a row backup using expdp?
+
+## What is the use of table exist action? How many of them are there? What are their uses?
