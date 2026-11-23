@@ -1521,6 +1521,32 @@ run
 
 ## How to restore a datafile using backup?
 
+**Ans:** To restore a normal datafile using backup we have to do the following:-
+
+Step 1: We offline the datafile or tablespace.
+
+Step 2: Assuming we already have a full database backup or backup of that particular data file. We next find out the datafile number from dba_data_files view.
+
+code:
+```
+select file_id, file_name from dba_data_files;
+```
+
+Step 3: Next we enter RMAN and restore and recover that particular missing datafile.
+
+code:
+```
+restore datafile 5;
+recover datafile 5;
+```
+
+Step 4: Next we take the tablespace online.
+
+code:
+```
+alter tablespace Akash online;
+```
+
 ## How to restore a system datafile using backup?
 
 ## How to restore a sysaux datafile using backup?
@@ -1533,10 +1559,14 @@ run
 
 ## How to recover a missing control file if our database is running?
 
-## What is the purpose of SQL file in impdp expdp?
+## What is the purpose of SQL file in impdp?
+
+**Ans:** The purpose of of SQL file in impdp is to convert dumpfile contents to SQL file.
 
 ## What is the use or purpose of remap schema?
 
+**Ans:** 
+ 
 ## How to take a row backup using expdp?
 
 ## What is the use of table exist action? How many of them are there? What are their uses?
