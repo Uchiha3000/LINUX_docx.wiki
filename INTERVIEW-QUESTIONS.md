@@ -1559,6 +1559,32 @@ alter tablespace Akash online;
 
 ## How to recover a missing control file if our database is running?
 
+**Ans:** We cant't recover control file if our database is in open mode. We need to take it to no mount mode, since in this mode, parameter file like spfile or pfile is read. Also it is before mount state where control file are read.
+
+Step 1: Shut down the database using abort.
+
+code:
+```
+shu abort
+```
+
+Step 2: Then take the database to nomount mode and enter RMAN.
+
+Step 3: Now we restore control file from auto backup.
+
+code:
+```
+restore control file from 'autobackup location' 
+```
+
+Step 4: Now we take the database to mount state. Followed by recover database, and finally we open the database with reset logs.
+
+```
+ALTER DATABASE MOUNT;
+RECOVER DATABASE;
+ALTER DATABASE OPEN RESETLOGS;
+```
+
 ## What is the purpose of SQL file in impdp?
 
 **Ans:** The purpose of of SQL file in impdp is to convert dumpfile contents to SQL file.
