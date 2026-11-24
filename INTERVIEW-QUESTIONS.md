@@ -1591,8 +1591,24 @@ ALTER DATABASE OPEN RESETLOGS;
 
 ## What is the use or purpose of remap schema?
 
-**Ans:** 
+**Ans:** It copies and paste a users objects from one schema to another. It helps in renaming a schema. It helps in creating entirely new schema. It helps in merging schema.
  
 ## How to take a row backup using expdp?
 
+**Ans:** 
+
+```
+expdp system/password DIRECTORY=dpump_dir DUMPFILE=emp_rows.dmp TABLES=hr.employees QUERY=hr.employees:"WHERE department_id = 50 AND salary > 5000"
+```
+
 ## What is the use of table exist action? How many of them are there? What are their uses?
+
+**Ans:** TABLE_EXISTS_ACTION is an impdp parameter that tells Data Pump what to do when a table it is trying to import already exists in the target schema.
+
+* SKIP (Default): Skips creating and loading the existing table and moves on to the next object. Safe default when you don't want to touch existing tables.
+
+* APPEND: Keeps existing rows and appends new rows from the dump file. Useful for loading incremental rows (watch out for primary key/unique constraint violations or duplicate data).
+
+* TRUNCATE: Truncates (deletes all rows from) the existing table and then loads rows from the dump file. Keeps the existing table structure, grants, and indexes/constraints intact.
+
+* REPLACE: Drops the existing table and recreates it from the dump file before loading data. Useful when table structure changed, though it can affect dependent objects/grants/constraints if not careful.
