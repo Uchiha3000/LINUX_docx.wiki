@@ -1549,7 +1549,39 @@ alter tablespace Akash online;
 
 ## How to restore a system datafile using backup?
 
+Ans: If our system datafile is missing, then our database cannot remain open as system datafile contains core data dictonary.
+
+Step 1: Shut down the database using abort mode, then open it in mount mode.
+
+code: `shu abort`
+
+code: `startup mount`
+
+Step 2: Now we enter RMAN prompt and we can either restore and recover the system tablespace or the datafile.
+
+code: 
+```
+restore datafile 1;
+
+recover datafile 1;
+```
+
+_**OR**_
+
+code:
+```
+restore tablespace system;
+
+recover tablespace system;
+```
+
+Step 3: Now we open the database.
+
+code: `alter database open;`
+
 ## How to restore a sysaux datafile using backup?
+
+
 
 ## How to restore a undo datafile using backup?
 
