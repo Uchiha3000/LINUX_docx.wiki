@@ -1581,13 +1581,102 @@ code: `alter database open;`
 
 ## How to restore a sysaux datafile using backup?
 
+Step 1: Shut down the database using abort mode, then open it in mount mode.
+
+code: `shu abort`
+
+code: `startup mount`
+
+Step 2: Now we enter RMAN prompt and we can either restore and recover the sysaux tablespace or the datafile.
+
+code: 
+```
+restore datafile 3;
+
+recover datafile 3;
+```
+
+_**OR**_
+
+code:
+```
+restore tablespace sysaux;
+
+recover tablespace sysaux;
+```
+
+Step 3: Now we open the database.
+
+code: `alter database open;`
 
 
 ## How to restore a undo datafile using backup?
 
+Step 1: Shut down the database using abort mode, then open it in mount mode.
+
+code: `shu abort`
+
+code: `startup mount`
+
+Step 2: Now we enter RMAN prompt and we can either restore and recover the undo tablespace or the datafile.
+
+code: 
+```
+restore datafile 4;
+
+recover datafile 4;
+```
+
+_**OR**_
+
+code:
+```
+restore tablespace undotbs1;
+
+recover tablespace undotbs1;
+```
+
+Step 3: Now we open the database.
+
+code: `alter database open;`
+
 ## How to restore a temp datafile using backup?
 
+**Ans:** You do not restore a TEMP datafile from backup. Temporary tablespaces hold transient sort/hash data and do not generate redo, so RMAN does not back them up or restore them.
+
+When a database is restored or opened, Oracle automatically recreates missing tempfiles if the path is valid, or you can add a new tempfile to the temporary tablespace:
+
+code: `ALTER TABLESPACE temp ADD TEMPFILE '/u01/app/oracle/oradata/prod/temp02.dbf' SIZE 500M;`
+
 ## How to restore a users datafile using backup?
+
+**Ans:** Since users is a standard tablespace we can restore it while our database is open.
+
+Step 1: Take the users tablespace in offline mode.
+
+code: `alter tablespace users offline;`
+
+Step 2: Now we enter RMAN prompt and we can either restore and recover the undo tablespace or the datafile.
+
+code: 
+```
+restore datafile 7;
+
+recover datafile 7;
+```
+
+_**OR**_
+
+code:
+```
+restore tablespace users;
+
+recover tablespace users;
+```
+
+Step 3: Now we take the tablespace online again.
+
+code: `alter tablespace users online;`
 
 ## How to recover a missing control file if our database is running?
 
