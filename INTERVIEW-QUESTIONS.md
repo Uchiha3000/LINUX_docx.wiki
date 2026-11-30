@@ -1756,11 +1756,30 @@ Physical Standby: It means block by block will be copied from the primary databa
 
 Logical Standby: It is a standby database that receives redo information from the primary database, but instead of copying the exact data blocks, Oracle converts the redo into SQL statements (such as INSERT, UPDATE, and DELETE) and executes them on the standby database.
 
-Snapshot Standby: 
+Snapshot Standby: It is used for development, application validation, or testing. This is a physical standby database that should be temporarily opened in read and write mode. In this standby, Redo log data continues to be received but is not applied until the database is converted back to a physical standby.
 
 ## What is active Data guard?
+
+**Ans:** Active Data Guard (ADG) is a feature that allows a physical standby database to be open READ ONLY while simultaneously applying redo (READ ONLY WITH APPLY) from the primary database.
+
 ## What are the redo transport services you are aware of?
+
+**Ans:** They are LGWR and ARCn.
+
 ## What is the purpose of LNS, RFS & MRP process?
+
+**Ans:**
+
+LNS: It runs on primary and reads online redo logs and sends them to standby destination.
+
+RFS: It runs on standby and receives incoming redo data from primary and writes them on standby redo logs or archived redo logs.
+
+MRP: It runs on standby and it reads the standby redo logs or achived logs and applies changes on the standby data files.
+
 ## How many standby can we configure for a single primary?
+
+**Ans:** Up to 30 standby databases, can be configured for a single primary. Although in industry we see 2 to 3 standby databases.
+
 ## If we have multiple standby for a single primary and if disasters occurs how do we decide which standby can be used or will be used as the next primary?
 
+**Ans:** 
