@@ -1733,3 +1733,34 @@ expdp system/password DIRECTORY=dpump_dir DUMPFILE=emp_rows.dmp TABLES=hr.employ
 * TRUNCATE: Truncates (deletes all rows from) the existing table and then loads rows from the dump file. Keeps the existing table structure, grants, and indexes/constraints intact.
 
 * REPLACE: Drops the existing table and recreates it from the dump file before loading data. Useful when table structure changed, though it can affect dependent objects/grants/constraints if not careful.
+
+## What is data guard? 
+
+**Ans:** Oracle Disaster Recovery or High Availability Solution that maintains a synchronized copy of the primary database. Basically, we have one or more copies of the primary server. The transaction done in the primary server will be transferred to the standby server. This happens because the transactions are stores in Redo logs, and we transfer these logs to standby and apply them. So the standby database is an exact copy of the primary or main database. The standby database is maintained in a different location. The synchronization of primary and standby server should be instantaneous.
+
+## What is the purpose of data guard?
+
+**Ans:** 
+
+**Disaster Recovery & Business Continuity:** If the primary database or site goes down due to hardware failure, corruption, or an outage, a standby database can take over via switchover (planned) or failover (unplanned).
+
+**Data Protection:** Prevents or minimizes data loss depending on the configured protection mode (Maximum Protection, Maximum Availability, or Maximum Performance).
+
+**Workload Offloading:** Allows read-only queries, reporting, backups, or testing on standby databases without burdening the primary database.
+
+## What is the types of data guard you are aware of?
+
+**Ans:** 
+
+Physical Standby: It means block by block will be copied from the primary database to the standby database. Which means same structure, same datafile, same table, etc, everything will be the same. It is mainly used in disaster recovery and high availability. Redo is applied directly to data blocks using the Managed Recovery Process (MRP).
+
+Logical Standby: It is a standby database that receives redo information from the primary database, but instead of copying the exact data blocks, Oracle converts the redo into SQL statements (such as INSERT, UPDATE, and DELETE) and executes them on the standby database.
+
+Snapshot Standby: 
+
+## What is active Data guard?
+## What are the redo transport services you are aware of?
+## What is the purpose of LNS, RFS & MRP process?
+## How many standby can we configure for a single primary?
+## If we have multiple standby for a single primary and if disasters occurs how do we decide which standby can be used or will be used as the next primary?
+
