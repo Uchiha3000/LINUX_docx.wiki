@@ -1782,4 +1782,8 @@ MRP: It runs on standby and it reads the standby redo logs or achived logs and a
 
 ## If we have multiple standby for a single primary and if disasters occurs how do we decide which standby can be used or will be used as the next primary?
 
-**Ans:** 
+**Ans:** We use DGMGRL (Data Guard Broker) to set up the standby for failover. We simply run this command.
+
+```
+FAILOVER TO <standby_db_unique_name>;
+```
