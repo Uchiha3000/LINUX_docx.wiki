@@ -310,6 +310,10 @@ Ans: A Control File contains important metadata about the Oracle database. It st
 
 The Control File is essential for database startup, recovery, and overall database management.
 
+## What are the contents of pfile?
+
+Ans: It contains db_name, sga size, audit file location, control file location, fast recovery area location, fast recovery area size, etc.
+
 ## 11. What is the purpose of redo log files?
 
 Ans: Redo Log Files are used to store all changes made to the database before they are written permanently to the Data Files. Their main purpose is to help Oracle recover committed transactions during instance recovery or database crash recovery. Redo Log Files ensure data durability, transaction consistency, and prevent loss of committed data in case of system failure.
