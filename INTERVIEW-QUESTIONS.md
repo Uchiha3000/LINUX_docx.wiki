@@ -210,6 +210,56 @@ WHERE property_name = 'DEFAULT_TEMP_TABLESPACE';
 
 <img width="625" height="197" alt="image" src="https://github.com/user-attachments/assets/5d964641-ee2c-4dfb-9ee4-9aa50fd572cb" />
 
+## What does the library cache contain?
+
+**Ans:** It stores shared SQL areas with their execution plans and compiled PL/SQL, which is what makes a soft parse possible.
+
+## What is the difference between sys and system user?
+
+**Ans:** SYS owns the dictionary and can start, stop and recover the database. SYSTEM is an ordinary DBA account. I use SYSTEM for daily admin and SYS only when SYSDBA is required.
+
+## What is the use of password file?
+
+**Ans:** It contains sysdba users password. 
+
+## When does DBWn write?
+
+**Ans:** DBWn writes dirty buffers to the datafiles when:
+
+* A checkpoint occurs (full or incremental).
+* The cache needs free buffers.
+* The number of dirty buffers reaches a threshold.
+* Its timeout (about 3 seconds) expires.
+* A tablespace goes offline or read-only, or an online backup begins.
+* A table is dropped or truncated, or the database shuts down cleanly.
+
+## What does alert log file contain?
+
+**Ans:** A time-ordered record of significant database events:
+
+* Startup and shutdown messages, and the non-default parameters
+* ORA- errors (with pointers to trace files)
+* ALTER SYSTEM / ALTER DATABASE commands
+* Log switches, checkpoints and archiving
+* Datafile, tablespace and redo log changes
+* Backup, recovery and instance recovery messages
+
+## What does CKPT information contain?
+
+**Ans:** Checkpoint information mainly consists of SCN (System Change Number), Log Sequence Number, Log Switch number, CKPT time and position, Redo byte address. 
+
+## In which database state does Instance recovery happens?
+
+**Ans:** It happens between the startup mount and open state.
+
+## What is the location of control file?
+
+**Ans:** To know the location of control file we can check the parameter.
+
+```
+show parameter control_files
+```
+
 # Architecture Interview Day 2
 
 ## 1. What are the types of locks?
