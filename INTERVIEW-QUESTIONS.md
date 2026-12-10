@@ -216,11 +216,11 @@ WHERE property_name = 'DEFAULT_TEMP_TABLESPACE';
 
 ## What is the difference between sys and system user?
 
-**Ans:** SYS owns the dictionary and can start, stop and recover the database. SYSTEM is an ordinary DBA account. I use SYSTEM for daily admin and SYS only when SYSDBA is required.
+**Ans:** SYS owns the dictionary and can start, stop and recover the database. SYSTEM is an ordinary DBA account. I use SYSTEM for daily admin and SYS only when SYSDBA is required. 
 
 ## What is the use of password file?
 
-**Ans:** It contains sysdba users password. 
+**Ans:** It contains sysdba users password. It is used for remote login.
 
 ## When does DBWn write?
 
