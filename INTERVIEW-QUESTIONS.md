@@ -1542,7 +1542,7 @@ vi initram.ora
 
 code:
 ```
-*.db_name='ram'
+*.db_name='prod'
 ```
 
 Step 6: Now that our pfile for ram database has been created we will open the ram database in nomount state.
