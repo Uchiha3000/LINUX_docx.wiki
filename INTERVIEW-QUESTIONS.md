@@ -688,7 +688,7 @@ select instance_ name, host_name, status from v$instance;
 
 **Ans:** Restore is applying the backup, after the back whatever the transactions are stored in the archive log so we recover it. There are 2 types incomplete and complete recovery.
 
-Suppose we took a backup at 8 am in the morning, so everything is backed up till 8 am. Now at 10am our database crashed. So we restore the database from the backup file. So our database is recovered till 8am. This is recovery.
+Suppose we took a backup at 8 am in the morning, so everything is backed up till 8 am. Now at 10am our database crashed. So we restore the database from the backup file. So our database is recovered till 8am. This is restore.
 
 Now, from 8 am to 10 am all the transactions are still missing so we recover them from archive log as the previous transactions are stored in the archive log. This is recovery. 
 
