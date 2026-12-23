@@ -260,6 +260,26 @@ WHERE property_name = 'DEFAULT_TEMP_TABLESPACE';
 show parameter control_files
 ```
 
+## During oracle Installation , what is the use of the script ‘[root.sh](http://root.sh/)’?
+
+**Ans:** root.sh completes the Oracle installation tasks that require root privileges. It sets the necessary file permissions, copies Oracle environment scripts to system directories, creates /etc/oratab, and configures Oracle services when installing Grid Infrastructure.
+
+## What is PMON? Give any 2 uses?
+
+**Ans:** PMON (Process Monitor) is a mandatory Oracle Database background process that monitors database processes and cleans up after failed sessions.
+
+* Session & lock cleanup: Rolls back uncommitted changes, releases locks, and frees memory when a client disconnects abnormally or a server process dies.
+* Dynamic listener registration: Periodically registers the instance SID, service names, and load information with the Oracle Net listener so remote clients can connect.
+
+## What is Listener?
+
+**Ans:**
+
+## What is Optimiser?
+## What is execution plan?
+
+**Ans:** It is a plan that is used for the execution of SQL statements.
+
 # Architecture Interview Day 2
 
 ## 1. What are the types of locks?
