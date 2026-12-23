@@ -273,7 +273,9 @@ show parameter control_files
 
 ## What is Listener?
 
-**Ans:**
+**Ans:** In instance, in server there is a process known as listener. It waits for a user to come and when user arrives it asks the user where he wants to connect in the Database, like table, user, etc. Then it connects the user there. After doing its job it waits for the next user. It basically connects the user process with the sever process.
+
+For example, if we want to talk to a person named Dhanraj who is working in xyz company. We call xyz company and the receptionist picks up the call and connects us to Dhanraj. Then she leaves and listens to others call. The receptionist here is Listener.
 
 ## What is Optimiser?
 ## What is execution plan?
